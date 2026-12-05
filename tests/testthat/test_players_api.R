@@ -23,6 +23,7 @@ test_that("ReadPlayers", {
   # @param limit integer Rows per page. When omitted, 10,000 or your tier's maximum, whichever is smaller; the response's `limit` says which. A value over your tier's maximum is refused with a 400. (optional)
   # @param offset integer Rows to skip. At most 10,000,000; past that, narrow the query with a filter such as season or game_id. (optional)
   # @param with_total character Include the exact total row count. Set false on broad queries: the count scans every matching row, which on a season-wide filter costs far more than the page itself. `total` is then -1 and `has_next` still works. (optional)
+  # @param fields array[character] Columns to return, repeated or comma-separated: `fields=game_id&fields=event` or `fields=game_id,event`. Leave it out for every column. Names are the columns of this endpoint's rows; an unknown one is a 422. The columns `after` and `include` read, such as play-by-play's game_id and id, come back too. (optional)
   # @param name array[character]  (optional)
   # @param eh_id array[character]  (optional)
   # @param api_id array[integer]  (optional)

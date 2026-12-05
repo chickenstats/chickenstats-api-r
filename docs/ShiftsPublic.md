@@ -4,19 +4,19 @@
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**season** | **integer** |  | 
-**session** | **character** |  | 
-**game_id** | **integer** |  | 
-**api_id** | **integer** |  | 
-**team** | **character** |  | 
-**shift_count** | **integer** |  | 
-**period** | **integer** |  | 
-**start_time_seconds** | **integer** |  | 
-**end_time_seconds** | **integer** |  | 
-**duration_seconds** | **integer** |  | 
+**season** | **integer** |  | [optional] 
+**session** | **character** |  | [optional] 
+**game_id** | **integer** |  | [optional] 
+**api_id** | **integer** |  | [optional] 
+**team** | **character** |  | [optional] 
+**shift_count** | **integer** |  | [optional] 
+**period** | **integer** |  | [optional] 
+**start_time_seconds** | **integer** |  | [optional] 
+**end_time_seconds** | **integer** |  | [optional] 
+**duration_seconds** | **integer** |  | [optional] 
 **goalie** | **integer** |  | [optional] [default to 0] 
-**is_home** | **integer** |  | 
-**is_away** | **integer** |  | 
+**is_home** | **integer** |  | [optional] 
+**is_away** | **integer** |  | [optional] 
 **player** | [**PlayerPublic**](PlayerPublic.md) |  | [optional] 
 **game** | [**GamePublic**](GamePublic.md) |  | [optional] 
 

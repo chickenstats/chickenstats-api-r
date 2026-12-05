@@ -7,11 +7,11 @@
 #' @title RapmScores
 #' @description RapmScores Class
 #' @format An \code{R6Class} generator object
-#' @field id  character
-#' @field api_id  integer
-#' @field season  integer
-#' @field session  character
-#' @field situation  character
+#' @field id  character [optional]
+#' @field api_id  integer [optional]
+#' @field season  integer [optional]
+#' @field session  character [optional]
+#' @field situation  character [optional]
 #' @field team  character [optional]
 #' @field pos  character [optional]
 #' @field pos2  character [optional]
@@ -210,32 +210,32 @@ RapmScores <- R6::R6Class(
     #' @param total_rapm_corsi_z total_rapm_corsi_z
     #' @param total_rapm_goals_z total_rapm_goals_z
     #' @param ... Other optional arguments.
-    initialize = function(`id`, `api_id`, `season`, `session`, `situation`, `team` = NULL, `pos` = NULL, `pos2` = NULL, `toi_minutes` = NULL, `def_toi_minutes` = NULL, `rapm_off` = NULL, `rapm_def` = NULL, `off_coeff_corsi` = NULL, `off_coeff_goals` = NULL, `def_coeff_corsi` = NULL, `def_coeff_goals` = NULL, `metric_for_context_xg` = NULL, `metric_against_context_xg` = NULL, `metric_diff_context_xg` = NULL, `metric_for_corsi` = NULL, `metric_against_corsi` = NULL, `metric_diff_corsi` = NULL, `metric_for_goals` = NULL, `metric_against_goals` = NULL, `metric_diff_goals` = NULL, `on_ice_for_60_context_xg` = NULL, `on_ice_against_60_context_xg` = NULL, `on_ice_diff_60_context_xg` = NULL, `on_ice_for_60_corsi` = NULL, `on_ice_against_60_corsi` = NULL, `on_ice_diff_60_corsi` = NULL, `on_ice_for_60_goals` = NULL, `on_ice_against_60_goals` = NULL, `on_ice_diff_60_goals` = NULL, `total_rapm_context_xg` = NULL, `total_rapm_corsi` = NULL, `total_rapm_goals` = NULL, `off_coeff_context_xg_z` = NULL, `off_coeff_corsi_z` = NULL, `off_coeff_goals_z` = NULL, `def_coeff_context_xg_z` = NULL, `def_coeff_corsi_z` = NULL, `def_coeff_goals_z` = NULL, `metric_for_context_xg_z` = NULL, `metric_against_context_xg_z` = NULL, `metric_diff_context_xg_z` = NULL, `metric_for_corsi_z` = NULL, `metric_against_corsi_z` = NULL, `metric_diff_corsi_z` = NULL, `metric_for_goals_z` = NULL, `metric_against_goals_z` = NULL, `metric_diff_goals_z` = NULL, `on_ice_for_60_context_xg_z` = NULL, `on_ice_against_60_context_xg_z` = NULL, `on_ice_diff_60_context_xg_z` = NULL, `on_ice_for_60_corsi_z` = NULL, `on_ice_against_60_corsi_z` = NULL, `on_ice_diff_60_corsi_z` = NULL, `on_ice_for_60_goals_z` = NULL, `on_ice_against_60_goals_z` = NULL, `on_ice_diff_60_goals_z` = NULL, `total_rapm_context_xg_z` = NULL, `total_rapm_corsi_z` = NULL, `total_rapm_goals_z` = NULL, ...) {
-      if (!missing(`id`)) {
+    initialize = function(`id` = NULL, `api_id` = NULL, `season` = NULL, `session` = NULL, `situation` = NULL, `team` = NULL, `pos` = NULL, `pos2` = NULL, `toi_minutes` = NULL, `def_toi_minutes` = NULL, `rapm_off` = NULL, `rapm_def` = NULL, `off_coeff_corsi` = NULL, `off_coeff_goals` = NULL, `def_coeff_corsi` = NULL, `def_coeff_goals` = NULL, `metric_for_context_xg` = NULL, `metric_against_context_xg` = NULL, `metric_diff_context_xg` = NULL, `metric_for_corsi` = NULL, `metric_against_corsi` = NULL, `metric_diff_corsi` = NULL, `metric_for_goals` = NULL, `metric_against_goals` = NULL, `metric_diff_goals` = NULL, `on_ice_for_60_context_xg` = NULL, `on_ice_against_60_context_xg` = NULL, `on_ice_diff_60_context_xg` = NULL, `on_ice_for_60_corsi` = NULL, `on_ice_against_60_corsi` = NULL, `on_ice_diff_60_corsi` = NULL, `on_ice_for_60_goals` = NULL, `on_ice_against_60_goals` = NULL, `on_ice_diff_60_goals` = NULL, `total_rapm_context_xg` = NULL, `total_rapm_corsi` = NULL, `total_rapm_goals` = NULL, `off_coeff_context_xg_z` = NULL, `off_coeff_corsi_z` = NULL, `off_coeff_goals_z` = NULL, `def_coeff_context_xg_z` = NULL, `def_coeff_corsi_z` = NULL, `def_coeff_goals_z` = NULL, `metric_for_context_xg_z` = NULL, `metric_against_context_xg_z` = NULL, `metric_diff_context_xg_z` = NULL, `metric_for_corsi_z` = NULL, `metric_against_corsi_z` = NULL, `metric_diff_corsi_z` = NULL, `metric_for_goals_z` = NULL, `metric_against_goals_z` = NULL, `metric_diff_goals_z` = NULL, `on_ice_for_60_context_xg_z` = NULL, `on_ice_against_60_context_xg_z` = NULL, `on_ice_diff_60_context_xg_z` = NULL, `on_ice_for_60_corsi_z` = NULL, `on_ice_against_60_corsi_z` = NULL, `on_ice_diff_60_corsi_z` = NULL, `on_ice_for_60_goals_z` = NULL, `on_ice_against_60_goals_z` = NULL, `on_ice_diff_60_goals_z` = NULL, `total_rapm_context_xg_z` = NULL, `total_rapm_corsi_z` = NULL, `total_rapm_goals_z` = NULL, ...) {
+      if (!is.null(`id`)) {
         if (!(is.character(`id`) && length(`id`) == 1)) {
           stop(paste("Error! Invalid data for `id`. Must be a string:", `id`))
         }
         self$`id` <- `id`
       }
-      if (!missing(`api_id`)) {
+      if (!is.null(`api_id`)) {
         if (!(is.numeric(`api_id`) && length(`api_id`) == 1)) {
           stop(paste("Error! Invalid data for `api_id`. Must be an integer:", `api_id`))
         }
         self$`api_id` <- `api_id`
       }
-      if (!missing(`season`)) {
+      if (!is.null(`season`)) {
         if (!(is.numeric(`season`) && length(`season`) == 1)) {
           stop(paste("Error! Invalid data for `season`. Must be an integer:", `season`))
         }
         self$`season` <- `season`
       }
-      if (!missing(`session`)) {
+      if (!is.null(`session`)) {
         if (!(is.character(`session`) && length(`session`) == 1)) {
           stop(paste("Error! Invalid data for `session`. Must be a string:", `session`))
         }
         self$`session` <- `session`
       }
-      if (!missing(`situation`)) {
+      if (!is.null(`situation`)) {
         if (!(is.character(`situation`) && length(`situation`) == 1)) {
           stop(paste("Error! Invalid data for `situation`. Must be a string:", `situation`))
         }
@@ -1012,46 +1012,6 @@ RapmScores <- R6::R6Class(
     #' @param input the JSON input
     validateJSON = function(input) {
       input_json <- jsonlite::fromJSON(input)
-      # check the required field `id`
-      if (!is.null(input_json$`id`)) {
-        if (!(is.character(input_json$`id`) && length(input_json$`id`) == 1)) {
-          stop(paste("Error! Invalid data for `id`. Must be a string:", input_json$`id`))
-        }
-      } else {
-        stop(paste("The JSON input `", input, "` is invalid for RapmScores: the required field `id` is missing."))
-      }
-      # check the required field `api_id`
-      if (!is.null(input_json$`api_id`)) {
-        if (!(is.numeric(input_json$`api_id`) && length(input_json$`api_id`) == 1)) {
-          stop(paste("Error! Invalid data for `api_id`. Must be an integer:", input_json$`api_id`))
-        }
-      } else {
-        stop(paste("The JSON input `", input, "` is invalid for RapmScores: the required field `api_id` is missing."))
-      }
-      # check the required field `season`
-      if (!is.null(input_json$`season`)) {
-        if (!(is.numeric(input_json$`season`) && length(input_json$`season`) == 1)) {
-          stop(paste("Error! Invalid data for `season`. Must be an integer:", input_json$`season`))
-        }
-      } else {
-        stop(paste("The JSON input `", input, "` is invalid for RapmScores: the required field `season` is missing."))
-      }
-      # check the required field `session`
-      if (!is.null(input_json$`session`)) {
-        if (!(is.character(input_json$`session`) && length(input_json$`session`) == 1)) {
-          stop(paste("Error! Invalid data for `session`. Must be a string:", input_json$`session`))
-        }
-      } else {
-        stop(paste("The JSON input `", input, "` is invalid for RapmScores: the required field `session` is missing."))
-      }
-      # check the required field `situation`
-      if (!is.null(input_json$`situation`)) {
-        if (!(is.character(input_json$`situation`) && length(input_json$`situation`) == 1)) {
-          stop(paste("Error! Invalid data for `situation`. Must be a string:", input_json$`situation`))
-        }
-      } else {
-        stop(paste("The JSON input `", input, "` is invalid for RapmScores: the required field `situation` is missing."))
-      }
     },
 
     #' @description
@@ -1067,31 +1027,6 @@ RapmScores <- R6::R6Class(
     #'
     #' @return true if the values in all fields are valid.
     isValid = function() {
-      # check if the required `id` is null
-      if (is.null(self$`id`)) {
-        return(FALSE)
-      }
-
-      # check if the required `api_id` is null
-      if (is.null(self$`api_id`)) {
-        return(FALSE)
-      }
-
-      # check if the required `season` is null
-      if (is.null(self$`season`)) {
-        return(FALSE)
-      }
-
-      # check if the required `session` is null
-      if (is.null(self$`session`)) {
-        return(FALSE)
-      }
-
-      # check if the required `situation` is null
-      if (is.null(self$`situation`)) {
-        return(FALSE)
-      }
-
       TRUE
     },
 
@@ -1101,31 +1036,6 @@ RapmScores <- R6::R6Class(
     #' @return A list of invalid fields (if any).
     getInvalidFields = function() {
       invalid_fields <- list()
-      # check if the required `id` is null
-      if (is.null(self$`id`)) {
-        invalid_fields["id"] <- "Non-nullable required field `id` cannot be null."
-      }
-
-      # check if the required `api_id` is null
-      if (is.null(self$`api_id`)) {
-        invalid_fields["api_id"] <- "Non-nullable required field `api_id` cannot be null."
-      }
-
-      # check if the required `season` is null
-      if (is.null(self$`season`)) {
-        invalid_fields["season"] <- "Non-nullable required field `season` cannot be null."
-      }
-
-      # check if the required `session` is null
-      if (is.null(self$`session`)) {
-        invalid_fields["session"] <- "Non-nullable required field `session` cannot be null."
-      }
-
-      # check if the required `situation` is null
-      if (is.null(self$`situation`)) {
-        invalid_fields["situation"] <- "Non-nullable required field `situation` cannot be null."
-      }
-
       invalid_fields
     },
 

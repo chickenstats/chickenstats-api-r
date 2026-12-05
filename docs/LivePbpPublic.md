@@ -4,18 +4,18 @@
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **integer** |  | 
-**season** | **integer** |  | 
-**session** | **character** |  | 
-**game_id** | **integer** |  | 
-**event_idx** | **integer** |  | 
-**period** | **integer** |  | 
-**period_seconds** | **integer** |  | 
-**game_seconds** | **integer** |  | 
+**id** | **integer** |  | [optional] 
+**season** | **integer** |  | [optional] 
+**session** | **character** |  | [optional] 
+**game_id** | **integer** |  | [optional] 
+**event_idx** | **integer** |  | [optional] 
+**period** | **integer** |  | [optional] 
+**period_seconds** | **integer** |  | [optional] 
+**game_seconds** | **integer** |  | [optional] 
 **strength_state** | **character** |  | [optional] 
 **event_team** | **character** |  | [optional] 
 **opp_team** | **character** |  | [optional] 
-**event** | **character** |  | 
+**event** | **character** |  | [optional] 
 **description** | **character** |  | [optional] 
 **zone** | **character** |  | [optional] 
 **coords_x** | **numeric** |  | [optional] 
@@ -29,9 +29,9 @@ Name | Type | Description | Notes
 **player_3_api_id** | **integer** |  | [optional] 
 **player_3_type** | **character** |  | [optional] 
 **score_state** | **character** |  | [optional] 
-**score_diff** | **integer** |  | 
-**forwards_percent** | **numeric** |  | 
-**opp_forwards_percent** | **numeric** |  | 
+**score_diff** | **integer** |  | [optional] 
+**forwards_percent** | **numeric** |  | [optional] 
+**opp_forwards_percent** | **numeric** |  | [optional] 
 **shot_type** | **character** |  | [optional] 
 **event_length** | **integer** |  | [optional] 
 **event_distance** | **numeric** |  | [optional] 
@@ -56,14 +56,14 @@ Name | Type | Description | Notes
 **opp_forwards_count** | **integer** |  | [optional] 
 **opp_defense_api_id** | **character** |  | [optional] 
 **opp_defense_count** | **integer** |  | [optional] 
-**home_score** | **integer** |  | 
-**home_score_diff** | **integer** |  | 
-**away_score** | **integer** |  | 
-**away_score_diff** | **integer** |  | 
-**is_home** | **integer** |  | 
-**is_away** | **integer** |  | 
-**home_skaters** | **integer** |  | 
-**away_skaters** | **integer** |  | 
+**home_score** | **integer** |  | [optional] 
+**home_score_diff** | **integer** |  | [optional] 
+**away_score** | **integer** |  | [optional] 
+**away_score_diff** | **integer** |  | [optional] 
+**is_home** | **integer** |  | [optional] 
+**is_away** | **integer** |  | [optional] 
+**home_skaters** | **integer** |  | [optional] 
+**away_skaters** | **integer** |  | [optional] 
 **home_on_api_id** | **character** |  | [optional] 
 **away_on_api_id** | **character** |  | [optional] 
 **home_forwards_api_id** | **character** |  | [optional] 
@@ -143,6 +143,6 @@ Name | Type | Description | Notes
 **shootout_goal** | **integer** |  | [optional] 
 **player** | [**PlayerPublic**](PlayerPublic.md) |  | [optional] 
 **game** | [**GamePublic**](GamePublic.md) |  | [optional] 
-**last_updated** | **character** |  | 
+**last_updated** | **character** |  | [optional] 
 
 

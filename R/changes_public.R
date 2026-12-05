@@ -7,16 +7,16 @@
 #' @title ChangesPublic
 #' @description ChangesPublic Class
 #' @format An \code{R6Class} generator object
-#' @field season  integer
-#' @field session  character
-#' @field game_id  integer
-#' @field event_team  character
+#' @field season  integer [optional]
+#' @field session  character [optional]
+#' @field game_id  integer [optional]
+#' @field event_team  character [optional]
 #' @field event  character [optional]
 #' @field event_type  character [optional]
 #' @field description  character [optional]
-#' @field period  integer
-#' @field period_seconds  integer
-#' @field game_seconds  integer
+#' @field period  integer [optional]
+#' @field period_seconds  integer [optional]
+#' @field game_seconds  integer [optional]
 #' @field change_on_count  integer [optional]
 #' @field change_off_count  integer [optional]
 #' @field change_on_api_id  character [optional]
@@ -33,7 +33,7 @@
 #' @field change_off_goalie_count  integer [optional]
 #' @field change_on_goalie_api_id  character [optional]
 #' @field change_off_goalie_api_id  character [optional]
-#' @field is_home  integer
+#' @field is_home  integer [optional]
 #' @field game  \link{GamePublic} [optional]
 #' @importFrom R6 R6Class
 #' @importFrom jsonlite fromJSON toJSON
@@ -77,13 +77,12 @@ ChangesPublic <- R6::R6Class(
     #' @param session session
     #' @param game_id game_id
     #' @param event_team event_team
-    #' @param period period
-    #' @param period_seconds period_seconds
-    #' @param game_seconds game_seconds
-    #' @param is_home is_home
     #' @param event event
     #' @param event_type event_type
     #' @param description description
+    #' @param period period
+    #' @param period_seconds period_seconds
+    #' @param game_seconds game_seconds
     #' @param change_on_count change_on_count
     #' @param change_off_count change_off_count
     #' @param change_on_api_id change_on_api_id
@@ -100,56 +99,33 @@ ChangesPublic <- R6::R6Class(
     #' @param change_off_goalie_count change_off_goalie_count
     #' @param change_on_goalie_api_id change_on_goalie_api_id
     #' @param change_off_goalie_api_id change_off_goalie_api_id
+    #' @param is_home is_home
     #' @param game game
     #' @param ... Other optional arguments.
-    initialize = function(`season`, `session`, `game_id`, `event_team`, `period`, `period_seconds`, `game_seconds`, `is_home`, `event` = NULL, `event_type` = NULL, `description` = NULL, `change_on_count` = NULL, `change_off_count` = NULL, `change_on_api_id` = NULL, `change_off_api_id` = NULL, `change_on_forwards_count` = NULL, `change_off_forwards_count` = NULL, `change_on_forwards_api_id` = NULL, `change_off_forwards_api_id` = NULL, `change_on_defense_count` = NULL, `change_off_defense_count` = NULL, `change_on_defense_api_id` = NULL, `change_off_defense_api_id` = NULL, `change_on_goalie_count` = NULL, `change_off_goalie_count` = NULL, `change_on_goalie_api_id` = NULL, `change_off_goalie_api_id` = NULL, `game` = NULL, ...) {
-      if (!missing(`season`)) {
+    initialize = function(`season` = NULL, `session` = NULL, `game_id` = NULL, `event_team` = NULL, `event` = NULL, `event_type` = NULL, `description` = NULL, `period` = NULL, `period_seconds` = NULL, `game_seconds` = NULL, `change_on_count` = NULL, `change_off_count` = NULL, `change_on_api_id` = NULL, `change_off_api_id` = NULL, `change_on_forwards_count` = NULL, `change_off_forwards_count` = NULL, `change_on_forwards_api_id` = NULL, `change_off_forwards_api_id` = NULL, `change_on_defense_count` = NULL, `change_off_defense_count` = NULL, `change_on_defense_api_id` = NULL, `change_off_defense_api_id` = NULL, `change_on_goalie_count` = NULL, `change_off_goalie_count` = NULL, `change_on_goalie_api_id` = NULL, `change_off_goalie_api_id` = NULL, `is_home` = NULL, `game` = NULL, ...) {
+      if (!is.null(`season`)) {
         if (!(is.numeric(`season`) && length(`season`) == 1)) {
           stop(paste("Error! Invalid data for `season`. Must be an integer:", `season`))
         }
         self$`season` <- `season`
       }
-      if (!missing(`session`)) {
+      if (!is.null(`session`)) {
         if (!(is.character(`session`) && length(`session`) == 1)) {
           stop(paste("Error! Invalid data for `session`. Must be a string:", `session`))
         }
         self$`session` <- `session`
       }
-      if (!missing(`game_id`)) {
+      if (!is.null(`game_id`)) {
         if (!(is.numeric(`game_id`) && length(`game_id`) == 1)) {
           stop(paste("Error! Invalid data for `game_id`. Must be an integer:", `game_id`))
         }
         self$`game_id` <- `game_id`
       }
-      if (!missing(`event_team`)) {
+      if (!is.null(`event_team`)) {
         if (!(is.character(`event_team`) && length(`event_team`) == 1)) {
           stop(paste("Error! Invalid data for `event_team`. Must be a string:", `event_team`))
         }
         self$`event_team` <- `event_team`
-      }
-      if (!missing(`period`)) {
-        if (!(is.numeric(`period`) && length(`period`) == 1)) {
-          stop(paste("Error! Invalid data for `period`. Must be an integer:", `period`))
-        }
-        self$`period` <- `period`
-      }
-      if (!missing(`period_seconds`)) {
-        if (!(is.numeric(`period_seconds`) && length(`period_seconds`) == 1)) {
-          stop(paste("Error! Invalid data for `period_seconds`. Must be an integer:", `period_seconds`))
-        }
-        self$`period_seconds` <- `period_seconds`
-      }
-      if (!missing(`game_seconds`)) {
-        if (!(is.numeric(`game_seconds`) && length(`game_seconds`) == 1)) {
-          stop(paste("Error! Invalid data for `game_seconds`. Must be an integer:", `game_seconds`))
-        }
-        self$`game_seconds` <- `game_seconds`
-      }
-      if (!missing(`is_home`)) {
-        if (!(is.numeric(`is_home`) && length(`is_home`) == 1)) {
-          stop(paste("Error! Invalid data for `is_home`. Must be an integer:", `is_home`))
-        }
-        self$`is_home` <- `is_home`
       }
       if (!is.null(`event`)) {
         if (!(is.character(`event`) && length(`event`) == 1)) {
@@ -168,6 +144,24 @@ ChangesPublic <- R6::R6Class(
           stop(paste("Error! Invalid data for `description`. Must be a string:", `description`))
         }
         self$`description` <- `description`
+      }
+      if (!is.null(`period`)) {
+        if (!(is.numeric(`period`) && length(`period`) == 1)) {
+          stop(paste("Error! Invalid data for `period`. Must be an integer:", `period`))
+        }
+        self$`period` <- `period`
+      }
+      if (!is.null(`period_seconds`)) {
+        if (!(is.numeric(`period_seconds`) && length(`period_seconds`) == 1)) {
+          stop(paste("Error! Invalid data for `period_seconds`. Must be an integer:", `period_seconds`))
+        }
+        self$`period_seconds` <- `period_seconds`
+      }
+      if (!is.null(`game_seconds`)) {
+        if (!(is.numeric(`game_seconds`) && length(`game_seconds`) == 1)) {
+          stop(paste("Error! Invalid data for `game_seconds`. Must be an integer:", `game_seconds`))
+        }
+        self$`game_seconds` <- `game_seconds`
       }
       if (!is.null(`change_on_count`)) {
         if (!(is.numeric(`change_on_count`) && length(`change_on_count`) == 1)) {
@@ -264,6 +258,12 @@ ChangesPublic <- R6::R6Class(
           stop(paste("Error! Invalid data for `change_off_goalie_api_id`. Must be a string:", `change_off_goalie_api_id`))
         }
         self$`change_off_goalie_api_id` <- `change_off_goalie_api_id`
+      }
+      if (!is.null(`is_home`)) {
+        if (!(is.numeric(`is_home`) && length(`is_home`) == 1)) {
+          stop(paste("Error! Invalid data for `is_home`. Must be an integer:", `is_home`))
+        }
+        self$`is_home` <- `is_home`
       }
       if (!is.null(`game`)) {
         stopifnot(R6::is.R6(`game`))
@@ -568,70 +568,6 @@ ChangesPublic <- R6::R6Class(
     #' @param input the JSON input
     validateJSON = function(input) {
       input_json <- jsonlite::fromJSON(input)
-      # check the required field `season`
-      if (!is.null(input_json$`season`)) {
-        if (!(is.numeric(input_json$`season`) && length(input_json$`season`) == 1)) {
-          stop(paste("Error! Invalid data for `season`. Must be an integer:", input_json$`season`))
-        }
-      } else {
-        stop(paste("The JSON input `", input, "` is invalid for ChangesPublic: the required field `season` is missing."))
-      }
-      # check the required field `session`
-      if (!is.null(input_json$`session`)) {
-        if (!(is.character(input_json$`session`) && length(input_json$`session`) == 1)) {
-          stop(paste("Error! Invalid data for `session`. Must be a string:", input_json$`session`))
-        }
-      } else {
-        stop(paste("The JSON input `", input, "` is invalid for ChangesPublic: the required field `session` is missing."))
-      }
-      # check the required field `game_id`
-      if (!is.null(input_json$`game_id`)) {
-        if (!(is.numeric(input_json$`game_id`) && length(input_json$`game_id`) == 1)) {
-          stop(paste("Error! Invalid data for `game_id`. Must be an integer:", input_json$`game_id`))
-        }
-      } else {
-        stop(paste("The JSON input `", input, "` is invalid for ChangesPublic: the required field `game_id` is missing."))
-      }
-      # check the required field `event_team`
-      if (!is.null(input_json$`event_team`)) {
-        if (!(is.character(input_json$`event_team`) && length(input_json$`event_team`) == 1)) {
-          stop(paste("Error! Invalid data for `event_team`. Must be a string:", input_json$`event_team`))
-        }
-      } else {
-        stop(paste("The JSON input `", input, "` is invalid for ChangesPublic: the required field `event_team` is missing."))
-      }
-      # check the required field `period`
-      if (!is.null(input_json$`period`)) {
-        if (!(is.numeric(input_json$`period`) && length(input_json$`period`) == 1)) {
-          stop(paste("Error! Invalid data for `period`. Must be an integer:", input_json$`period`))
-        }
-      } else {
-        stop(paste("The JSON input `", input, "` is invalid for ChangesPublic: the required field `period` is missing."))
-      }
-      # check the required field `period_seconds`
-      if (!is.null(input_json$`period_seconds`)) {
-        if (!(is.numeric(input_json$`period_seconds`) && length(input_json$`period_seconds`) == 1)) {
-          stop(paste("Error! Invalid data for `period_seconds`. Must be an integer:", input_json$`period_seconds`))
-        }
-      } else {
-        stop(paste("The JSON input `", input, "` is invalid for ChangesPublic: the required field `period_seconds` is missing."))
-      }
-      # check the required field `game_seconds`
-      if (!is.null(input_json$`game_seconds`)) {
-        if (!(is.numeric(input_json$`game_seconds`) && length(input_json$`game_seconds`) == 1)) {
-          stop(paste("Error! Invalid data for `game_seconds`. Must be an integer:", input_json$`game_seconds`))
-        }
-      } else {
-        stop(paste("The JSON input `", input, "` is invalid for ChangesPublic: the required field `game_seconds` is missing."))
-      }
-      # check the required field `is_home`
-      if (!is.null(input_json$`is_home`)) {
-        if (!(is.numeric(input_json$`is_home`) && length(input_json$`is_home`) == 1)) {
-          stop(paste("Error! Invalid data for `is_home`. Must be an integer:", input_json$`is_home`))
-        }
-      } else {
-        stop(paste("The JSON input `", input, "` is invalid for ChangesPublic: the required field `is_home` is missing."))
-      }
     },
 
     #' @description
@@ -647,46 +583,6 @@ ChangesPublic <- R6::R6Class(
     #'
     #' @return true if the values in all fields are valid.
     isValid = function() {
-      # check if the required `season` is null
-      if (is.null(self$`season`)) {
-        return(FALSE)
-      }
-
-      # check if the required `session` is null
-      if (is.null(self$`session`)) {
-        return(FALSE)
-      }
-
-      # check if the required `game_id` is null
-      if (is.null(self$`game_id`)) {
-        return(FALSE)
-      }
-
-      # check if the required `event_team` is null
-      if (is.null(self$`event_team`)) {
-        return(FALSE)
-      }
-
-      # check if the required `period` is null
-      if (is.null(self$`period`)) {
-        return(FALSE)
-      }
-
-      # check if the required `period_seconds` is null
-      if (is.null(self$`period_seconds`)) {
-        return(FALSE)
-      }
-
-      # check if the required `game_seconds` is null
-      if (is.null(self$`game_seconds`)) {
-        return(FALSE)
-      }
-
-      # check if the required `is_home` is null
-      if (is.null(self$`is_home`)) {
-        return(FALSE)
-      }
-
       TRUE
     },
 
@@ -696,46 +592,6 @@ ChangesPublic <- R6::R6Class(
     #' @return A list of invalid fields (if any).
     getInvalidFields = function() {
       invalid_fields <- list()
-      # check if the required `season` is null
-      if (is.null(self$`season`)) {
-        invalid_fields["season"] <- "Non-nullable required field `season` cannot be null."
-      }
-
-      # check if the required `session` is null
-      if (is.null(self$`session`)) {
-        invalid_fields["session"] <- "Non-nullable required field `session` cannot be null."
-      }
-
-      # check if the required `game_id` is null
-      if (is.null(self$`game_id`)) {
-        invalid_fields["game_id"] <- "Non-nullable required field `game_id` cannot be null."
-      }
-
-      # check if the required `event_team` is null
-      if (is.null(self$`event_team`)) {
-        invalid_fields["event_team"] <- "Non-nullable required field `event_team` cannot be null."
-      }
-
-      # check if the required `period` is null
-      if (is.null(self$`period`)) {
-        invalid_fields["period"] <- "Non-nullable required field `period` cannot be null."
-      }
-
-      # check if the required `period_seconds` is null
-      if (is.null(self$`period_seconds`)) {
-        invalid_fields["period_seconds"] <- "Non-nullable required field `period_seconds` cannot be null."
-      }
-
-      # check if the required `game_seconds` is null
-      if (is.null(self$`game_seconds`)) {
-        invalid_fields["game_seconds"] <- "Non-nullable required field `game_seconds` cannot be null."
-      }
-
-      # check if the required `is_home` is null
-      if (is.null(self$`is_home`)) {
-        invalid_fields["is_home"] <- "Non-nullable required field `is_home` cannot be null."
-      }
-
       invalid_fields
     },
 

@@ -4,9 +4,9 @@
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**api_id** | **integer** |  | 
+**api_id** | **integer** |  | [optional] 
 **eh_id** | **character** |  | [optional] 
-**name** | **character** |  | 
+**name** | **character** |  | [optional] 
 **position** | **character** |  | [optional] 
 **shoots** | **character** |  | [optional] 
 **catches** | **character** |  | [optional] 

@@ -7,18 +7,18 @@
 #' @title PbpPublic
 #' @description PbpPublic Class
 #' @format An \code{R6Class} generator object
-#' @field id  integer
-#' @field season  integer
-#' @field session  character
-#' @field game_id  integer
-#' @field event_idx  integer
-#' @field period  integer
-#' @field period_seconds  integer
-#' @field game_seconds  integer
+#' @field id  integer [optional]
+#' @field season  integer [optional]
+#' @field session  character [optional]
+#' @field game_id  integer [optional]
+#' @field event_idx  integer [optional]
+#' @field period  integer [optional]
+#' @field period_seconds  integer [optional]
+#' @field game_seconds  integer [optional]
 #' @field strength_state  character [optional]
 #' @field event_team  character [optional]
 #' @field opp_team  character [optional]
-#' @field event  character
+#' @field event  character [optional]
 #' @field description  character [optional]
 #' @field zone  character [optional]
 #' @field coords_x  numeric [optional]
@@ -32,9 +32,9 @@
 #' @field player_3_api_id  integer [optional]
 #' @field player_3_type  character [optional]
 #' @field score_state  character [optional]
-#' @field score_diff  integer
-#' @field forwards_percent  numeric
-#' @field opp_forwards_percent  numeric
+#' @field score_diff  integer [optional]
+#' @field forwards_percent  numeric [optional]
+#' @field opp_forwards_percent  numeric [optional]
 #' @field shot_type  character [optional]
 #' @field event_length  integer [optional]
 #' @field event_distance  numeric [optional]
@@ -59,14 +59,14 @@
 #' @field opp_forwards_count  integer [optional]
 #' @field opp_defense_api_id  character [optional]
 #' @field opp_defense_count  integer [optional]
-#' @field home_score  integer
-#' @field home_score_diff  integer
-#' @field away_score  integer
-#' @field away_score_diff  integer
-#' @field is_home  integer
-#' @field is_away  integer
-#' @field home_skaters  integer
-#' @field away_skaters  integer
+#' @field home_score  integer [optional]
+#' @field home_score_diff  integer [optional]
+#' @field away_score  integer [optional]
+#' @field away_score_diff  integer [optional]
+#' @field is_home  integer [optional]
+#' @field is_away  integer [optional]
+#' @field home_skaters  integer [optional]
+#' @field away_skaters  integer [optional]
 #' @field home_on_api_id  character [optional]
 #' @field away_on_api_id  character [optional]
 #' @field home_forwards_api_id  character [optional]
@@ -303,21 +303,10 @@ PbpPublic <- R6::R6Class(
     #' @param period period
     #' @param period_seconds period_seconds
     #' @param game_seconds game_seconds
-    #' @param event event
-    #' @param score_diff score_diff
-    #' @param forwards_percent forwards_percent
-    #' @param opp_forwards_percent opp_forwards_percent
-    #' @param home_score home_score
-    #' @param home_score_diff home_score_diff
-    #' @param away_score away_score
-    #' @param away_score_diff away_score_diff
-    #' @param is_home is_home
-    #' @param is_away is_away
-    #' @param home_skaters home_skaters
-    #' @param away_skaters away_skaters
     #' @param strength_state strength_state
     #' @param event_team event_team
     #' @param opp_team opp_team
+    #' @param event event
     #' @param description description
     #' @param zone zone
     #' @param coords_x coords_x
@@ -331,6 +320,9 @@ PbpPublic <- R6::R6Class(
     #' @param player_3_api_id player_3_api_id
     #' @param player_3_type player_3_type
     #' @param score_state score_state
+    #' @param score_diff score_diff
+    #' @param forwards_percent forwards_percent
+    #' @param opp_forwards_percent opp_forwards_percent
     #' @param shot_type shot_type
     #' @param event_length event_length
     #' @param event_distance event_distance
@@ -355,6 +347,14 @@ PbpPublic <- R6::R6Class(
     #' @param opp_forwards_count opp_forwards_count
     #' @param opp_defense_api_id opp_defense_api_id
     #' @param opp_defense_count opp_defense_count
+    #' @param home_score home_score
+    #' @param home_score_diff home_score_diff
+    #' @param away_score away_score
+    #' @param away_score_diff away_score_diff
+    #' @param is_home is_home
+    #' @param is_away is_away
+    #' @param home_skaters home_skaters
+    #' @param away_skaters away_skaters
     #' @param home_on_api_id home_on_api_id
     #' @param away_on_api_id away_on_api_id
     #' @param home_forwards_api_id home_forwards_api_id
@@ -435,120 +435,54 @@ PbpPublic <- R6::R6Class(
     #' @param player player
     #' @param game game
     #' @param ... Other optional arguments.
-    initialize = function(`id`, `season`, `session`, `game_id`, `event_idx`, `period`, `period_seconds`, `game_seconds`, `event`, `score_diff`, `forwards_percent`, `opp_forwards_percent`, `home_score`, `home_score_diff`, `away_score`, `away_score_diff`, `is_home`, `is_away`, `home_skaters`, `away_skaters`, `strength_state` = NULL, `event_team` = NULL, `opp_team` = NULL, `description` = NULL, `zone` = NULL, `coords_x` = NULL, `coords_y` = NULL, `danger` = NULL, `high_danger` = NULL, `player_1_api_id` = NULL, `player_1_type` = NULL, `player_2_api_id` = NULL, `player_2_type` = NULL, `player_3_api_id` = NULL, `player_3_type` = NULL, `score_state` = NULL, `shot_type` = NULL, `event_length` = NULL, `event_distance` = NULL, `pbp_distance` = NULL, `event_angle` = NULL, `penalty` = NULL, `penalty_length` = NULL, `event_team_skaters` = NULL, `teammates_api_id` = NULL, `own_goalie_api_id` = NULL, `forwards_api_id` = NULL, `forwards_count` = NULL, `defense_api_id` = NULL, `defense_count` = NULL, `opp_strength_state` = NULL, `opp_score_state` = NULL, `opp_score_diff` = NULL, `opp_team_skaters` = NULL, `opp_team_on_api_id` = NULL, `opp_goalie_api_id` = NULL, `opp_forwards_api_id` = NULL, `opp_forwards_count` = NULL, `opp_defense_api_id` = NULL, `opp_defense_count` = NULL, `home_on_api_id` = NULL, `away_on_api_id` = NULL, `home_forwards_api_id` = NULL, `home_forwards_count` = NULL, `home_forwards_percent` = NULL, `home_defense_api_id` = NULL, `home_defense_count` = NULL, `home_goalie_api_id` = NULL, `away_forwards_api_id` = NULL, `away_forwards_count` = NULL, `away_forwards_percent` = NULL, `away_defense_api_id` = NULL, `away_defense_count` = NULL, `away_goalie_api_id` = NULL, `change_on_count` = NULL, `change_off_count` = NULL, `change_on_api_id` = NULL, `change_off_api_id` = NULL, `change_on_forwards_count` = NULL, `change_off_forwards_count` = NULL, `change_on_forwards_api_id` = NULL, `change_off_forwards_api_id` = NULL, `change_on_defense_count` = NULL, `change_off_defense_count` = NULL, `change_on_defense_api_id` = NULL, `change_off_defense_api_id` = NULL, `change_on_goalie_count` = NULL, `change_off_goalie_count` = NULL, `change_on_goalie_api_id` = NULL, `change_off_goalie_api_id` = NULL, `base_xg` = NULL, `base_xg_adj` = NULL, `context_xg` = NULL, `context_xg_adj` = NULL, `pred_goal` = NULL, `pred_goal_adj` = NULL, `goal` = 0, `goal_adj` = 0, `hd_goal` = 0, `shot` = 0, `shot_adj` = 0, `hd_shot` = 0, `miss` = 0, `miss_adj` = 0, `hd_miss` = 0, `fenwick` = 0, `fenwick_adj` = 0, `hd_fenwick` = 0, `corsi` = 0, `corsi_adj` = 0, `block` = 0, `block_adj` = 0, `teammate_block` = 0, `teammate_block_adj` = 0, `hit` = 0, `give` = 0, `take` = 0, `fac` = 0, `penl` = 0, `change` = 0, `stop` = 0, `chl` = 0, `ozf` = 0, `nzf` = 0, `dzf` = 0, `ozc` = 0, `nzc` = 0, `dzc` = 0, `otf` = 0, `pen0` = 0, `pen2` = 0, `pen4` = 0, `pen5` = 0, `pen10` = 0, `cs_version` = NULL, `shootout_attempt` = NULL, `shootout_goal` = NULL, `player` = NULL, `game` = NULL, ...) {
-      if (!missing(`id`)) {
+    initialize = function(`id` = NULL, `season` = NULL, `session` = NULL, `game_id` = NULL, `event_idx` = NULL, `period` = NULL, `period_seconds` = NULL, `game_seconds` = NULL, `strength_state` = NULL, `event_team` = NULL, `opp_team` = NULL, `event` = NULL, `description` = NULL, `zone` = NULL, `coords_x` = NULL, `coords_y` = NULL, `danger` = NULL, `high_danger` = NULL, `player_1_api_id` = NULL, `player_1_type` = NULL, `player_2_api_id` = NULL, `player_2_type` = NULL, `player_3_api_id` = NULL, `player_3_type` = NULL, `score_state` = NULL, `score_diff` = NULL, `forwards_percent` = NULL, `opp_forwards_percent` = NULL, `shot_type` = NULL, `event_length` = NULL, `event_distance` = NULL, `pbp_distance` = NULL, `event_angle` = NULL, `penalty` = NULL, `penalty_length` = NULL, `event_team_skaters` = NULL, `teammates_api_id` = NULL, `own_goalie_api_id` = NULL, `forwards_api_id` = NULL, `forwards_count` = NULL, `defense_api_id` = NULL, `defense_count` = NULL, `opp_strength_state` = NULL, `opp_score_state` = NULL, `opp_score_diff` = NULL, `opp_team_skaters` = NULL, `opp_team_on_api_id` = NULL, `opp_goalie_api_id` = NULL, `opp_forwards_api_id` = NULL, `opp_forwards_count` = NULL, `opp_defense_api_id` = NULL, `opp_defense_count` = NULL, `home_score` = NULL, `home_score_diff` = NULL, `away_score` = NULL, `away_score_diff` = NULL, `is_home` = NULL, `is_away` = NULL, `home_skaters` = NULL, `away_skaters` = NULL, `home_on_api_id` = NULL, `away_on_api_id` = NULL, `home_forwards_api_id` = NULL, `home_forwards_count` = NULL, `home_forwards_percent` = NULL, `home_defense_api_id` = NULL, `home_defense_count` = NULL, `home_goalie_api_id` = NULL, `away_forwards_api_id` = NULL, `away_forwards_count` = NULL, `away_forwards_percent` = NULL, `away_defense_api_id` = NULL, `away_defense_count` = NULL, `away_goalie_api_id` = NULL, `change_on_count` = NULL, `change_off_count` = NULL, `change_on_api_id` = NULL, `change_off_api_id` = NULL, `change_on_forwards_count` = NULL, `change_off_forwards_count` = NULL, `change_on_forwards_api_id` = NULL, `change_off_forwards_api_id` = NULL, `change_on_defense_count` = NULL, `change_off_defense_count` = NULL, `change_on_defense_api_id` = NULL, `change_off_defense_api_id` = NULL, `change_on_goalie_count` = NULL, `change_off_goalie_count` = NULL, `change_on_goalie_api_id` = NULL, `change_off_goalie_api_id` = NULL, `base_xg` = NULL, `base_xg_adj` = NULL, `context_xg` = NULL, `context_xg_adj` = NULL, `pred_goal` = NULL, `pred_goal_adj` = NULL, `goal` = 0, `goal_adj` = 0, `hd_goal` = 0, `shot` = 0, `shot_adj` = 0, `hd_shot` = 0, `miss` = 0, `miss_adj` = 0, `hd_miss` = 0, `fenwick` = 0, `fenwick_adj` = 0, `hd_fenwick` = 0, `corsi` = 0, `corsi_adj` = 0, `block` = 0, `block_adj` = 0, `teammate_block` = 0, `teammate_block_adj` = 0, `hit` = 0, `give` = 0, `take` = 0, `fac` = 0, `penl` = 0, `change` = 0, `stop` = 0, `chl` = 0, `ozf` = 0, `nzf` = 0, `dzf` = 0, `ozc` = 0, `nzc` = 0, `dzc` = 0, `otf` = 0, `pen0` = 0, `pen2` = 0, `pen4` = 0, `pen5` = 0, `pen10` = 0, `cs_version` = NULL, `shootout_attempt` = NULL, `shootout_goal` = NULL, `player` = NULL, `game` = NULL, ...) {
+      if (!is.null(`id`)) {
         if (!(is.numeric(`id`) && length(`id`) == 1)) {
           stop(paste("Error! Invalid data for `id`. Must be an integer:", `id`))
         }
         self$`id` <- `id`
       }
-      if (!missing(`season`)) {
+      if (!is.null(`season`)) {
         if (!(is.numeric(`season`) && length(`season`) == 1)) {
           stop(paste("Error! Invalid data for `season`. Must be an integer:", `season`))
         }
         self$`season` <- `season`
       }
-      if (!missing(`session`)) {
+      if (!is.null(`session`)) {
         if (!(is.character(`session`) && length(`session`) == 1)) {
           stop(paste("Error! Invalid data for `session`. Must be a string:", `session`))
         }
         self$`session` <- `session`
       }
-      if (!missing(`game_id`)) {
+      if (!is.null(`game_id`)) {
         if (!(is.numeric(`game_id`) && length(`game_id`) == 1)) {
           stop(paste("Error! Invalid data for `game_id`. Must be an integer:", `game_id`))
         }
         self$`game_id` <- `game_id`
       }
-      if (!missing(`event_idx`)) {
+      if (!is.null(`event_idx`)) {
         if (!(is.numeric(`event_idx`) && length(`event_idx`) == 1)) {
           stop(paste("Error! Invalid data for `event_idx`. Must be an integer:", `event_idx`))
         }
         self$`event_idx` <- `event_idx`
       }
-      if (!missing(`period`)) {
+      if (!is.null(`period`)) {
         if (!(is.numeric(`period`) && length(`period`) == 1)) {
           stop(paste("Error! Invalid data for `period`. Must be an integer:", `period`))
         }
         self$`period` <- `period`
       }
-      if (!missing(`period_seconds`)) {
+      if (!is.null(`period_seconds`)) {
         if (!(is.numeric(`period_seconds`) && length(`period_seconds`) == 1)) {
           stop(paste("Error! Invalid data for `period_seconds`. Must be an integer:", `period_seconds`))
         }
         self$`period_seconds` <- `period_seconds`
       }
-      if (!missing(`game_seconds`)) {
+      if (!is.null(`game_seconds`)) {
         if (!(is.numeric(`game_seconds`) && length(`game_seconds`) == 1)) {
           stop(paste("Error! Invalid data for `game_seconds`. Must be an integer:", `game_seconds`))
         }
         self$`game_seconds` <- `game_seconds`
-      }
-      if (!missing(`event`)) {
-        if (!(is.character(`event`) && length(`event`) == 1)) {
-          stop(paste("Error! Invalid data for `event`. Must be a string:", `event`))
-        }
-        self$`event` <- `event`
-      }
-      if (!missing(`score_diff`)) {
-        if (!(is.numeric(`score_diff`) && length(`score_diff`) == 1)) {
-          stop(paste("Error! Invalid data for `score_diff`. Must be an integer:", `score_diff`))
-        }
-        self$`score_diff` <- `score_diff`
-      }
-      if (!missing(`forwards_percent`)) {
-        self$`forwards_percent` <- `forwards_percent`
-      }
-      if (!missing(`opp_forwards_percent`)) {
-        self$`opp_forwards_percent` <- `opp_forwards_percent`
-      }
-      if (!missing(`home_score`)) {
-        if (!(is.numeric(`home_score`) && length(`home_score`) == 1)) {
-          stop(paste("Error! Invalid data for `home_score`. Must be an integer:", `home_score`))
-        }
-        self$`home_score` <- `home_score`
-      }
-      if (!missing(`home_score_diff`)) {
-        if (!(is.numeric(`home_score_diff`) && length(`home_score_diff`) == 1)) {
-          stop(paste("Error! Invalid data for `home_score_diff`. Must be an integer:", `home_score_diff`))
-        }
-        self$`home_score_diff` <- `home_score_diff`
-      }
-      if (!missing(`away_score`)) {
-        if (!(is.numeric(`away_score`) && length(`away_score`) == 1)) {
-          stop(paste("Error! Invalid data for `away_score`. Must be an integer:", `away_score`))
-        }
-        self$`away_score` <- `away_score`
-      }
-      if (!missing(`away_score_diff`)) {
-        if (!(is.numeric(`away_score_diff`) && length(`away_score_diff`) == 1)) {
-          stop(paste("Error! Invalid data for `away_score_diff`. Must be an integer:", `away_score_diff`))
-        }
-        self$`away_score_diff` <- `away_score_diff`
-      }
-      if (!missing(`is_home`)) {
-        if (!(is.numeric(`is_home`) && length(`is_home`) == 1)) {
-          stop(paste("Error! Invalid data for `is_home`. Must be an integer:", `is_home`))
-        }
-        self$`is_home` <- `is_home`
-      }
-      if (!missing(`is_away`)) {
-        if (!(is.numeric(`is_away`) && length(`is_away`) == 1)) {
-          stop(paste("Error! Invalid data for `is_away`. Must be an integer:", `is_away`))
-        }
-        self$`is_away` <- `is_away`
-      }
-      if (!missing(`home_skaters`)) {
-        if (!(is.numeric(`home_skaters`) && length(`home_skaters`) == 1)) {
-          stop(paste("Error! Invalid data for `home_skaters`. Must be an integer:", `home_skaters`))
-        }
-        self$`home_skaters` <- `home_skaters`
-      }
-      if (!missing(`away_skaters`)) {
-        if (!(is.numeric(`away_skaters`) && length(`away_skaters`) == 1)) {
-          stop(paste("Error! Invalid data for `away_skaters`. Must be an integer:", `away_skaters`))
-        }
-        self$`away_skaters` <- `away_skaters`
       }
       if (!is.null(`strength_state`)) {
         if (!(is.character(`strength_state`) && length(`strength_state`) == 1)) {
@@ -567,6 +501,12 @@ PbpPublic <- R6::R6Class(
           stop(paste("Error! Invalid data for `opp_team`. Must be a string:", `opp_team`))
         }
         self$`opp_team` <- `opp_team`
+      }
+      if (!is.null(`event`)) {
+        if (!(is.character(`event`) && length(`event`) == 1)) {
+          stop(paste("Error! Invalid data for `event`. Must be a string:", `event`))
+        }
+        self$`event` <- `event`
       }
       if (!is.null(`description`)) {
         if (!(is.character(`description`) && length(`description`) == 1)) {
@@ -639,6 +579,18 @@ PbpPublic <- R6::R6Class(
           stop(paste("Error! Invalid data for `score_state`. Must be a string:", `score_state`))
         }
         self$`score_state` <- `score_state`
+      }
+      if (!is.null(`score_diff`)) {
+        if (!(is.numeric(`score_diff`) && length(`score_diff`) == 1)) {
+          stop(paste("Error! Invalid data for `score_diff`. Must be an integer:", `score_diff`))
+        }
+        self$`score_diff` <- `score_diff`
+      }
+      if (!is.null(`forwards_percent`)) {
+        self$`forwards_percent` <- `forwards_percent`
+      }
+      if (!is.null(`opp_forwards_percent`)) {
+        self$`opp_forwards_percent` <- `opp_forwards_percent`
       }
       if (!is.null(`shot_type`)) {
         if (!(is.character(`shot_type`) && length(`shot_type`) == 1)) {
@@ -774,6 +726,54 @@ PbpPublic <- R6::R6Class(
           stop(paste("Error! Invalid data for `opp_defense_count`. Must be an integer:", `opp_defense_count`))
         }
         self$`opp_defense_count` <- `opp_defense_count`
+      }
+      if (!is.null(`home_score`)) {
+        if (!(is.numeric(`home_score`) && length(`home_score`) == 1)) {
+          stop(paste("Error! Invalid data for `home_score`. Must be an integer:", `home_score`))
+        }
+        self$`home_score` <- `home_score`
+      }
+      if (!is.null(`home_score_diff`)) {
+        if (!(is.numeric(`home_score_diff`) && length(`home_score_diff`) == 1)) {
+          stop(paste("Error! Invalid data for `home_score_diff`. Must be an integer:", `home_score_diff`))
+        }
+        self$`home_score_diff` <- `home_score_diff`
+      }
+      if (!is.null(`away_score`)) {
+        if (!(is.numeric(`away_score`) && length(`away_score`) == 1)) {
+          stop(paste("Error! Invalid data for `away_score`. Must be an integer:", `away_score`))
+        }
+        self$`away_score` <- `away_score`
+      }
+      if (!is.null(`away_score_diff`)) {
+        if (!(is.numeric(`away_score_diff`) && length(`away_score_diff`) == 1)) {
+          stop(paste("Error! Invalid data for `away_score_diff`. Must be an integer:", `away_score_diff`))
+        }
+        self$`away_score_diff` <- `away_score_diff`
+      }
+      if (!is.null(`is_home`)) {
+        if (!(is.numeric(`is_home`) && length(`is_home`) == 1)) {
+          stop(paste("Error! Invalid data for `is_home`. Must be an integer:", `is_home`))
+        }
+        self$`is_home` <- `is_home`
+      }
+      if (!is.null(`is_away`)) {
+        if (!(is.numeric(`is_away`) && length(`is_away`) == 1)) {
+          stop(paste("Error! Invalid data for `is_away`. Must be an integer:", `is_away`))
+        }
+        self$`is_away` <- `is_away`
+      }
+      if (!is.null(`home_skaters`)) {
+        if (!(is.numeric(`home_skaters`) && length(`home_skaters`) == 1)) {
+          stop(paste("Error! Invalid data for `home_skaters`. Must be an integer:", `home_skaters`))
+        }
+        self$`home_skaters` <- `home_skaters`
+      }
+      if (!is.null(`away_skaters`)) {
+        if (!(is.numeric(`away_skaters`) && length(`away_skaters`) == 1)) {
+          stop(paste("Error! Invalid data for `away_skaters`. Must be an integer:", `away_skaters`))
+        }
+        self$`away_skaters` <- `away_skaters`
       }
       if (!is.null(`home_on_api_id`)) {
         if (!(is.character(`home_on_api_id`) && length(`home_on_api_id`) == 1)) {
@@ -2389,160 +2389,6 @@ PbpPublic <- R6::R6Class(
     #' @param input the JSON input
     validateJSON = function(input) {
       input_json <- jsonlite::fromJSON(input)
-      # check the required field `id`
-      if (!is.null(input_json$`id`)) {
-        if (!(is.numeric(input_json$`id`) && length(input_json$`id`) == 1)) {
-          stop(paste("Error! Invalid data for `id`. Must be an integer:", input_json$`id`))
-        }
-      } else {
-        stop(paste("The JSON input `", input, "` is invalid for PbpPublic: the required field `id` is missing."))
-      }
-      # check the required field `season`
-      if (!is.null(input_json$`season`)) {
-        if (!(is.numeric(input_json$`season`) && length(input_json$`season`) == 1)) {
-          stop(paste("Error! Invalid data for `season`. Must be an integer:", input_json$`season`))
-        }
-      } else {
-        stop(paste("The JSON input `", input, "` is invalid for PbpPublic: the required field `season` is missing."))
-      }
-      # check the required field `session`
-      if (!is.null(input_json$`session`)) {
-        if (!(is.character(input_json$`session`) && length(input_json$`session`) == 1)) {
-          stop(paste("Error! Invalid data for `session`. Must be a string:", input_json$`session`))
-        }
-      } else {
-        stop(paste("The JSON input `", input, "` is invalid for PbpPublic: the required field `session` is missing."))
-      }
-      # check the required field `game_id`
-      if (!is.null(input_json$`game_id`)) {
-        if (!(is.numeric(input_json$`game_id`) && length(input_json$`game_id`) == 1)) {
-          stop(paste("Error! Invalid data for `game_id`. Must be an integer:", input_json$`game_id`))
-        }
-      } else {
-        stop(paste("The JSON input `", input, "` is invalid for PbpPublic: the required field `game_id` is missing."))
-      }
-      # check the required field `event_idx`
-      if (!is.null(input_json$`event_idx`)) {
-        if (!(is.numeric(input_json$`event_idx`) && length(input_json$`event_idx`) == 1)) {
-          stop(paste("Error! Invalid data for `event_idx`. Must be an integer:", input_json$`event_idx`))
-        }
-      } else {
-        stop(paste("The JSON input `", input, "` is invalid for PbpPublic: the required field `event_idx` is missing."))
-      }
-      # check the required field `period`
-      if (!is.null(input_json$`period`)) {
-        if (!(is.numeric(input_json$`period`) && length(input_json$`period`) == 1)) {
-          stop(paste("Error! Invalid data for `period`. Must be an integer:", input_json$`period`))
-        }
-      } else {
-        stop(paste("The JSON input `", input, "` is invalid for PbpPublic: the required field `period` is missing."))
-      }
-      # check the required field `period_seconds`
-      if (!is.null(input_json$`period_seconds`)) {
-        if (!(is.numeric(input_json$`period_seconds`) && length(input_json$`period_seconds`) == 1)) {
-          stop(paste("Error! Invalid data for `period_seconds`. Must be an integer:", input_json$`period_seconds`))
-        }
-      } else {
-        stop(paste("The JSON input `", input, "` is invalid for PbpPublic: the required field `period_seconds` is missing."))
-      }
-      # check the required field `game_seconds`
-      if (!is.null(input_json$`game_seconds`)) {
-        if (!(is.numeric(input_json$`game_seconds`) && length(input_json$`game_seconds`) == 1)) {
-          stop(paste("Error! Invalid data for `game_seconds`. Must be an integer:", input_json$`game_seconds`))
-        }
-      } else {
-        stop(paste("The JSON input `", input, "` is invalid for PbpPublic: the required field `game_seconds` is missing."))
-      }
-      # check the required field `event`
-      if (!is.null(input_json$`event`)) {
-        if (!(is.character(input_json$`event`) && length(input_json$`event`) == 1)) {
-          stop(paste("Error! Invalid data for `event`. Must be a string:", input_json$`event`))
-        }
-      } else {
-        stop(paste("The JSON input `", input, "` is invalid for PbpPublic: the required field `event` is missing."))
-      }
-      # check the required field `score_diff`
-      if (!is.null(input_json$`score_diff`)) {
-        if (!(is.numeric(input_json$`score_diff`) && length(input_json$`score_diff`) == 1)) {
-          stop(paste("Error! Invalid data for `score_diff`. Must be an integer:", input_json$`score_diff`))
-        }
-      } else {
-        stop(paste("The JSON input `", input, "` is invalid for PbpPublic: the required field `score_diff` is missing."))
-      }
-      # check the required field `forwards_percent`
-      if (!is.null(input_json$`forwards_percent`)) {
-      } else {
-        stop(paste("The JSON input `", input, "` is invalid for PbpPublic: the required field `forwards_percent` is missing."))
-      }
-      # check the required field `opp_forwards_percent`
-      if (!is.null(input_json$`opp_forwards_percent`)) {
-      } else {
-        stop(paste("The JSON input `", input, "` is invalid for PbpPublic: the required field `opp_forwards_percent` is missing."))
-      }
-      # check the required field `home_score`
-      if (!is.null(input_json$`home_score`)) {
-        if (!(is.numeric(input_json$`home_score`) && length(input_json$`home_score`) == 1)) {
-          stop(paste("Error! Invalid data for `home_score`. Must be an integer:", input_json$`home_score`))
-        }
-      } else {
-        stop(paste("The JSON input `", input, "` is invalid for PbpPublic: the required field `home_score` is missing."))
-      }
-      # check the required field `home_score_diff`
-      if (!is.null(input_json$`home_score_diff`)) {
-        if (!(is.numeric(input_json$`home_score_diff`) && length(input_json$`home_score_diff`) == 1)) {
-          stop(paste("Error! Invalid data for `home_score_diff`. Must be an integer:", input_json$`home_score_diff`))
-        }
-      } else {
-        stop(paste("The JSON input `", input, "` is invalid for PbpPublic: the required field `home_score_diff` is missing."))
-      }
-      # check the required field `away_score`
-      if (!is.null(input_json$`away_score`)) {
-        if (!(is.numeric(input_json$`away_score`) && length(input_json$`away_score`) == 1)) {
-          stop(paste("Error! Invalid data for `away_score`. Must be an integer:", input_json$`away_score`))
-        }
-      } else {
-        stop(paste("The JSON input `", input, "` is invalid for PbpPublic: the required field `away_score` is missing."))
-      }
-      # check the required field `away_score_diff`
-      if (!is.null(input_json$`away_score_diff`)) {
-        if (!(is.numeric(input_json$`away_score_diff`) && length(input_json$`away_score_diff`) == 1)) {
-          stop(paste("Error! Invalid data for `away_score_diff`. Must be an integer:", input_json$`away_score_diff`))
-        }
-      } else {
-        stop(paste("The JSON input `", input, "` is invalid for PbpPublic: the required field `away_score_diff` is missing."))
-      }
-      # check the required field `is_home`
-      if (!is.null(input_json$`is_home`)) {
-        if (!(is.numeric(input_json$`is_home`) && length(input_json$`is_home`) == 1)) {
-          stop(paste("Error! Invalid data for `is_home`. Must be an integer:", input_json$`is_home`))
-        }
-      } else {
-        stop(paste("The JSON input `", input, "` is invalid for PbpPublic: the required field `is_home` is missing."))
-      }
-      # check the required field `is_away`
-      if (!is.null(input_json$`is_away`)) {
-        if (!(is.numeric(input_json$`is_away`) && length(input_json$`is_away`) == 1)) {
-          stop(paste("Error! Invalid data for `is_away`. Must be an integer:", input_json$`is_away`))
-        }
-      } else {
-        stop(paste("The JSON input `", input, "` is invalid for PbpPublic: the required field `is_away` is missing."))
-      }
-      # check the required field `home_skaters`
-      if (!is.null(input_json$`home_skaters`)) {
-        if (!(is.numeric(input_json$`home_skaters`) && length(input_json$`home_skaters`) == 1)) {
-          stop(paste("Error! Invalid data for `home_skaters`. Must be an integer:", input_json$`home_skaters`))
-        }
-      } else {
-        stop(paste("The JSON input `", input, "` is invalid for PbpPublic: the required field `home_skaters` is missing."))
-      }
-      # check the required field `away_skaters`
-      if (!is.null(input_json$`away_skaters`)) {
-        if (!(is.numeric(input_json$`away_skaters`) && length(input_json$`away_skaters`) == 1)) {
-          stop(paste("Error! Invalid data for `away_skaters`. Must be an integer:", input_json$`away_skaters`))
-        }
-      } else {
-        stop(paste("The JSON input `", input, "` is invalid for PbpPublic: the required field `away_skaters` is missing."))
-      }
     },
 
     #' @description
@@ -2558,106 +2404,6 @@ PbpPublic <- R6::R6Class(
     #'
     #' @return true if the values in all fields are valid.
     isValid = function() {
-      # check if the required `id` is null
-      if (is.null(self$`id`)) {
-        return(FALSE)
-      }
-
-      # check if the required `season` is null
-      if (is.null(self$`season`)) {
-        return(FALSE)
-      }
-
-      # check if the required `session` is null
-      if (is.null(self$`session`)) {
-        return(FALSE)
-      }
-
-      # check if the required `game_id` is null
-      if (is.null(self$`game_id`)) {
-        return(FALSE)
-      }
-
-      # check if the required `event_idx` is null
-      if (is.null(self$`event_idx`)) {
-        return(FALSE)
-      }
-
-      # check if the required `period` is null
-      if (is.null(self$`period`)) {
-        return(FALSE)
-      }
-
-      # check if the required `period_seconds` is null
-      if (is.null(self$`period_seconds`)) {
-        return(FALSE)
-      }
-
-      # check if the required `game_seconds` is null
-      if (is.null(self$`game_seconds`)) {
-        return(FALSE)
-      }
-
-      # check if the required `event` is null
-      if (is.null(self$`event`)) {
-        return(FALSE)
-      }
-
-      # check if the required `score_diff` is null
-      if (is.null(self$`score_diff`)) {
-        return(FALSE)
-      }
-
-      # check if the required `forwards_percent` is null
-      if (is.null(self$`forwards_percent`)) {
-        return(FALSE)
-      }
-
-      # check if the required `opp_forwards_percent` is null
-      if (is.null(self$`opp_forwards_percent`)) {
-        return(FALSE)
-      }
-
-      # check if the required `home_score` is null
-      if (is.null(self$`home_score`)) {
-        return(FALSE)
-      }
-
-      # check if the required `home_score_diff` is null
-      if (is.null(self$`home_score_diff`)) {
-        return(FALSE)
-      }
-
-      # check if the required `away_score` is null
-      if (is.null(self$`away_score`)) {
-        return(FALSE)
-      }
-
-      # check if the required `away_score_diff` is null
-      if (is.null(self$`away_score_diff`)) {
-        return(FALSE)
-      }
-
-      # check if the required `is_home` is null
-      if (is.null(self$`is_home`)) {
-        return(FALSE)
-      }
-
-      # check if the required `is_away` is null
-      if (is.null(self$`is_away`)) {
-        return(FALSE)
-      }
-
-      # check if the required `home_skaters` is null
-      if (is.null(self$`home_skaters`)) {
-        return(FALSE)
-      }
-
-      # check if the required `away_skaters` is null
-      if (is.null(self$`away_skaters`)) {
-        return(FALSE)
-      }
-
       TRUE
     },
 
@@ -2667,106 +2413,6 @@ PbpPublic <- R6::R6Class(
     #' @return A list of invalid fields (if any).
     getInvalidFields = function() {
       invalid_fields <- list()
-      # check if the required `id` is null
-      if (is.null(self$`id`)) {
-        invalid_fields["id"] <- "Non-nullable required field `id` cannot be null."
-      }
-
-      # check if the required `season` is null
-      if (is.null(self$`season`)) {
-        invalid_fields["season"] <- "Non-nullable required field `season` cannot be null."
-      }
-
-      # check if the required `session` is null
-      if (is.null(self$`session`)) {
-        invalid_fields["session"] <- "Non-nullable required field `session` cannot be null."
-      }
-
-      # check if the required `game_id` is null
-      if (is.null(self$`game_id`)) {
-        invalid_fields["game_id"] <- "Non-nullable required field `game_id` cannot be null."
-      }
-
-      # check if the required `event_idx` is null
-      if (is.null(self$`event_idx`)) {
-        invalid_fields["event_idx"] <- "Non-nullable required field `event_idx` cannot be null."
-      }
-
-      # check if the required `period` is null
-      if (is.null(self$`period`)) {
-        invalid_fields["period"] <- "Non-nullable required field `period` cannot be null."
-      }
-
-      # check if the required `period_seconds` is null
-      if (is.null(self$`period_seconds`)) {
-        invalid_fields["period_seconds"] <- "Non-nullable required field `period_seconds` cannot be null."
-      }
-
-      # check if the required `game_seconds` is null
-      if (is.null(self$`game_seconds`)) {
-        invalid_fields["game_seconds"] <- "Non-nullable required field `game_seconds` cannot be null."
-      }
-
-      # check if the required `event` is null
-      if (is.null(self$`event`)) {
-        invalid_fields["event"] <- "Non-nullable required field `event` cannot be null."
-      }
-
-      # check if the required `score_diff` is null
-      if (is.null(self$`score_diff`)) {
-        invalid_fields["score_diff"] <- "Non-nullable required field `score_diff` cannot be null."
-      }
-
-      # check if the required `forwards_percent` is null
-      if (is.null(self$`forwards_percent`)) {
-        invalid_fields["forwards_percent"] <- "Non-nullable required field `forwards_percent` cannot be null."
-      }
-
-      # check if the required `opp_forwards_percent` is null
-      if (is.null(self$`opp_forwards_percent`)) {
-        invalid_fields["opp_forwards_percent"] <- "Non-nullable required field `opp_forwards_percent` cannot be null."
-      }
-
-      # check if the required `home_score` is null
-      if (is.null(self$`home_score`)) {
-        invalid_fields["home_score"] <- "Non-nullable required field `home_score` cannot be null."
-      }
-
-      # check if the required `home_score_diff` is null
-      if (is.null(self$`home_score_diff`)) {
-        invalid_fields["home_score_diff"] <- "Non-nullable required field `home_score_diff` cannot be null."
-      }
-
-      # check if the required `away_score` is null
-      if (is.null(self$`away_score`)) {
-        invalid_fields["away_score"] <- "Non-nullable required field `away_score` cannot be null."
-      }
-
-      # check if the required `away_score_diff` is null
-      if (is.null(self$`away_score_diff`)) {
-        invalid_fields["away_score_diff"] <- "Non-nullable required field `away_score_diff` cannot be null."
-      }
-
-      # check if the required `is_home` is null
-      if (is.null(self$`is_home`)) {
-        invalid_fields["is_home"] <- "Non-nullable required field `is_home` cannot be null."
-      }
-
-      # check if the required `is_away` is null
-      if (is.null(self$`is_away`)) {
-        invalid_fields["is_away"] <- "Non-nullable required field `is_away` cannot be null."
-      }
-
-      # check if the required `home_skaters` is null
-      if (is.null(self$`home_skaters`)) {
-        invalid_fields["home_skaters"] <- "Non-nullable required field `home_skaters` cannot be null."
-      }
-
-      # check if the required `away_skaters` is null
-      if (is.null(self$`away_skaters`)) {
-        invalid_fields["away_skaters"] <- "Non-nullable required field `away_skaters` cannot be null."
-      }
-
       invalid_fields
     },
 

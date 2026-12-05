@@ -4,11 +4,11 @@
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **character** |  | 
-**api_id** | **integer** |  | 
-**season** | **integer** |  | 
-**session** | **character** |  | 
-**situation** | **character** |  | 
+**id** | **character** |  | [optional] 
+**api_id** | **integer** |  | [optional] 
+**season** | **integer** |  | [optional] 
+**session** | **character** |  | [optional] 
+**situation** | **character** |  | [optional] 
 **team** | **character** |  | [optional] 
 **pos** | **character** |  | [optional] 
 **pos2** | **character** |  | [optional] 

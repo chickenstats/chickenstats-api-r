@@ -7,9 +7,9 @@
 #' @title PlayerPublic
 #' @description PlayerPublic Class
 #' @format An \code{R6Class} generator object
-#' @field api_id  integer
+#' @field api_id  integer [optional]
 #' @field eh_id  character [optional]
-#' @field name  character
+#' @field name  character [optional]
 #' @field position  character [optional]
 #' @field shoots  character [optional]
 #' @field catches  character [optional]
@@ -44,8 +44,8 @@ PlayerPublic <- R6::R6Class(
     #' Initialize a new PlayerPublic class.
     #'
     #' @param api_id api_id
-    #' @param name name
     #' @param eh_id eh_id
+    #' @param name name
     #' @param position position
     #' @param shoots shoots
     #' @param catches catches
@@ -57,24 +57,24 @@ PlayerPublic <- R6::R6Class(
     #' @param height height
     #' @param weight weight
     #' @param ... Other optional arguments.
-    initialize = function(`api_id`, `name`, `eh_id` = NULL, `position` = NULL, `shoots` = NULL, `catches` = NULL, `birth_date` = NULL, `birth_city` = NULL, `birth_state_province` = NULL, `birth_country` = NULL, `nationality` = NULL, `height` = NULL, `weight` = NULL, ...) {
-      if (!missing(`api_id`)) {
+    initialize = function(`api_id` = NULL, `eh_id` = NULL, `name` = NULL, `position` = NULL, `shoots` = NULL, `catches` = NULL, `birth_date` = NULL, `birth_city` = NULL, `birth_state_province` = NULL, `birth_country` = NULL, `nationality` = NULL, `height` = NULL, `weight` = NULL, ...) {
+      if (!is.null(`api_id`)) {
         if (!(is.numeric(`api_id`) && length(`api_id`) == 1)) {
           stop(paste("Error! Invalid data for `api_id`. Must be an integer:", `api_id`))
         }
         self$`api_id` <- `api_id`
-      }
-      if (!missing(`name`)) {
-        if (!(is.character(`name`) && length(`name`) == 1)) {
-          stop(paste("Error! Invalid data for `name`. Must be a string:", `name`))
-        }
-        self$`name` <- `name`
       }
       if (!is.null(`eh_id`)) {
         if (!(is.character(`eh_id`) && length(`eh_id`) == 1)) {
           stop(paste("Error! Invalid data for `eh_id`. Must be a string:", `eh_id`))
         }
         self$`eh_id` <- `eh_id`
+      }
+      if (!is.null(`name`)) {
+        if (!(is.character(`name`) && length(`name`) == 1)) {
+          stop(paste("Error! Invalid data for `name`. Must be a string:", `name`))
+        }
+        self$`name` <- `name`
       }
       if (!is.null(`position`)) {
         if (!(is.character(`position`) && length(`position`) == 1)) {
@@ -310,22 +310,6 @@ PlayerPublic <- R6::R6Class(
     #' @param input the JSON input
     validateJSON = function(input) {
       input_json <- jsonlite::fromJSON(input)
-      # check the required field `api_id`
-      if (!is.null(input_json$`api_id`)) {
-        if (!(is.numeric(input_json$`api_id`) && length(input_json$`api_id`) == 1)) {
-          stop(paste("Error! Invalid data for `api_id`. Must be an integer:", input_json$`api_id`))
-        }
-      } else {
-        stop(paste("The JSON input `", input, "` is invalid for PlayerPublic: the required field `api_id` is missing."))
-      }
-      # check the required field `name`
-      if (!is.null(input_json$`name`)) {
-        if (!(is.character(input_json$`name`) && length(input_json$`name`) == 1)) {
-          stop(paste("Error! Invalid data for `name`. Must be a string:", input_json$`name`))
-        }
-      } else {
-        stop(paste("The JSON input `", input, "` is invalid for PlayerPublic: the required field `name` is missing."))
-      }
     },
 
     #' @description
@@ -341,16 +325,6 @@ PlayerPublic <- R6::R6Class(
     #'
     #' @return true if the values in all fields are valid.
     isValid = function() {
-      # check if the required `api_id` is null
-      if (is.null(self$`api_id`)) {
-        return(FALSE)
-      }
-
-      # check if the required `name` is null
-      if (is.null(self$`name`)) {
-        return(FALSE)
-      }
-
       TRUE
     },
 
@@ -360,16 +334,6 @@ PlayerPublic <- R6::R6Class(
     #' @return A list of invalid fields (if any).
     getInvalidFields = function() {
       invalid_fields <- list()
-      # check if the required `api_id` is null
-      if (is.null(self$`api_id`)) {
-        invalid_fields["api_id"] <- "Non-nullable required field `api_id` cannot be null."
-      }
-
-      # check if the required `name` is null
-      if (is.null(self$`name`)) {
-        invalid_fields["name"] <- "Non-nullable required field `name` cannot be null."
-      }
-
       invalid_fields
     },
 

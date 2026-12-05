@@ -4,16 +4,16 @@
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**season** | **integer** |  | 
-**session** | **character** |  | 
-**game_id** | **integer** |  | 
-**event_team** | **character** |  | 
+**season** | **integer** |  | [optional] 
+**session** | **character** |  | [optional] 
+**game_id** | **integer** |  | [optional] 
+**event_team** | **character** |  | [optional] 
 **event** | **character** |  | [optional] 
 **event_type** | **character** |  | [optional] 
 **description** | **character** |  | [optional] 
-**period** | **integer** |  | 
-**period_seconds** | **integer** |  | 
-**game_seconds** | **integer** |  | 
+**period** | **integer** |  | [optional] 
+**period_seconds** | **integer** |  | [optional] 
+**game_seconds** | **integer** |  | [optional] 
 **change_on_count** | **integer** |  | [optional] 
 **change_off_count** | **integer** |  | [optional] 
 **change_on_api_id** | **character** |  | [optional] 
@@ -30,7 +30,7 @@ Name | Type | Description | Notes
 **change_off_goalie_count** | **integer** |  | [optional] 
 **change_on_goalie_api_id** | **character** |  | [optional] 
 **change_off_goalie_api_id** | **character** |  | [optional] 
-**is_home** | **integer** |  | 
+**is_home** | **integer** |  | [optional] 
 **game** | [**GamePublic**](GamePublic.md) |  | [optional] 
 
 

@@ -7,17 +7,17 @@
 #' @title GamePublic
 #' @description GamePublic Class
 #' @format An \code{R6Class} generator object
-#' @field game_id  integer
-#' @field season  integer
-#' @field session  character
-#' @field game_date  character
+#' @field game_id  integer [optional]
+#' @field season  integer [optional]
+#' @field session  character [optional]
+#' @field game_date  character [optional]
 #' @field start_time  character [optional]
 #' @field start_time_utc  character [optional]
 #' @field game_state  character [optional]
 #' @field game_schedule_state  character [optional]
 #' @field game_outcome  character [optional]
-#' @field home_team  character
-#' @field away_team  character
+#' @field home_team  character [optional]
+#' @field away_team  character [optional]
 #' @field home_score  integer [optional]
 #' @field away_score  integer [optional]
 #' @field venue  character [optional]
@@ -55,13 +55,13 @@ GamePublic <- R6::R6Class(
     #' @param season season
     #' @param session session
     #' @param game_date game_date
-    #' @param home_team home_team
-    #' @param away_team away_team
     #' @param start_time start_time
     #' @param start_time_utc start_time_utc
     #' @param game_state game_state
     #' @param game_schedule_state game_schedule_state
     #' @param game_outcome game_outcome
+    #' @param home_team home_team
+    #' @param away_team away_team
     #' @param home_score home_score
     #' @param away_score away_score
     #' @param venue venue
@@ -69,42 +69,30 @@ GamePublic <- R6::R6Class(
     #' @param venue_timezone venue_timezone
     #' @param neutral_site neutral_site
     #' @param ... Other optional arguments.
-    initialize = function(`game_id`, `season`, `session`, `game_date`, `home_team`, `away_team`, `start_time` = NULL, `start_time_utc` = NULL, `game_state` = NULL, `game_schedule_state` = NULL, `game_outcome` = NULL, `home_score` = NULL, `away_score` = NULL, `venue` = NULL, `venue_location` = NULL, `venue_timezone` = NULL, `neutral_site` = NULL, ...) {
-      if (!missing(`game_id`)) {
+    initialize = function(`game_id` = NULL, `season` = NULL, `session` = NULL, `game_date` = NULL, `start_time` = NULL, `start_time_utc` = NULL, `game_state` = NULL, `game_schedule_state` = NULL, `game_outcome` = NULL, `home_team` = NULL, `away_team` = NULL, `home_score` = NULL, `away_score` = NULL, `venue` = NULL, `venue_location` = NULL, `venue_timezone` = NULL, `neutral_site` = NULL, ...) {
+      if (!is.null(`game_id`)) {
         if (!(is.numeric(`game_id`) && length(`game_id`) == 1)) {
           stop(paste("Error! Invalid data for `game_id`. Must be an integer:", `game_id`))
         }
         self$`game_id` <- `game_id`
       }
-      if (!missing(`season`)) {
+      if (!is.null(`season`)) {
         if (!(is.numeric(`season`) && length(`season`) == 1)) {
           stop(paste("Error! Invalid data for `season`. Must be an integer:", `season`))
         }
         self$`season` <- `season`
       }
-      if (!missing(`session`)) {
+      if (!is.null(`session`)) {
         if (!(is.character(`session`) && length(`session`) == 1)) {
           stop(paste("Error! Invalid data for `session`. Must be a string:", `session`))
         }
         self$`session` <- `session`
       }
-      if (!missing(`game_date`)) {
+      if (!is.null(`game_date`)) {
         if (!(is.character(`game_date`) && length(`game_date`) == 1)) {
           stop(paste("Error! Invalid data for `game_date`. Must be a string:", `game_date`))
         }
         self$`game_date` <- `game_date`
-      }
-      if (!missing(`home_team`)) {
-        if (!(is.character(`home_team`) && length(`home_team`) == 1)) {
-          stop(paste("Error! Invalid data for `home_team`. Must be a string:", `home_team`))
-        }
-        self$`home_team` <- `home_team`
-      }
-      if (!missing(`away_team`)) {
-        if (!(is.character(`away_team`) && length(`away_team`) == 1)) {
-          stop(paste("Error! Invalid data for `away_team`. Must be a string:", `away_team`))
-        }
-        self$`away_team` <- `away_team`
       }
       if (!is.null(`start_time`)) {
         if (!(is.character(`start_time`) && length(`start_time`) == 1)) {
@@ -135,6 +123,18 @@ GamePublic <- R6::R6Class(
           stop(paste("Error! Invalid data for `game_outcome`. Must be a string:", `game_outcome`))
         }
         self$`game_outcome` <- `game_outcome`
+      }
+      if (!is.null(`home_team`)) {
+        if (!(is.character(`home_team`) && length(`home_team`) == 1)) {
+          stop(paste("Error! Invalid data for `home_team`. Must be a string:", `home_team`))
+        }
+        self$`home_team` <- `home_team`
+      }
+      if (!is.null(`away_team`)) {
+        if (!(is.character(`away_team`) && length(`away_team`) == 1)) {
+          stop(paste("Error! Invalid data for `away_team`. Must be a string:", `away_team`))
+        }
+        self$`away_team` <- `away_team`
       }
       if (!is.null(`home_score`)) {
         if (!(is.numeric(`home_score`) && length(`home_score`) == 1)) {
@@ -381,54 +381,6 @@ GamePublic <- R6::R6Class(
     #' @param input the JSON input
     validateJSON = function(input) {
       input_json <- jsonlite::fromJSON(input)
-      # check the required field `game_id`
-      if (!is.null(input_json$`game_id`)) {
-        if (!(is.numeric(input_json$`game_id`) && length(input_json$`game_id`) == 1)) {
-          stop(paste("Error! Invalid data for `game_id`. Must be an integer:", input_json$`game_id`))
-        }
-      } else {
-        stop(paste("The JSON input `", input, "` is invalid for GamePublic: the required field `game_id` is missing."))
-      }
-      # check the required field `season`
-      if (!is.null(input_json$`season`)) {
-        if (!(is.numeric(input_json$`season`) && length(input_json$`season`) == 1)) {
-          stop(paste("Error! Invalid data for `season`. Must be an integer:", input_json$`season`))
-        }
-      } else {
-        stop(paste("The JSON input `", input, "` is invalid for GamePublic: the required field `season` is missing."))
-      }
-      # check the required field `session`
-      if (!is.null(input_json$`session`)) {
-        if (!(is.character(input_json$`session`) && length(input_json$`session`) == 1)) {
-          stop(paste("Error! Invalid data for `session`. Must be a string:", input_json$`session`))
-        }
-      } else {
-        stop(paste("The JSON input `", input, "` is invalid for GamePublic: the required field `session` is missing."))
-      }
-      # check the required field `game_date`
-      if (!is.null(input_json$`game_date`)) {
-        if (!(is.character(input_json$`game_date`) && length(input_json$`game_date`) == 1)) {
-          stop(paste("Error! Invalid data for `game_date`. Must be a string:", input_json$`game_date`))
-        }
-      } else {
-        stop(paste("The JSON input `", input, "` is invalid for GamePublic: the required field `game_date` is missing."))
-      }
-      # check the required field `home_team`
-      if (!is.null(input_json$`home_team`)) {
-        if (!(is.character(input_json$`home_team`) && length(input_json$`home_team`) == 1)) {
-          stop(paste("Error! Invalid data for `home_team`. Must be a string:", input_json$`home_team`))
-        }
-      } else {
-        stop(paste("The JSON input `", input, "` is invalid for GamePublic: the required field `home_team` is missing."))
-      }
-      # check the required field `away_team`
-      if (!is.null(input_json$`away_team`)) {
-        if (!(is.character(input_json$`away_team`) && length(input_json$`away_team`) == 1)) {
-          stop(paste("Error! Invalid data for `away_team`. Must be a string:", input_json$`away_team`))
-        }
-      } else {
-        stop(paste("The JSON input `", input, "` is invalid for GamePublic: the required field `away_team` is missing."))
-      }
     },
 
     #' @description
@@ -444,36 +396,6 @@ GamePublic <- R6::R6Class(
     #'
     #' @return true if the values in all fields are valid.
     isValid = function() {
-      # check if the required `game_id` is null
-      if (is.null(self$`game_id`)) {
-        return(FALSE)
-      }
-
-      # check if the required `season` is null
-      if (is.null(self$`season`)) {
-        return(FALSE)
-      }
-
-      # check if the required `session` is null
-      if (is.null(self$`session`)) {
-        return(FALSE)
-      }
-
-      # check if the required `game_date` is null
-      if (is.null(self$`game_date`)) {
-        return(FALSE)
-      }
-
-      # check if the required `home_team` is null
-      if (is.null(self$`home_team`)) {
-        return(FALSE)
-      }
-
-      # check if the required `away_team` is null
-      if (is.null(self$`away_team`)) {
-        return(FALSE)
-      }
-
       TRUE
     },
 
@@ -483,36 +405,6 @@ GamePublic <- R6::R6Class(
     #' @return A list of invalid fields (if any).
     getInvalidFields = function() {
       invalid_fields <- list()
-      # check if the required `game_id` is null
-      if (is.null(self$`game_id`)) {
-        invalid_fields["game_id"] <- "Non-nullable required field `game_id` cannot be null."
-      }
-
-      # check if the required `season` is null
-      if (is.null(self$`season`)) {
-        invalid_fields["season"] <- "Non-nullable required field `season` cannot be null."
-      }
-
-      # check if the required `session` is null
-      if (is.null(self$`session`)) {
-        invalid_fields["session"] <- "Non-nullable required field `session` cannot be null."
-      }
-
-      # check if the required `game_date` is null
-      if (is.null(self$`game_date`)) {
-        invalid_fields["game_date"] <- "Non-nullable required field `game_date` cannot be null."
-      }
-
-      # check if the required `home_team` is null
-      if (is.null(self$`home_team`)) {
-        invalid_fields["home_team"] <- "Non-nullable required field `home_team` cannot be null."
-      }
-
-      # check if the required `away_team` is null
-      if (is.null(self$`away_team`)) {
-        invalid_fields["away_team"] <- "Non-nullable required field `away_team` cannot be null."
-      }
-
       invalid_fields
     },
 

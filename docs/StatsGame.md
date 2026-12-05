@@ -4,12 +4,12 @@
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**season** | **integer** |  | 
-**session** | **character** |  | 
-**game_id** | **integer** |  | 
-**api_id** | **integer** |  | 
+**season** | **integer** |  | [optional] 
+**session** | **character** |  | [optional] 
+**game_id** | **integer** |  | [optional] 
+**api_id** | **integer** |  | [optional] 
 **position** | **character** |  | [optional] 
-**team** | **character** |  | 
+**team** | **character** |  | [optional] 
 **opp_team** | **character** |  | [optional] 
 **strength_state** | **character** |  | [optional] 
 **period** | **integer** |  | [optional] 
@@ -20,7 +20,7 @@ Name | Type | Description | Notes
 **opp_forwards_api_id** | **character** |  | [optional] 
 **opp_defense_api_id** | **character** |  | [optional] 
 **opp_goalie_api_id** | **integer** |  | [optional] 
-**toi** | **numeric** |  | 
+**toi** | **numeric** |  | [optional] 
 **g** | **integer** |  | [optional] [default to 0] 
 **g_adj** | **numeric** |  | [optional] [default to 0] 
 **ihdg** | **integer** |  | [optional] [default to 0] 

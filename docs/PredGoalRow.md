@@ -4,16 +4,16 @@
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**game_id** | **integer** |  | 
-**event_idx** | **integer** |  | 
-**season** | **integer** |  | 
-**session** | **character** |  | 
-**event** | **character** |  | 
-**period** | **integer** |  | 
-**period_seconds** | **integer** |  | 
-**player_1_api_id** | **integer** |  | 
-**base_xg** | **numeric** |  | 
-**context_xg** | **numeric** |  | 
-**pred_goal** | **numeric** |  | 
+**game_id** | **integer** |  | [optional] 
+**event_idx** | **integer** |  | [optional] 
+**season** | **integer** |  | [optional] 
+**session** | **character** |  | [optional] 
+**event** | **character** |  | [optional] 
+**period** | **integer** |  | [optional] 
+**period_seconds** | **integer** |  | [optional] 
+**player_1_api_id** | **integer** |  | [optional] 
+**base_xg** | **numeric** |  | [optional] 
+**context_xg** | **numeric** |  | [optional] 
+**pred_goal** | **numeric** |  | [optional] 
 
 

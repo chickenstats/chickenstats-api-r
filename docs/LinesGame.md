@@ -4,7 +4,7 @@
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**toi** | **numeric** |  | 
+**toi** | **numeric** |  | [optional] 
 **gf** | **integer** |  | [optional] [default to 0] 
 **ga** | **integer** |  | [optional] [default to 0] 
 **gf_adj** | **numeric** |  | [optional] [default to 0] 
@@ -82,10 +82,10 @@ Name | Type | Description | Notes
 **pend4** | **integer** |  | [optional] [default to 0] 
 **pend5** | **integer** |  | [optional] [default to 0] 
 **pend10** | **integer** |  | [optional] [default to 0] 
-**season** | **integer** |  | 
-**session** | **character** |  | 
-**game_id** | **integer** |  | 
-**team** | **character** |  | 
+**season** | **integer** |  | [optional] 
+**session** | **character** |  | [optional] 
+**game_id** | **integer** |  | [optional] 
+**team** | **character** |  | [optional] 
 **opp_team** | **character** |  | [optional] 
 **strength_state** | **character** |  | [optional] 
 **period** | **integer** |  | [optional] 

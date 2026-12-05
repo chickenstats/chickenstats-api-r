@@ -7,12 +7,12 @@
 #' @title StatsGame
 #' @description StatsGame Class
 #' @format An \code{R6Class} generator object
-#' @field season  integer
-#' @field session  character
-#' @field game_id  integer
-#' @field api_id  integer
+#' @field season  integer [optional]
+#' @field session  character [optional]
+#' @field game_id  integer [optional]
+#' @field api_id  integer [optional]
 #' @field position  character [optional]
-#' @field team  character
+#' @field team  character [optional]
 #' @field opp_team  character [optional]
 #' @field strength_state  character [optional]
 #' @field period  integer [optional]
@@ -23,7 +23,7 @@
 #' @field opp_forwards_api_id  character [optional]
 #' @field opp_defense_api_id  character [optional]
 #' @field opp_goalie_api_id  integer [optional]
-#' @field toi  numeric
+#' @field toi  numeric [optional]
 #' @field g  integer [optional]
 #' @field g_adj  numeric [optional]
 #' @field ihdg  integer [optional]
@@ -313,9 +313,8 @@ StatsGame <- R6::R6Class(
     #' @param session session
     #' @param game_id game_id
     #' @param api_id api_id
-    #' @param team team
-    #' @param toi toi
     #' @param position position
+    #' @param team team
     #' @param opp_team opp_team
     #' @param strength_state strength_state
     #' @param period period
@@ -326,6 +325,7 @@ StatsGame <- R6::R6Class(
     #' @param opp_forwards_api_id opp_forwards_api_id
     #' @param opp_defense_api_id opp_defense_api_id
     #' @param opp_goalie_api_id opp_goalie_api_id
+    #' @param toi toi
     #' @param g g. Default to 0.
     #' @param g_adj g_adj. Default to 0.
     #' @param ihdg ihdg. Default to 0.
@@ -456,45 +456,42 @@ StatsGame <- R6::R6Class(
     #' @param player player
     #' @param game game
     #' @param ... Other optional arguments.
-    initialize = function(`season`, `session`, `game_id`, `api_id`, `team`, `toi`, `position` = NULL, `opp_team` = NULL, `strength_state` = NULL, `period` = NULL, `score_state` = NULL, `forwards_api_id` = NULL, `defense_api_id` = NULL, `own_goalie_api_id` = NULL, `opp_forwards_api_id` = NULL, `opp_defense_api_id` = NULL, `opp_goalie_api_id` = NULL, `g` = 0, `g_adj` = 0, `ihdg` = 0, `a1` = 0, `a2` = 0, `base_ixg` = 0, `base_ixg_adj` = 0, `ixg` = 0, `ixg_adj` = 0, `context_ixg` = 0, `context_ixg_adj` = 0, `isf` = 0, `isf_adj` = 0, `ihdsf` = 0, `imsf` = 0, `imsf_adj` = 0, `ihdm` = 0, `iff` = 0, `iff_adj` = 0, `ihdf` = 0, `isb` = 0, `isb_adj` = 0, `icf` = 0, `icf_adj` = 0, `ibs` = 0, `ibs_adj` = 0, `igive` = 0, `itake` = 0, `ihf` = 0, `iht` = 0, `ifow` = 0, `ifol` = 0, `iozfw` = 0, `iozfl` = 0, `inzfw` = 0, `inzfl` = 0, `idzfw` = 0, `idzfl` = 0, `a1_xg` = 0, `a2_xg` = 0, `ipent0` = 0, `ipent2` = 0, `ipent4` = 0, `ipent5` = 0, `ipent10` = 0, `ipend0` = 0, `ipend2` = 0, `ipend4` = 0, `ipend5` = 0, `ipend10` = 0, `gf` = 0, `ga` = 0, `gf_adj` = 0, `ga_adj` = 0, `hdgf` = 0, `hdga` = 0, `base_xgf` = 0, `base_xga` = 0, `base_xgf_adj` = 0, `base_xga_adj` = 0, `context_xgf` = 0, `context_xga` = 0, `context_xgf_adj` = 0, `context_xga_adj` = 0, `xgf` = 0, `xga` = 0, `xgf_adj` = 0, `xga_adj` = 0, `sf` = 0, `sa` = 0, `sf_adj` = 0, `sa_adj` = 0, `hdsf` = 0, `hdsa` = 0, `ff` = 0, `fa` = 0, `ff_adj` = 0, `fa_adj` = 0, `hdff` = 0, `hdfa` = 0, `cf` = 0, `ca` = 0, `cf_adj` = 0, `ca_adj` = 0, `bsf` = 0, `bsa` = 0, `bsf_adj` = 0, `bsa_adj` = 0, `msf` = 0, `msa` = 0, `msf_adj` = 0, `msa_adj` = 0, `hdmsf` = 0, `hdmsa` = 0, `teammate_block` = 0, `teammate_block_adj` = 0, `opp_teammate_block` = NULL, `opp_teammate_block_adj` = NULL, `give` = NULL, `take` = NULL, `hf` = 0, `ht` = 0, `ozf` = 0, `nzf` = 0, `dzf` = 0, `fow` = 0, `fol` = 0, `ozfw` = 0, `ozfl` = 0, `nzfw` = 0, `nzfl` = 0, `dzfw` = 0, `dzfl` = 0, `pent0` = 0, `pent2` = 0, `pent4` = 0, `pent5` = 0, `pent10` = 0, `pend0` = 0, `pend2` = 0, `pend4` = 0, `pend5` = 0, `pend10` = 0, `ozs` = 0, `nzs` = 0, `dzs` = 0, `otf` = 0, `player` = NULL, `game` = NULL, ...) {
-      if (!missing(`season`)) {
+    initialize = function(`season` = NULL, `session` = NULL, `game_id` = NULL, `api_id` = NULL, `position` = NULL, `team` = NULL, `opp_team` = NULL, `strength_state` = NULL, `period` = NULL, `score_state` = NULL, `forwards_api_id` = NULL, `defense_api_id` = NULL, `own_goalie_api_id` = NULL, `opp_forwards_api_id` = NULL, `opp_defense_api_id` = NULL, `opp_goalie_api_id` = NULL, `toi` = NULL, `g` = 0, `g_adj` = 0, `ihdg` = 0, `a1` = 0, `a2` = 0, `base_ixg` = 0, `base_ixg_adj` = 0, `ixg` = 0, `ixg_adj` = 0, `context_ixg` = 0, `context_ixg_adj` = 0, `isf` = 0, `isf_adj` = 0, `ihdsf` = 0, `imsf` = 0, `imsf_adj` = 0, `ihdm` = 0, `iff` = 0, `iff_adj` = 0, `ihdf` = 0, `isb` = 0, `isb_adj` = 0, `icf` = 0, `icf_adj` = 0, `ibs` = 0, `ibs_adj` = 0, `igive` = 0, `itake` = 0, `ihf` = 0, `iht` = 0, `ifow` = 0, `ifol` = 0, `iozfw` = 0, `iozfl` = 0, `inzfw` = 0, `inzfl` = 0, `idzfw` = 0, `idzfl` = 0, `a1_xg` = 0, `a2_xg` = 0, `ipent0` = 0, `ipent2` = 0, `ipent4` = 0, `ipent5` = 0, `ipent10` = 0, `ipend0` = 0, `ipend2` = 0, `ipend4` = 0, `ipend5` = 0, `ipend10` = 0, `gf` = 0, `ga` = 0, `gf_adj` = 0, `ga_adj` = 0, `hdgf` = 0, `hdga` = 0, `base_xgf` = 0, `base_xga` = 0, `base_xgf_adj` = 0, `base_xga_adj` = 0, `context_xgf` = 0, `context_xga` = 0, `context_xgf_adj` = 0, `context_xga_adj` = 0, `xgf` = 0, `xga` = 0, `xgf_adj` = 0, `xga_adj` = 0, `sf` = 0, `sa` = 0, `sf_adj` = 0, `sa_adj` = 0, `hdsf` = 0, `hdsa` = 0, `ff` = 0, `fa` = 0, `ff_adj` = 0, `fa_adj` = 0, `hdff` = 0, `hdfa` = 0, `cf` = 0, `ca` = 0, `cf_adj` = 0, `ca_adj` = 0, `bsf` = 0, `bsa` = 0, `bsf_adj` = 0, `bsa_adj` = 0, `msf` = 0, `msa` = 0, `msf_adj` = 0, `msa_adj` = 0, `hdmsf` = 0, `hdmsa` = 0, `teammate_block` = 0, `teammate_block_adj` = 0, `opp_teammate_block` = NULL, `opp_teammate_block_adj` = NULL, `give` = NULL, `take` = NULL, `hf` = 0, `ht` = 0, `ozf` = 0, `nzf` = 0, `dzf` = 0, `fow` = 0, `fol` = 0, `ozfw` = 0, `ozfl` = 0, `nzfw` = 0, `nzfl` = 0, `dzfw` = 0, `dzfl` = 0, `pent0` = 0, `pent2` = 0, `pent4` = 0, `pent5` = 0, `pent10` = 0, `pend0` = 0, `pend2` = 0, `pend4` = 0, `pend5` = 0, `pend10` = 0, `ozs` = 0, `nzs` = 0, `dzs` = 0, `otf` = 0, `player` = NULL, `game` = NULL, ...) {
+      if (!is.null(`season`)) {
         if (!(is.numeric(`season`) && length(`season`) == 1)) {
           stop(paste("Error! Invalid data for `season`. Must be an integer:", `season`))
         }
         self$`season` <- `season`
       }
-      if (!missing(`session`)) {
+      if (!is.null(`session`)) {
         if (!(is.character(`session`) && length(`session`) == 1)) {
           stop(paste("Error! Invalid data for `session`. Must be a string:", `session`))
         }
         self$`session` <- `session`
       }
-      if (!missing(`game_id`)) {
+      if (!is.null(`game_id`)) {
         if (!(is.numeric(`game_id`) && length(`game_id`) == 1)) {
           stop(paste("Error! Invalid data for `game_id`. Must be an integer:", `game_id`))
         }
         self$`game_id` <- `game_id`
       }
-      if (!missing(`api_id`)) {
+      if (!is.null(`api_id`)) {
         if (!(is.numeric(`api_id`) && length(`api_id`) == 1)) {
           stop(paste("Error! Invalid data for `api_id`. Must be an integer:", `api_id`))
         }
         self$`api_id` <- `api_id`
-      }
-      if (!missing(`team`)) {
-        if (!(is.character(`team`) && length(`team`) == 1)) {
-          stop(paste("Error! Invalid data for `team`. Must be a string:", `team`))
-        }
-        self$`team` <- `team`
-      }
-      if (!missing(`toi`)) {
-        self$`toi` <- `toi`
       }
       if (!is.null(`position`)) {
         if (!(is.character(`position`) && length(`position`) == 1)) {
           stop(paste("Error! Invalid data for `position`. Must be a string:", `position`))
         }
         self$`position` <- `position`
+      }
+      if (!is.null(`team`)) {
+        if (!(is.character(`team`) && length(`team`) == 1)) {
+          stop(paste("Error! Invalid data for `team`. Must be a string:", `team`))
+        }
+        self$`team` <- `team`
       }
       if (!is.null(`opp_team`)) {
         if (!(is.character(`opp_team`) && length(`opp_team`) == 1)) {
@@ -555,6 +552,9 @@ StatsGame <- R6::R6Class(
           stop(paste("Error! Invalid data for `opp_goalie_api_id`. Must be an integer:", `opp_goalie_api_id`))
         }
         self$`opp_goalie_api_id` <- `opp_goalie_api_id`
+      }
+      if (!is.null(`toi`)) {
+        self$`toi` <- `toi`
       }
       if (!is.null(`g`)) {
         if (!(is.numeric(`g`) && length(`g`) == 1)) {
@@ -2448,51 +2448,6 @@ StatsGame <- R6::R6Class(
     #' @param input the JSON input
     validateJSON = function(input) {
       input_json <- jsonlite::fromJSON(input)
-      # check the required field `season`
-      if (!is.null(input_json$`season`)) {
-        if (!(is.numeric(input_json$`season`) && length(input_json$`season`) == 1)) {
-          stop(paste("Error! Invalid data for `season`. Must be an integer:", input_json$`season`))
-        }
-      } else {
-        stop(paste("The JSON input `", input, "` is invalid for StatsGame: the required field `season` is missing."))
-      }
-      # check the required field `session`
-      if (!is.null(input_json$`session`)) {
-        if (!(is.character(input_json$`session`) && length(input_json$`session`) == 1)) {
-          stop(paste("Error! Invalid data for `session`. Must be a string:", input_json$`session`))
-        }
-      } else {
-        stop(paste("The JSON input `", input, "` is invalid for StatsGame: the required field `session` is missing."))
-      }
-      # check the required field `game_id`
-      if (!is.null(input_json$`game_id`)) {
-        if (!(is.numeric(input_json$`game_id`) && length(input_json$`game_id`) == 1)) {
-          stop(paste("Error! Invalid data for `game_id`. Must be an integer:", input_json$`game_id`))
-        }
-      } else {
-        stop(paste("The JSON input `", input, "` is invalid for StatsGame: the required field `game_id` is missing."))
-      }
-      # check the required field `api_id`
-      if (!is.null(input_json$`api_id`)) {
-        if (!(is.numeric(input_json$`api_id`) && length(input_json$`api_id`) == 1)) {
-          stop(paste("Error! Invalid data for `api_id`. Must be an integer:", input_json$`api_id`))
-        }
-      } else {
-        stop(paste("The JSON input `", input, "` is invalid for StatsGame: the required field `api_id` is missing."))
-      }
-      # check the required field `team`
-      if (!is.null(input_json$`team`)) {
-        if (!(is.character(input_json$`team`) && length(input_json$`team`) == 1)) {
-          stop(paste("Error! Invalid data for `team`. Must be a string:", input_json$`team`))
-        }
-      } else {
-        stop(paste("The JSON input `", input, "` is invalid for StatsGame: the required field `team` is missing."))
-      }
-      # check the required field `toi`
-      if (!is.null(input_json$`toi`)) {
-      } else {
-        stop(paste("The JSON input `", input, "` is invalid for StatsGame: the required field `toi` is missing."))
-      }
     },
 
     #' @description
@@ -2508,36 +2463,6 @@ StatsGame <- R6::R6Class(
     #'
     #' @return true if the values in all fields are valid.
     isValid = function() {
-      # check if the required `season` is null
-      if (is.null(self$`season`)) {
-        return(FALSE)
-      }
-
-      # check if the required `session` is null
-      if (is.null(self$`session`)) {
-        return(FALSE)
-      }
-
-      # check if the required `game_id` is null
-      if (is.null(self$`game_id`)) {
-        return(FALSE)
-      }
-
-      # check if the required `api_id` is null
-      if (is.null(self$`api_id`)) {
-        return(FALSE)
-      }
-
-      # check if the required `team` is null
-      if (is.null(self$`team`)) {
-        return(FALSE)
-      }
-
-      # check if the required `toi` is null
-      if (is.null(self$`toi`)) {
-        return(FALSE)
-      }
-
       TRUE
     },
 
@@ -2547,36 +2472,6 @@ StatsGame <- R6::R6Class(
     #' @return A list of invalid fields (if any).
     getInvalidFields = function() {
       invalid_fields <- list()
-      # check if the required `season` is null
-      if (is.null(self$`season`)) {
-        invalid_fields["season"] <- "Non-nullable required field `season` cannot be null."
-      }
-
-      # check if the required `session` is null
-      if (is.null(self$`session`)) {
-        invalid_fields["session"] <- "Non-nullable required field `session` cannot be null."
-      }
-
-      # check if the required `game_id` is null
-      if (is.null(self$`game_id`)) {
-        invalid_fields["game_id"] <- "Non-nullable required field `game_id` cannot be null."
-      }
-
-      # check if the required `api_id` is null
-      if (is.null(self$`api_id`)) {
-        invalid_fields["api_id"] <- "Non-nullable required field `api_id` cannot be null."
-      }
-
-      # check if the required `team` is null
-      if (is.null(self$`team`)) {
-        invalid_fields["team"] <- "Non-nullable required field `team` cannot be null."
-      }
-
-      # check if the required `toi` is null
-      if (is.null(self$`toi`)) {
-        invalid_fields["toi"] <- "Non-nullable required field `toi` cannot be null."
-      }
-
       invalid_fields
     },
 
