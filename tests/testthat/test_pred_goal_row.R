@@ -81,3 +81,17 @@ test_that("pred_goal", {
   # uncomment below to test the property
   #expect_equal(model.instance$`pred_goal`, "EXPECTED_RESULT")
 })
+
+test_that("player_1", {
+  # tests for the property `player_1` (character)
+
+  # uncomment below to test the property
+  #expect_equal(model.instance$`player_1`, "EXPECTED_RESULT")
+})
+
+test_that("game_date", {
+  # tests for the property `game_date` (character)
+
+  # uncomment below to test the property
+  #expect_equal(model.instance$`game_date`, "EXPECTED_RESULT")
+})

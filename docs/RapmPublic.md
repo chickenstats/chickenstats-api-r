@@ -1,4 +1,4 @@
-# chickenstats.api::RapmScores
+# chickenstats.api::RapmPublic
 
 
 ## Properties
@@ -68,5 +68,7 @@ Name | Type | Description | Notes
 **total_rapm_context_xg_z** | **numeric** |  | [optional] 
 **total_rapm_corsi_z** | **numeric** |  | [optional] 
 **total_rapm_goals_z** | **numeric** |  | [optional] 
+**player** | **character** |  | [optional] 
+**eh_id** | **character** |  | [optional] 
 
 

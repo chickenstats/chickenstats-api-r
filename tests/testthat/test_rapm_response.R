@@ -48,7 +48,7 @@ test_that("notice", {
 })
 
 test_that("data", {
-  # tests for the property `data` (array[RapmScores])
+  # tests for the property `data` (array[RapmPublic])
 
   # uncomment below to test the property
   #expect_equal(model.instance$`data`, "EXPECTED_RESULT")

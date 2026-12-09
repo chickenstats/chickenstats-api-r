@@ -10,6 +10,6 @@ Name | Type | Description | Notes
 **offset** | **integer** |  | 
 **has_next** | **character** |  | 
 **notice** | **character** |  | [optional] 
-**data** | [**array[RapmScores]**](RapmScores.md) |  | 
+**data** | [**array[RapmPublic]**](RapmPublic.md) |  | 
 
 

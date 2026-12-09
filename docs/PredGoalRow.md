@@ -15,5 +15,7 @@ Name | Type | Description | Notes
 **base_xg** | **numeric** |  | [optional] 
 **context_xg** | **numeric** |  | [optional] 
 **pred_goal** | **numeric** |  | [optional] 
+**player_1** | **character** |  | [optional] 
+**game_date** | **character** |  | [optional] 
 
 

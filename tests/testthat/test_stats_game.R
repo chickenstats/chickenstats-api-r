@@ -1013,16 +1013,65 @@ test_that("otf", {
   #expect_equal(model.instance$`otf`, "EXPECTED_RESULT")
 })
 
+test_that("forwards", {
+  # tests for the property `forwards` (character)
+
+  # uncomment below to test the property
+  #expect_equal(model.instance$`forwards`, "EXPECTED_RESULT")
+})
+
+test_that("defense", {
+  # tests for the property `defense` (character)
+
+  # uncomment below to test the property
+  #expect_equal(model.instance$`defense`, "EXPECTED_RESULT")
+})
+
+test_that("own_goalie", {
+  # tests for the property `own_goalie` (character)
+
+  # uncomment below to test the property
+  #expect_equal(model.instance$`own_goalie`, "EXPECTED_RESULT")
+})
+
+test_that("opp_forwards", {
+  # tests for the property `opp_forwards` (character)
+
+  # uncomment below to test the property
+  #expect_equal(model.instance$`opp_forwards`, "EXPECTED_RESULT")
+})
+
+test_that("opp_defense", {
+  # tests for the property `opp_defense` (character)
+
+  # uncomment below to test the property
+  #expect_equal(model.instance$`opp_defense`, "EXPECTED_RESULT")
+})
+
+test_that("opp_goalie", {
+  # tests for the property `opp_goalie` (character)
+
+  # uncomment below to test the property
+  #expect_equal(model.instance$`opp_goalie`, "EXPECTED_RESULT")
+})
+
 test_that("player", {
-  # tests for the property `player` (PlayerPublic)
+  # tests for the property `player` (character)
 
   # uncomment below to test the property
   #expect_equal(model.instance$`player`, "EXPECTED_RESULT")
 })
 
-test_that("game", {
-  # tests for the property `game` (GamePublic)
+test_that("eh_id", {
+  # tests for the property `eh_id` (character)
 
   # uncomment below to test the property
-  #expect_equal(model.instance$`game`, "EXPECTED_RESULT")
+  #expect_equal(model.instance$`eh_id`, "EXPECTED_RESULT")
+})
+
+test_that("game_date", {
+  # tests for the property `game_date` (character)
+
+  # uncomment below to test the property
+  #expect_equal(model.instance$`game_date`, "EXPECTED_RESULT")
 })

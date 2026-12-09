@@ -13,7 +13,7 @@
 #' @field offset  integer
 #' @field has_next  character
 #' @field notice  character [optional]
-#' @field data  list(\link{RapmScores})
+#' @field data  list(\link{RapmPublic})
 #' @importFrom R6 R6Class
 #' @importFrom jsonlite fromJSON toJSON
 #' @export
@@ -171,7 +171,7 @@ RapmResponse <- R6::R6Class(
         self$`notice` <- this_object$`notice`
       }
       if (!is.null(this_object$`data`)) {
-        self$`data` <- ApiClient$new()$deserializeObj(this_object$`data`, "array[RapmScores]", loadNamespace("chickenstats.api"))
+        self$`data` <- ApiClient$new()$deserializeObj(this_object$`data`, "array[RapmPublic]", loadNamespace("chickenstats.api"))
       }
       self
     },
@@ -200,7 +200,7 @@ RapmResponse <- R6::R6Class(
       self$`offset` <- this_object$`offset`
       self$`has_next` <- this_object$`has_next`
       self$`notice` <- this_object$`notice`
-      self$`data` <- ApiClient$new()$deserializeObj(this_object$`data`, "array[RapmScores]", loadNamespace("chickenstats.api"))
+      self$`data` <- ApiClient$new()$deserializeObj(this_object$`data`, "array[RapmPublic]", loadNamespace("chickenstats.api"))
       self
     },
 

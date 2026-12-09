@@ -96,5 +96,11 @@ Name | Type | Description | Notes
 **opp_forwards_api_id** | **character** |  | [optional] 
 **opp_defense_api_id** | **character** |  | [optional] 
 **opp_goalie_api_id** | **integer** |  | [optional] 
+**forwards** | **character** |  | [optional] 
+**defense** | **character** |  | [optional] 
+**own_goalie** | **character** |  | [optional] 
+**opp_forwards** | **character** |  | [optional] 
+**opp_defense** | **character** |  | [optional] 
+**opp_goalie** | **character** |  | [optional] 
 
 

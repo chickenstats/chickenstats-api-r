@@ -648,3 +648,45 @@ test_that("opp_goalie_api_id", {
   # uncomment below to test the property
   #expect_equal(model.instance$`opp_goalie_api_id`, "EXPECTED_RESULT")
 })
+
+test_that("forwards", {
+  # tests for the property `forwards` (character)
+
+  # uncomment below to test the property
+  #expect_equal(model.instance$`forwards`, "EXPECTED_RESULT")
+})
+
+test_that("defense", {
+  # tests for the property `defense` (character)
+
+  # uncomment below to test the property
+  #expect_equal(model.instance$`defense`, "EXPECTED_RESULT")
+})
+
+test_that("own_goalie", {
+  # tests for the property `own_goalie` (character)
+
+  # uncomment below to test the property
+  #expect_equal(model.instance$`own_goalie`, "EXPECTED_RESULT")
+})
+
+test_that("opp_forwards", {
+  # tests for the property `opp_forwards` (character)
+
+  # uncomment below to test the property
+  #expect_equal(model.instance$`opp_forwards`, "EXPECTED_RESULT")
+})
+
+test_that("opp_defense", {
+  # tests for the property `opp_defense` (character)
+
+  # uncomment below to test the property
+  #expect_equal(model.instance$`opp_defense`, "EXPECTED_RESULT")
+})
+
+test_that("opp_goalie", {
+  # tests for the property `opp_goalie` (character)
+
+  # uncomment below to test the property
+  #expect_equal(model.instance$`opp_goalie`, "EXPECTED_RESULT")
+})

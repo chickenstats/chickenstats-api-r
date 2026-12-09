@@ -31,6 +31,6 @@ Name | Type | Description | Notes
 **change_on_goalie_api_id** | **character** |  | [optional] 
 **change_off_goalie_api_id** | **character** |  | [optional] 
 **is_home** | **integer** |  | [optional] 
-**game** | [**GamePublic**](GamePublic.md) |  | [optional] 
+**game_date** | **character** |  | [optional] 
 
 

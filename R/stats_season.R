@@ -151,7 +151,14 @@
 #' @field nzs  integer [optional]
 #' @field dzs  integer [optional]
 #' @field otf  integer [optional]
-#' @field player  \link{PlayerPublic} [optional]
+#' @field forwards  character [optional]
+#' @field defense  character [optional]
+#' @field own_goalie  character [optional]
+#' @field opp_forwards  character [optional]
+#' @field opp_defense  character [optional]
+#' @field opp_goalie  character [optional]
+#' @field player  character [optional]
+#' @field eh_id  character [optional]
 #' @importFrom R6 R6Class
 #' @importFrom jsonlite fromJSON toJSON
 #' @export
@@ -302,7 +309,14 @@ StatsSeason <- R6::R6Class(
     `nzs` = NULL,
     `dzs` = NULL,
     `otf` = NULL,
+    `forwards` = NULL,
+    `defense` = NULL,
+    `own_goalie` = NULL,
+    `opp_forwards` = NULL,
+    `opp_defense` = NULL,
+    `opp_goalie` = NULL,
     `player` = NULL,
+    `eh_id` = NULL,
 
     #' @description
     #' Initialize a new StatsSeason class.
@@ -451,9 +465,16 @@ StatsSeason <- R6::R6Class(
     #' @param nzs nzs. Default to 0.
     #' @param dzs dzs. Default to 0.
     #' @param otf otf. Default to 0.
+    #' @param forwards forwards
+    #' @param defense defense
+    #' @param own_goalie own_goalie
+    #' @param opp_forwards opp_forwards
+    #' @param opp_defense opp_defense
+    #' @param opp_goalie opp_goalie
     #' @param player player
+    #' @param eh_id eh_id
     #' @param ... Other optional arguments.
-    initialize = function(`season` = NULL, `session` = NULL, `game_id` = NULL, `api_id` = NULL, `position` = NULL, `team` = NULL, `opp_team` = NULL, `strength_state` = NULL, `period` = NULL, `score_state` = NULL, `forwards_api_id` = NULL, `defense_api_id` = NULL, `own_goalie_api_id` = NULL, `opp_forwards_api_id` = NULL, `opp_defense_api_id` = NULL, `opp_goalie_api_id` = NULL, `toi` = NULL, `g` = 0, `g_adj` = 0, `ihdg` = 0, `a1` = 0, `a2` = 0, `base_ixg` = 0, `base_ixg_adj` = 0, `ixg` = 0, `ixg_adj` = 0, `context_ixg` = 0, `context_ixg_adj` = 0, `isf` = 0, `isf_adj` = 0, `ihdsf` = 0, `imsf` = 0, `imsf_adj` = 0, `ihdm` = 0, `iff` = 0, `iff_adj` = 0, `ihdf` = 0, `isb` = 0, `isb_adj` = 0, `icf` = 0, `icf_adj` = 0, `ibs` = 0, `ibs_adj` = 0, `igive` = 0, `itake` = 0, `ihf` = 0, `iht` = 0, `ifow` = 0, `ifol` = 0, `iozfw` = 0, `iozfl` = 0, `inzfw` = 0, `inzfl` = 0, `idzfw` = 0, `idzfl` = 0, `a1_xg` = 0, `a2_xg` = 0, `ipent0` = 0, `ipent2` = 0, `ipent4` = 0, `ipent5` = 0, `ipent10` = 0, `ipend0` = 0, `ipend2` = 0, `ipend4` = 0, `ipend5` = 0, `ipend10` = 0, `gf` = 0, `ga` = 0, `gf_adj` = 0, `ga_adj` = 0, `hdgf` = 0, `hdga` = 0, `base_xgf` = 0, `base_xga` = 0, `base_xgf_adj` = 0, `base_xga_adj` = 0, `context_xgf` = 0, `context_xga` = 0, `context_xgf_adj` = 0, `context_xga_adj` = 0, `xgf` = 0, `xga` = 0, `xgf_adj` = 0, `xga_adj` = 0, `sf` = 0, `sa` = 0, `sf_adj` = 0, `sa_adj` = 0, `hdsf` = 0, `hdsa` = 0, `ff` = 0, `fa` = 0, `ff_adj` = 0, `fa_adj` = 0, `hdff` = 0, `hdfa` = 0, `cf` = 0, `ca` = 0, `cf_adj` = 0, `ca_adj` = 0, `bsf` = 0, `bsa` = 0, `bsf_adj` = 0, `bsa_adj` = 0, `msf` = 0, `msa` = 0, `msf_adj` = 0, `msa_adj` = 0, `hdmsf` = 0, `hdmsa` = 0, `teammate_block` = 0, `teammate_block_adj` = 0, `opp_teammate_block` = NULL, `opp_teammate_block_adj` = NULL, `give` = NULL, `take` = NULL, `hf` = 0, `ht` = 0, `ozf` = 0, `nzf` = 0, `dzf` = 0, `fow` = 0, `fol` = 0, `ozfw` = 0, `ozfl` = 0, `nzfw` = 0, `nzfl` = 0, `dzfw` = 0, `dzfl` = 0, `pent0` = 0, `pent2` = 0, `pent4` = 0, `pent5` = 0, `pent10` = 0, `pend0` = 0, `pend2` = 0, `pend4` = 0, `pend5` = 0, `pend10` = 0, `ozs` = 0, `nzs` = 0, `dzs` = 0, `otf` = 0, `player` = NULL, ...) {
+    initialize = function(`season` = NULL, `session` = NULL, `game_id` = NULL, `api_id` = NULL, `position` = NULL, `team` = NULL, `opp_team` = NULL, `strength_state` = NULL, `period` = NULL, `score_state` = NULL, `forwards_api_id` = NULL, `defense_api_id` = NULL, `own_goalie_api_id` = NULL, `opp_forwards_api_id` = NULL, `opp_defense_api_id` = NULL, `opp_goalie_api_id` = NULL, `toi` = NULL, `g` = 0, `g_adj` = 0, `ihdg` = 0, `a1` = 0, `a2` = 0, `base_ixg` = 0, `base_ixg_adj` = 0, `ixg` = 0, `ixg_adj` = 0, `context_ixg` = 0, `context_ixg_adj` = 0, `isf` = 0, `isf_adj` = 0, `ihdsf` = 0, `imsf` = 0, `imsf_adj` = 0, `ihdm` = 0, `iff` = 0, `iff_adj` = 0, `ihdf` = 0, `isb` = 0, `isb_adj` = 0, `icf` = 0, `icf_adj` = 0, `ibs` = 0, `ibs_adj` = 0, `igive` = 0, `itake` = 0, `ihf` = 0, `iht` = 0, `ifow` = 0, `ifol` = 0, `iozfw` = 0, `iozfl` = 0, `inzfw` = 0, `inzfl` = 0, `idzfw` = 0, `idzfl` = 0, `a1_xg` = 0, `a2_xg` = 0, `ipent0` = 0, `ipent2` = 0, `ipent4` = 0, `ipent5` = 0, `ipent10` = 0, `ipend0` = 0, `ipend2` = 0, `ipend4` = 0, `ipend5` = 0, `ipend10` = 0, `gf` = 0, `ga` = 0, `gf_adj` = 0, `ga_adj` = 0, `hdgf` = 0, `hdga` = 0, `base_xgf` = 0, `base_xga` = 0, `base_xgf_adj` = 0, `base_xga_adj` = 0, `context_xgf` = 0, `context_xga` = 0, `context_xgf_adj` = 0, `context_xga_adj` = 0, `xgf` = 0, `xga` = 0, `xgf_adj` = 0, `xga_adj` = 0, `sf` = 0, `sa` = 0, `sf_adj` = 0, `sa_adj` = 0, `hdsf` = 0, `hdsa` = 0, `ff` = 0, `fa` = 0, `ff_adj` = 0, `fa_adj` = 0, `hdff` = 0, `hdfa` = 0, `cf` = 0, `ca` = 0, `cf_adj` = 0, `ca_adj` = 0, `bsf` = 0, `bsa` = 0, `bsf_adj` = 0, `bsa_adj` = 0, `msf` = 0, `msa` = 0, `msf_adj` = 0, `msa_adj` = 0, `hdmsf` = 0, `hdmsa` = 0, `teammate_block` = 0, `teammate_block_adj` = 0, `opp_teammate_block` = NULL, `opp_teammate_block_adj` = NULL, `give` = NULL, `take` = NULL, `hf` = 0, `ht` = 0, `ozf` = 0, `nzf` = 0, `dzf` = 0, `fow` = 0, `fol` = 0, `ozfw` = 0, `ozfl` = 0, `nzfw` = 0, `nzfl` = 0, `dzfw` = 0, `dzfl` = 0, `pent0` = 0, `pent2` = 0, `pent4` = 0, `pent5` = 0, `pent10` = 0, `pend0` = 0, `pend2` = 0, `pend4` = 0, `pend5` = 0, `pend10` = 0, `ozs` = 0, `nzs` = 0, `dzs` = 0, `otf` = 0, `forwards` = NULL, `defense` = NULL, `own_goalie` = NULL, `opp_forwards` = NULL, `opp_defense` = NULL, `opp_goalie` = NULL, `player` = NULL, `eh_id` = NULL, ...) {
       if (!is.null(`season`)) {
         if (!(is.numeric(`season`) && length(`season`) == 1)) {
           stop(paste("Error! Invalid data for `season`. Must be an integer:", `season`))
@@ -1192,9 +1213,53 @@ StatsSeason <- R6::R6Class(
         }
         self$`otf` <- `otf`
       }
+      if (!is.null(`forwards`)) {
+        if (!(is.character(`forwards`) && length(`forwards`) == 1)) {
+          stop(paste("Error! Invalid data for `forwards`. Must be a string:", `forwards`))
+        }
+        self$`forwards` <- `forwards`
+      }
+      if (!is.null(`defense`)) {
+        if (!(is.character(`defense`) && length(`defense`) == 1)) {
+          stop(paste("Error! Invalid data for `defense`. Must be a string:", `defense`))
+        }
+        self$`defense` <- `defense`
+      }
+      if (!is.null(`own_goalie`)) {
+        if (!(is.character(`own_goalie`) && length(`own_goalie`) == 1)) {
+          stop(paste("Error! Invalid data for `own_goalie`. Must be a string:", `own_goalie`))
+        }
+        self$`own_goalie` <- `own_goalie`
+      }
+      if (!is.null(`opp_forwards`)) {
+        if (!(is.character(`opp_forwards`) && length(`opp_forwards`) == 1)) {
+          stop(paste("Error! Invalid data for `opp_forwards`. Must be a string:", `opp_forwards`))
+        }
+        self$`opp_forwards` <- `opp_forwards`
+      }
+      if (!is.null(`opp_defense`)) {
+        if (!(is.character(`opp_defense`) && length(`opp_defense`) == 1)) {
+          stop(paste("Error! Invalid data for `opp_defense`. Must be a string:", `opp_defense`))
+        }
+        self$`opp_defense` <- `opp_defense`
+      }
+      if (!is.null(`opp_goalie`)) {
+        if (!(is.character(`opp_goalie`) && length(`opp_goalie`) == 1)) {
+          stop(paste("Error! Invalid data for `opp_goalie`. Must be a string:", `opp_goalie`))
+        }
+        self$`opp_goalie` <- `opp_goalie`
+      }
       if (!is.null(`player`)) {
-        stopifnot(R6::is.R6(`player`))
+        if (!(is.character(`player`) && length(`player`) == 1)) {
+          stop(paste("Error! Invalid data for `player`. Must be a string:", `player`))
+        }
         self$`player` <- `player`
+      }
+      if (!is.null(`eh_id`)) {
+        if (!(is.character(`eh_id`) && length(`eh_id`) == 1)) {
+          stop(paste("Error! Invalid data for `eh_id`. Must be a string:", `eh_id`))
+        }
+        self$`eh_id` <- `eh_id`
       }
     },
 
@@ -1805,9 +1870,37 @@ StatsSeason <- R6::R6Class(
         StatsSeasonObject[["otf"]] <-
           self$`otf`
       }
+      if (!is.null(self$`forwards`)) {
+        StatsSeasonObject[["forwards"]] <-
+          self$`forwards`
+      }
+      if (!is.null(self$`defense`)) {
+        StatsSeasonObject[["defense"]] <-
+          self$`defense`
+      }
+      if (!is.null(self$`own_goalie`)) {
+        StatsSeasonObject[["own_goalie"]] <-
+          self$`own_goalie`
+      }
+      if (!is.null(self$`opp_forwards`)) {
+        StatsSeasonObject[["opp_forwards"]] <-
+          self$`opp_forwards`
+      }
+      if (!is.null(self$`opp_defense`)) {
+        StatsSeasonObject[["opp_defense"]] <-
+          self$`opp_defense`
+      }
+      if (!is.null(self$`opp_goalie`)) {
+        StatsSeasonObject[["opp_goalie"]] <-
+          self$`opp_goalie`
+      }
       if (!is.null(self$`player`)) {
         StatsSeasonObject[["player"]] <-
-          self$`player`$toSimpleType()
+          self$`player`
+      }
+      if (!is.null(self$`eh_id`)) {
+        StatsSeasonObject[["eh_id"]] <-
+          self$`eh_id`
       }
       return(StatsSeasonObject)
     },
@@ -2251,10 +2344,29 @@ StatsSeason <- R6::R6Class(
       if (!is.null(this_object$`otf`)) {
         self$`otf` <- this_object$`otf`
       }
+      if (!is.null(this_object$`forwards`)) {
+        self$`forwards` <- this_object$`forwards`
+      }
+      if (!is.null(this_object$`defense`)) {
+        self$`defense` <- this_object$`defense`
+      }
+      if (!is.null(this_object$`own_goalie`)) {
+        self$`own_goalie` <- this_object$`own_goalie`
+      }
+      if (!is.null(this_object$`opp_forwards`)) {
+        self$`opp_forwards` <- this_object$`opp_forwards`
+      }
+      if (!is.null(this_object$`opp_defense`)) {
+        self$`opp_defense` <- this_object$`opp_defense`
+      }
+      if (!is.null(this_object$`opp_goalie`)) {
+        self$`opp_goalie` <- this_object$`opp_goalie`
+      }
       if (!is.null(this_object$`player`)) {
-        `player_object` <- PlayerPublic$new()
-        `player_object`$fromJSON(jsonlite::toJSON(this_object$`player`, auto_unbox = TRUE, digits = NA))
-        self$`player` <- `player_object`
+        self$`player` <- this_object$`player`
+      }
+      if (!is.null(this_object$`eh_id`)) {
+        self$`eh_id` <- this_object$`eh_id`
       }
       self
     },
@@ -2421,7 +2533,14 @@ StatsSeason <- R6::R6Class(
       self$`nzs` <- this_object$`nzs`
       self$`dzs` <- this_object$`dzs`
       self$`otf` <- this_object$`otf`
-      self$`player` <- PlayerPublic$new()$fromJSON(jsonlite::toJSON(this_object$`player`, auto_unbox = TRUE, digits = NA))
+      self$`forwards` <- this_object$`forwards`
+      self$`defense` <- this_object$`defense`
+      self$`own_goalie` <- this_object$`own_goalie`
+      self$`opp_forwards` <- this_object$`opp_forwards`
+      self$`opp_defense` <- this_object$`opp_defense`
+      self$`opp_goalie` <- this_object$`opp_goalie`
+      self$`player` <- this_object$`player`
+      self$`eh_id` <- this_object$`eh_id`
       self
     },
 

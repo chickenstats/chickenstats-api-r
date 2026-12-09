@@ -607,9 +607,9 @@ test_that("score_state", {
   #expect_equal(model.instance$`score_state`, "EXPECTED_RESULT")
 })
 
-test_that("game", {
-  # tests for the property `game` (GamePublic)
+test_that("game_date", {
+  # tests for the property `game_date` (character)
 
   # uncomment below to test the property
-  #expect_equal(model.instance$`game`, "EXPECTED_RESULT")
+  #expect_equal(model.instance$`game_date`, "EXPECTED_RESULT")
 })

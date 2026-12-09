@@ -34,7 +34,7 @@
 #' @field change_on_goalie_api_id  character [optional]
 #' @field change_off_goalie_api_id  character [optional]
 #' @field is_home  integer [optional]
-#' @field game  \link{GamePublic} [optional]
+#' @field game_date  character [optional]
 #' @importFrom R6 R6Class
 #' @importFrom jsonlite fromJSON toJSON
 #' @export
@@ -68,7 +68,7 @@ ChangesPublic <- R6::R6Class(
     `change_on_goalie_api_id` = NULL,
     `change_off_goalie_api_id` = NULL,
     `is_home` = NULL,
-    `game` = NULL,
+    `game_date` = NULL,
 
     #' @description
     #' Initialize a new ChangesPublic class.
@@ -100,9 +100,9 @@ ChangesPublic <- R6::R6Class(
     #' @param change_on_goalie_api_id change_on_goalie_api_id
     #' @param change_off_goalie_api_id change_off_goalie_api_id
     #' @param is_home is_home
-    #' @param game game
+    #' @param game_date game_date
     #' @param ... Other optional arguments.
-    initialize = function(`season` = NULL, `session` = NULL, `game_id` = NULL, `event_team` = NULL, `event` = NULL, `event_type` = NULL, `description` = NULL, `period` = NULL, `period_seconds` = NULL, `game_seconds` = NULL, `change_on_count` = NULL, `change_off_count` = NULL, `change_on_api_id` = NULL, `change_off_api_id` = NULL, `change_on_forwards_count` = NULL, `change_off_forwards_count` = NULL, `change_on_forwards_api_id` = NULL, `change_off_forwards_api_id` = NULL, `change_on_defense_count` = NULL, `change_off_defense_count` = NULL, `change_on_defense_api_id` = NULL, `change_off_defense_api_id` = NULL, `change_on_goalie_count` = NULL, `change_off_goalie_count` = NULL, `change_on_goalie_api_id` = NULL, `change_off_goalie_api_id` = NULL, `is_home` = NULL, `game` = NULL, ...) {
+    initialize = function(`season` = NULL, `session` = NULL, `game_id` = NULL, `event_team` = NULL, `event` = NULL, `event_type` = NULL, `description` = NULL, `period` = NULL, `period_seconds` = NULL, `game_seconds` = NULL, `change_on_count` = NULL, `change_off_count` = NULL, `change_on_api_id` = NULL, `change_off_api_id` = NULL, `change_on_forwards_count` = NULL, `change_off_forwards_count` = NULL, `change_on_forwards_api_id` = NULL, `change_off_forwards_api_id` = NULL, `change_on_defense_count` = NULL, `change_off_defense_count` = NULL, `change_on_defense_api_id` = NULL, `change_off_defense_api_id` = NULL, `change_on_goalie_count` = NULL, `change_off_goalie_count` = NULL, `change_on_goalie_api_id` = NULL, `change_off_goalie_api_id` = NULL, `is_home` = NULL, `game_date` = NULL, ...) {
       if (!is.null(`season`)) {
         if (!(is.numeric(`season`) && length(`season`) == 1)) {
           stop(paste("Error! Invalid data for `season`. Must be an integer:", `season`))
@@ -265,9 +265,11 @@ ChangesPublic <- R6::R6Class(
         }
         self$`is_home` <- `is_home`
       }
-      if (!is.null(`game`)) {
-        stopifnot(R6::is.R6(`game`))
-        self$`game` <- `game`
+      if (!is.null(`game_date`)) {
+        if (!(is.character(`game_date`) && length(`game_date`) == 1)) {
+          stop(paste("Error! Invalid data for `game_date`. Must be a string:", `game_date`))
+        }
+        self$`game_date` <- `game_date`
       }
     },
 
@@ -410,9 +412,9 @@ ChangesPublic <- R6::R6Class(
         ChangesPublicObject[["is_home"]] <-
           self$`is_home`
       }
-      if (!is.null(self$`game`)) {
-        ChangesPublicObject[["game"]] <-
-          self$`game`$toSimpleType()
+      if (!is.null(self$`game_date`)) {
+        ChangesPublicObject[["game_date"]] <-
+          self$`game_date`
       }
       return(ChangesPublicObject)
     },
@@ -505,10 +507,8 @@ ChangesPublic <- R6::R6Class(
       if (!is.null(this_object$`is_home`)) {
         self$`is_home` <- this_object$`is_home`
       }
-      if (!is.null(this_object$`game`)) {
-        `game_object` <- GamePublic$new()
-        `game_object`$fromJSON(jsonlite::toJSON(this_object$`game`, auto_unbox = TRUE, digits = NA))
-        self$`game` <- `game_object`
+      if (!is.null(this_object$`game_date`)) {
+        self$`game_date` <- this_object$`game_date`
       }
       self
     },
@@ -558,7 +558,7 @@ ChangesPublic <- R6::R6Class(
       self$`change_on_goalie_api_id` <- this_object$`change_on_goalie_api_id`
       self$`change_off_goalie_api_id` <- this_object$`change_off_goalie_api_id`
       self$`is_home` <- this_object$`is_home`
-      self$`game` <- GamePublic$new()$fromJSON(jsonlite::toJSON(this_object$`game`, auto_unbox = TRUE, digits = NA))
+      self$`game_date` <- this_object$`game_date`
       self
     },
 

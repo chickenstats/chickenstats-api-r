@@ -964,18 +964,32 @@ test_that("shootout_goal", {
   #expect_equal(model.instance$`shootout_goal`, "EXPECTED_RESULT")
 })
 
-test_that("player", {
-  # tests for the property `player` (PlayerPublic)
+test_that("player_1", {
+  # tests for the property `player_1` (character)
 
   # uncomment below to test the property
-  #expect_equal(model.instance$`player`, "EXPECTED_RESULT")
+  #expect_equal(model.instance$`player_1`, "EXPECTED_RESULT")
 })
 
-test_that("game", {
-  # tests for the property `game` (GamePublic)
+test_that("player_2", {
+  # tests for the property `player_2` (character)
 
   # uncomment below to test the property
-  #expect_equal(model.instance$`game`, "EXPECTED_RESULT")
+  #expect_equal(model.instance$`player_2`, "EXPECTED_RESULT")
+})
+
+test_that("player_3", {
+  # tests for the property `player_3` (character)
+
+  # uncomment below to test the property
+  #expect_equal(model.instance$`player_3`, "EXPECTED_RESULT")
+})
+
+test_that("game_date", {
+  # tests for the property `game_date` (character)
+
+  # uncomment below to test the property
+  #expect_equal(model.instance$`game_date`, "EXPECTED_RESULT")
 })
 
 test_that("last_updated", {

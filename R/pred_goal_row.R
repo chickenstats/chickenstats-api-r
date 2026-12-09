@@ -18,6 +18,8 @@
 #' @field base_xg  numeric [optional]
 #' @field context_xg  numeric [optional]
 #' @field pred_goal  numeric [optional]
+#' @field player_1  character [optional]
+#' @field game_date  character [optional]
 #' @importFrom R6 R6Class
 #' @importFrom jsonlite fromJSON toJSON
 #' @export
@@ -35,6 +37,8 @@ PredGoalRow <- R6::R6Class(
     `base_xg` = NULL,
     `context_xg` = NULL,
     `pred_goal` = NULL,
+    `player_1` = NULL,
+    `game_date` = NULL,
 
     #' @description
     #' Initialize a new PredGoalRow class.
@@ -50,8 +54,10 @@ PredGoalRow <- R6::R6Class(
     #' @param base_xg base_xg
     #' @param context_xg context_xg
     #' @param pred_goal pred_goal
+    #' @param player_1 player_1
+    #' @param game_date game_date
     #' @param ... Other optional arguments.
-    initialize = function(`game_id` = NULL, `event_idx` = NULL, `season` = NULL, `session` = NULL, `event` = NULL, `period` = NULL, `period_seconds` = NULL, `player_1_api_id` = NULL, `base_xg` = NULL, `context_xg` = NULL, `pred_goal` = NULL, ...) {
+    initialize = function(`game_id` = NULL, `event_idx` = NULL, `season` = NULL, `session` = NULL, `event` = NULL, `period` = NULL, `period_seconds` = NULL, `player_1_api_id` = NULL, `base_xg` = NULL, `context_xg` = NULL, `pred_goal` = NULL, `player_1` = NULL, `game_date` = NULL, ...) {
       if (!is.null(`game_id`)) {
         if (!(is.numeric(`game_id`) && length(`game_id`) == 1)) {
           stop(paste("Error! Invalid data for `game_id`. Must be an integer:", `game_id`))
@@ -108,6 +114,18 @@ PredGoalRow <- R6::R6Class(
       }
       if (!is.null(`pred_goal`)) {
         self$`pred_goal` <- `pred_goal`
+      }
+      if (!is.null(`player_1`)) {
+        if (!(is.character(`player_1`) && length(`player_1`) == 1)) {
+          stop(paste("Error! Invalid data for `player_1`. Must be a string:", `player_1`))
+        }
+        self$`player_1` <- `player_1`
+      }
+      if (!is.null(`game_date`)) {
+        if (!(is.character(`game_date`) && length(`game_date`) == 1)) {
+          stop(paste("Error! Invalid data for `game_date`. Must be a string:", `game_date`))
+        }
+        self$`game_date` <- `game_date`
       }
     },
 
@@ -186,6 +204,14 @@ PredGoalRow <- R6::R6Class(
         PredGoalRowObject[["pred_goal"]] <-
           self$`pred_goal`
       }
+      if (!is.null(self$`player_1`)) {
+        PredGoalRowObject[["player_1"]] <-
+          self$`player_1`
+      }
+      if (!is.null(self$`game_date`)) {
+        PredGoalRowObject[["game_date"]] <-
+          self$`game_date`
+      }
       return(PredGoalRowObject)
     },
 
@@ -229,6 +255,12 @@ PredGoalRow <- R6::R6Class(
       if (!is.null(this_object$`pred_goal`)) {
         self$`pred_goal` <- this_object$`pred_goal`
       }
+      if (!is.null(this_object$`player_1`)) {
+        self$`player_1` <- this_object$`player_1`
+      }
+      if (!is.null(this_object$`game_date`)) {
+        self$`game_date` <- this_object$`game_date`
+      }
       self
     },
 
@@ -261,6 +293,8 @@ PredGoalRow <- R6::R6Class(
       self$`base_xg` <- this_object$`base_xg`
       self$`context_xg` <- this_object$`context_xg`
       self$`pred_goal` <- this_object$`pred_goal`
+      self$`player_1` <- this_object$`player_1`
+      self$`game_date` <- this_object$`game_date`
       self
     },
 

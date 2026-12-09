@@ -144,8 +144,10 @@
 #' @field cs_version  character [optional]
 #' @field shootout_attempt  integer [optional]
 #' @field shootout_goal  integer [optional]
-#' @field player  \link{PlayerPublic} [optional]
-#' @field game  \link{GamePublic} [optional]
+#' @field player_1  character [optional]
+#' @field player_2  character [optional]
+#' @field player_3  character [optional]
+#' @field game_date  character [optional]
 #' @importFrom R6 R6Class
 #' @importFrom jsonlite fromJSON toJSON
 #' @export
@@ -289,8 +291,10 @@ PbpPublic <- R6::R6Class(
     `cs_version` = NULL,
     `shootout_attempt` = NULL,
     `shootout_goal` = NULL,
-    `player` = NULL,
-    `game` = NULL,
+    `player_1` = NULL,
+    `player_2` = NULL,
+    `player_3` = NULL,
+    `game_date` = NULL,
 
     #' @description
     #' Initialize a new PbpPublic class.
@@ -432,10 +436,12 @@ PbpPublic <- R6::R6Class(
     #' @param cs_version cs_version
     #' @param shootout_attempt shootout_attempt
     #' @param shootout_goal shootout_goal
-    #' @param player player
-    #' @param game game
+    #' @param player_1 player_1
+    #' @param player_2 player_2
+    #' @param player_3 player_3
+    #' @param game_date game_date
     #' @param ... Other optional arguments.
-    initialize = function(`id` = NULL, `season` = NULL, `session` = NULL, `game_id` = NULL, `event_idx` = NULL, `period` = NULL, `period_seconds` = NULL, `game_seconds` = NULL, `strength_state` = NULL, `event_team` = NULL, `opp_team` = NULL, `event` = NULL, `description` = NULL, `zone` = NULL, `coords_x` = NULL, `coords_y` = NULL, `danger` = NULL, `high_danger` = NULL, `player_1_api_id` = NULL, `player_1_type` = NULL, `player_2_api_id` = NULL, `player_2_type` = NULL, `player_3_api_id` = NULL, `player_3_type` = NULL, `score_state` = NULL, `score_diff` = NULL, `forwards_percent` = NULL, `opp_forwards_percent` = NULL, `shot_type` = NULL, `event_length` = NULL, `event_distance` = NULL, `pbp_distance` = NULL, `event_angle` = NULL, `penalty` = NULL, `penalty_length` = NULL, `event_team_skaters` = NULL, `teammates_api_id` = NULL, `own_goalie_api_id` = NULL, `forwards_api_id` = NULL, `forwards_count` = NULL, `defense_api_id` = NULL, `defense_count` = NULL, `opp_strength_state` = NULL, `opp_score_state` = NULL, `opp_score_diff` = NULL, `opp_team_skaters` = NULL, `opp_team_on_api_id` = NULL, `opp_goalie_api_id` = NULL, `opp_forwards_api_id` = NULL, `opp_forwards_count` = NULL, `opp_defense_api_id` = NULL, `opp_defense_count` = NULL, `home_score` = NULL, `home_score_diff` = NULL, `away_score` = NULL, `away_score_diff` = NULL, `is_home` = NULL, `is_away` = NULL, `home_skaters` = NULL, `away_skaters` = NULL, `home_on_api_id` = NULL, `away_on_api_id` = NULL, `home_forwards_api_id` = NULL, `home_forwards_count` = NULL, `home_forwards_percent` = NULL, `home_defense_api_id` = NULL, `home_defense_count` = NULL, `home_goalie_api_id` = NULL, `away_forwards_api_id` = NULL, `away_forwards_count` = NULL, `away_forwards_percent` = NULL, `away_defense_api_id` = NULL, `away_defense_count` = NULL, `away_goalie_api_id` = NULL, `change_on_count` = NULL, `change_off_count` = NULL, `change_on_api_id` = NULL, `change_off_api_id` = NULL, `change_on_forwards_count` = NULL, `change_off_forwards_count` = NULL, `change_on_forwards_api_id` = NULL, `change_off_forwards_api_id` = NULL, `change_on_defense_count` = NULL, `change_off_defense_count` = NULL, `change_on_defense_api_id` = NULL, `change_off_defense_api_id` = NULL, `change_on_goalie_count` = NULL, `change_off_goalie_count` = NULL, `change_on_goalie_api_id` = NULL, `change_off_goalie_api_id` = NULL, `base_xg` = NULL, `base_xg_adj` = NULL, `context_xg` = NULL, `context_xg_adj` = NULL, `pred_goal` = NULL, `pred_goal_adj` = NULL, `goal` = 0, `goal_adj` = 0, `hd_goal` = 0, `shot` = 0, `shot_adj` = 0, `hd_shot` = 0, `miss` = 0, `miss_adj` = 0, `hd_miss` = 0, `fenwick` = 0, `fenwick_adj` = 0, `hd_fenwick` = 0, `corsi` = 0, `corsi_adj` = 0, `block` = 0, `block_adj` = 0, `teammate_block` = 0, `teammate_block_adj` = 0, `hit` = 0, `give` = 0, `take` = 0, `fac` = 0, `penl` = 0, `change` = 0, `stop` = 0, `chl` = 0, `ozf` = 0, `nzf` = 0, `dzf` = 0, `ozc` = 0, `nzc` = 0, `dzc` = 0, `otf` = 0, `pen0` = 0, `pen2` = 0, `pen4` = 0, `pen5` = 0, `pen10` = 0, `cs_version` = NULL, `shootout_attempt` = NULL, `shootout_goal` = NULL, `player` = NULL, `game` = NULL, ...) {
+    initialize = function(`id` = NULL, `season` = NULL, `session` = NULL, `game_id` = NULL, `event_idx` = NULL, `period` = NULL, `period_seconds` = NULL, `game_seconds` = NULL, `strength_state` = NULL, `event_team` = NULL, `opp_team` = NULL, `event` = NULL, `description` = NULL, `zone` = NULL, `coords_x` = NULL, `coords_y` = NULL, `danger` = NULL, `high_danger` = NULL, `player_1_api_id` = NULL, `player_1_type` = NULL, `player_2_api_id` = NULL, `player_2_type` = NULL, `player_3_api_id` = NULL, `player_3_type` = NULL, `score_state` = NULL, `score_diff` = NULL, `forwards_percent` = NULL, `opp_forwards_percent` = NULL, `shot_type` = NULL, `event_length` = NULL, `event_distance` = NULL, `pbp_distance` = NULL, `event_angle` = NULL, `penalty` = NULL, `penalty_length` = NULL, `event_team_skaters` = NULL, `teammates_api_id` = NULL, `own_goalie_api_id` = NULL, `forwards_api_id` = NULL, `forwards_count` = NULL, `defense_api_id` = NULL, `defense_count` = NULL, `opp_strength_state` = NULL, `opp_score_state` = NULL, `opp_score_diff` = NULL, `opp_team_skaters` = NULL, `opp_team_on_api_id` = NULL, `opp_goalie_api_id` = NULL, `opp_forwards_api_id` = NULL, `opp_forwards_count` = NULL, `opp_defense_api_id` = NULL, `opp_defense_count` = NULL, `home_score` = NULL, `home_score_diff` = NULL, `away_score` = NULL, `away_score_diff` = NULL, `is_home` = NULL, `is_away` = NULL, `home_skaters` = NULL, `away_skaters` = NULL, `home_on_api_id` = NULL, `away_on_api_id` = NULL, `home_forwards_api_id` = NULL, `home_forwards_count` = NULL, `home_forwards_percent` = NULL, `home_defense_api_id` = NULL, `home_defense_count` = NULL, `home_goalie_api_id` = NULL, `away_forwards_api_id` = NULL, `away_forwards_count` = NULL, `away_forwards_percent` = NULL, `away_defense_api_id` = NULL, `away_defense_count` = NULL, `away_goalie_api_id` = NULL, `change_on_count` = NULL, `change_off_count` = NULL, `change_on_api_id` = NULL, `change_off_api_id` = NULL, `change_on_forwards_count` = NULL, `change_off_forwards_count` = NULL, `change_on_forwards_api_id` = NULL, `change_off_forwards_api_id` = NULL, `change_on_defense_count` = NULL, `change_off_defense_count` = NULL, `change_on_defense_api_id` = NULL, `change_off_defense_api_id` = NULL, `change_on_goalie_count` = NULL, `change_off_goalie_count` = NULL, `change_on_goalie_api_id` = NULL, `change_off_goalie_api_id` = NULL, `base_xg` = NULL, `base_xg_adj` = NULL, `context_xg` = NULL, `context_xg_adj` = NULL, `pred_goal` = NULL, `pred_goal_adj` = NULL, `goal` = 0, `goal_adj` = 0, `hd_goal` = 0, `shot` = 0, `shot_adj` = 0, `hd_shot` = 0, `miss` = 0, `miss_adj` = 0, `hd_miss` = 0, `fenwick` = 0, `fenwick_adj` = 0, `hd_fenwick` = 0, `corsi` = 0, `corsi_adj` = 0, `block` = 0, `block_adj` = 0, `teammate_block` = 0, `teammate_block_adj` = 0, `hit` = 0, `give` = 0, `take` = 0, `fac` = 0, `penl` = 0, `change` = 0, `stop` = 0, `chl` = 0, `ozf` = 0, `nzf` = 0, `dzf` = 0, `ozc` = 0, `nzc` = 0, `dzc` = 0, `otf` = 0, `pen0` = 0, `pen2` = 0, `pen4` = 0, `pen5` = 0, `pen10` = 0, `cs_version` = NULL, `shootout_attempt` = NULL, `shootout_goal` = NULL, `player_1` = NULL, `player_2` = NULL, `player_3` = NULL, `game_date` = NULL, ...) {
       if (!is.null(`id`)) {
         if (!(is.numeric(`id`) && length(`id`) == 1)) {
           stop(paste("Error! Invalid data for `id`. Must be an integer:", `id`))
@@ -1192,13 +1198,29 @@ PbpPublic <- R6::R6Class(
         }
         self$`shootout_goal` <- `shootout_goal`
       }
-      if (!is.null(`player`)) {
-        stopifnot(R6::is.R6(`player`))
-        self$`player` <- `player`
+      if (!is.null(`player_1`)) {
+        if (!(is.character(`player_1`) && length(`player_1`) == 1)) {
+          stop(paste("Error! Invalid data for `player_1`. Must be a string:", `player_1`))
+        }
+        self$`player_1` <- `player_1`
       }
-      if (!is.null(`game`)) {
-        stopifnot(R6::is.R6(`game`))
-        self$`game` <- `game`
+      if (!is.null(`player_2`)) {
+        if (!(is.character(`player_2`) && length(`player_2`) == 1)) {
+          stop(paste("Error! Invalid data for `player_2`. Must be a string:", `player_2`))
+        }
+        self$`player_2` <- `player_2`
+      }
+      if (!is.null(`player_3`)) {
+        if (!(is.character(`player_3`) && length(`player_3`) == 1)) {
+          stop(paste("Error! Invalid data for `player_3`. Must be a string:", `player_3`))
+        }
+        self$`player_3` <- `player_3`
+      }
+      if (!is.null(`game_date`)) {
+        if (!(is.character(`game_date`) && length(`game_date`) == 1)) {
+          stop(paste("Error! Invalid data for `game_date`. Must be a string:", `game_date`))
+        }
+        self$`game_date` <- `game_date`
       }
     },
 
@@ -1781,13 +1803,21 @@ PbpPublic <- R6::R6Class(
         PbpPublicObject[["shootout_goal"]] <-
           self$`shootout_goal`
       }
-      if (!is.null(self$`player`)) {
-        PbpPublicObject[["player"]] <-
-          self$`player`$toSimpleType()
+      if (!is.null(self$`player_1`)) {
+        PbpPublicObject[["player_1"]] <-
+          self$`player_1`
       }
-      if (!is.null(self$`game`)) {
-        PbpPublicObject[["game"]] <-
-          self$`game`$toSimpleType()
+      if (!is.null(self$`player_2`)) {
+        PbpPublicObject[["player_2"]] <-
+          self$`player_2`
+      }
+      if (!is.null(self$`player_3`)) {
+        PbpPublicObject[["player_3"]] <-
+          self$`player_3`
+      }
+      if (!is.null(self$`game_date`)) {
+        PbpPublicObject[["game_date"]] <-
+          self$`game_date`
       }
       return(PbpPublicObject)
     },
@@ -2210,15 +2240,17 @@ PbpPublic <- R6::R6Class(
       if (!is.null(this_object$`shootout_goal`)) {
         self$`shootout_goal` <- this_object$`shootout_goal`
       }
-      if (!is.null(this_object$`player`)) {
-        `player_object` <- PlayerPublic$new()
-        `player_object`$fromJSON(jsonlite::toJSON(this_object$`player`, auto_unbox = TRUE, digits = NA))
-        self$`player` <- `player_object`
+      if (!is.null(this_object$`player_1`)) {
+        self$`player_1` <- this_object$`player_1`
       }
-      if (!is.null(this_object$`game`)) {
-        `game_object` <- GamePublic$new()
-        `game_object`$fromJSON(jsonlite::toJSON(this_object$`game`, auto_unbox = TRUE, digits = NA))
-        self$`game` <- `game_object`
+      if (!is.null(this_object$`player_2`)) {
+        self$`player_2` <- this_object$`player_2`
+      }
+      if (!is.null(this_object$`player_3`)) {
+        self$`player_3` <- this_object$`player_3`
+      }
+      if (!is.null(this_object$`game_date`)) {
+        self$`game_date` <- this_object$`game_date`
       }
       self
     },
@@ -2378,8 +2410,10 @@ PbpPublic <- R6::R6Class(
       self$`cs_version` <- this_object$`cs_version`
       self$`shootout_attempt` <- this_object$`shootout_attempt`
       self$`shootout_goal` <- this_object$`shootout_goal`
-      self$`player` <- PlayerPublic$new()$fromJSON(jsonlite::toJSON(this_object$`player`, auto_unbox = TRUE, digits = NA))
-      self$`game` <- GamePublic$new()$fromJSON(jsonlite::toJSON(this_object$`game`, auto_unbox = TRUE, digits = NA))
+      self$`player_1` <- this_object$`player_1`
+      self$`player_2` <- this_object$`player_2`
+      self$`player_3` <- this_object$`player_3`
+      self$`game_date` <- this_object$`game_date`
       self
     },
 

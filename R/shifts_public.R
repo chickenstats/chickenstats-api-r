@@ -20,8 +20,9 @@
 #' @field goalie  integer [optional]
 #' @field is_home  integer [optional]
 #' @field is_away  integer [optional]
-#' @field player  \link{PlayerPublic} [optional]
-#' @field game  \link{GamePublic} [optional]
+#' @field player_name  character [optional]
+#' @field eh_id  character [optional]
+#' @field game_date  character [optional]
 #' @importFrom R6 R6Class
 #' @importFrom jsonlite fromJSON toJSON
 #' @export
@@ -41,8 +42,9 @@ ShiftsPublic <- R6::R6Class(
     `goalie` = NULL,
     `is_home` = NULL,
     `is_away` = NULL,
-    `player` = NULL,
-    `game` = NULL,
+    `player_name` = NULL,
+    `eh_id` = NULL,
+    `game_date` = NULL,
 
     #' @description
     #' Initialize a new ShiftsPublic class.
@@ -60,10 +62,11 @@ ShiftsPublic <- R6::R6Class(
     #' @param goalie goalie. Default to 0.
     #' @param is_home is_home
     #' @param is_away is_away
-    #' @param player player
-    #' @param game game
+    #' @param player_name player_name
+    #' @param eh_id eh_id
+    #' @param game_date game_date
     #' @param ... Other optional arguments.
-    initialize = function(`season` = NULL, `session` = NULL, `game_id` = NULL, `api_id` = NULL, `team` = NULL, `shift_count` = NULL, `period` = NULL, `start_time_seconds` = NULL, `end_time_seconds` = NULL, `duration_seconds` = NULL, `goalie` = 0, `is_home` = NULL, `is_away` = NULL, `player` = NULL, `game` = NULL, ...) {
+    initialize = function(`season` = NULL, `session` = NULL, `game_id` = NULL, `api_id` = NULL, `team` = NULL, `shift_count` = NULL, `period` = NULL, `start_time_seconds` = NULL, `end_time_seconds` = NULL, `duration_seconds` = NULL, `goalie` = 0, `is_home` = NULL, `is_away` = NULL, `player_name` = NULL, `eh_id` = NULL, `game_date` = NULL, ...) {
       if (!is.null(`season`)) {
         if (!(is.numeric(`season`) && length(`season`) == 1)) {
           stop(paste("Error! Invalid data for `season`. Must be an integer:", `season`))
@@ -142,13 +145,23 @@ ShiftsPublic <- R6::R6Class(
         }
         self$`is_away` <- `is_away`
       }
-      if (!is.null(`player`)) {
-        stopifnot(R6::is.R6(`player`))
-        self$`player` <- `player`
+      if (!is.null(`player_name`)) {
+        if (!(is.character(`player_name`) && length(`player_name`) == 1)) {
+          stop(paste("Error! Invalid data for `player_name`. Must be a string:", `player_name`))
+        }
+        self$`player_name` <- `player_name`
       }
-      if (!is.null(`game`)) {
-        stopifnot(R6::is.R6(`game`))
-        self$`game` <- `game`
+      if (!is.null(`eh_id`)) {
+        if (!(is.character(`eh_id`) && length(`eh_id`) == 1)) {
+          stop(paste("Error! Invalid data for `eh_id`. Must be a string:", `eh_id`))
+        }
+        self$`eh_id` <- `eh_id`
+      }
+      if (!is.null(`game_date`)) {
+        if (!(is.character(`game_date`) && length(`game_date`) == 1)) {
+          stop(paste("Error! Invalid data for `game_date`. Must be a string:", `game_date`))
+        }
+        self$`game_date` <- `game_date`
       }
     },
 
@@ -235,13 +248,17 @@ ShiftsPublic <- R6::R6Class(
         ShiftsPublicObject[["is_away"]] <-
           self$`is_away`
       }
-      if (!is.null(self$`player`)) {
-        ShiftsPublicObject[["player"]] <-
-          self$`player`$toSimpleType()
+      if (!is.null(self$`player_name`)) {
+        ShiftsPublicObject[["player_name"]] <-
+          self$`player_name`
       }
-      if (!is.null(self$`game`)) {
-        ShiftsPublicObject[["game"]] <-
-          self$`game`$toSimpleType()
+      if (!is.null(self$`eh_id`)) {
+        ShiftsPublicObject[["eh_id"]] <-
+          self$`eh_id`
+      }
+      if (!is.null(self$`game_date`)) {
+        ShiftsPublicObject[["game_date"]] <-
+          self$`game_date`
       }
       return(ShiftsPublicObject)
     },
@@ -292,15 +309,14 @@ ShiftsPublic <- R6::R6Class(
       if (!is.null(this_object$`is_away`)) {
         self$`is_away` <- this_object$`is_away`
       }
-      if (!is.null(this_object$`player`)) {
-        `player_object` <- PlayerPublic$new()
-        `player_object`$fromJSON(jsonlite::toJSON(this_object$`player`, auto_unbox = TRUE, digits = NA))
-        self$`player` <- `player_object`
+      if (!is.null(this_object$`player_name`)) {
+        self$`player_name` <- this_object$`player_name`
       }
-      if (!is.null(this_object$`game`)) {
-        `game_object` <- GamePublic$new()
-        `game_object`$fromJSON(jsonlite::toJSON(this_object$`game`, auto_unbox = TRUE, digits = NA))
-        self$`game` <- `game_object`
+      if (!is.null(this_object$`eh_id`)) {
+        self$`eh_id` <- this_object$`eh_id`
+      }
+      if (!is.null(this_object$`game_date`)) {
+        self$`game_date` <- this_object$`game_date`
       }
       self
     },
@@ -336,8 +352,9 @@ ShiftsPublic <- R6::R6Class(
       self$`goalie` <- this_object$`goalie`
       self$`is_home` <- this_object$`is_home`
       self$`is_away` <- this_object$`is_away`
-      self$`player` <- PlayerPublic$new()$fromJSON(jsonlite::toJSON(this_object$`player`, auto_unbox = TRUE, digits = NA))
-      self$`game` <- GamePublic$new()$fromJSON(jsonlite::toJSON(this_object$`game`, auto_unbox = TRUE, digits = NA))
+      self$`player_name` <- this_object$`player_name`
+      self$`eh_id` <- this_object$`eh_id`
+      self$`game_date` <- this_object$`game_date`
       self
     },
 

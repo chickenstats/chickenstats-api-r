@@ -17,7 +17,8 @@ Name | Type | Description | Notes
 **goalie** | **integer** |  | [optional] [default to 0] 
 **is_home** | **integer** |  | [optional] 
 **is_away** | **integer** |  | [optional] 
-**player** | [**PlayerPublic**](PlayerPublic.md) |  | [optional] 
-**game** | [**GamePublic**](GamePublic.md) |  | [optional] 
+**player_name** | **character** |  | [optional] 
+**eh_id** | **character** |  | [optional] 
+**game_date** | **character** |  | [optional] 
 
 

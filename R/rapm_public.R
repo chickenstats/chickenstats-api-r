@@ -1,11 +1,11 @@
-#' Create a new RapmScores
+#' Create a new RapmPublic
 #'
 #' @description
-#' RapmScores Class
+#' RapmPublic Class
 #'
 #' @docType class
-#' @title RapmScores
-#' @description RapmScores Class
+#' @title RapmPublic
+#' @description RapmPublic Class
 #' @format An \code{R6Class} generator object
 #' @field id  character [optional]
 #' @field api_id  integer [optional]
@@ -71,11 +71,13 @@
 #' @field total_rapm_context_xg_z  numeric [optional]
 #' @field total_rapm_corsi_z  numeric [optional]
 #' @field total_rapm_goals_z  numeric [optional]
+#' @field player  character [optional]
+#' @field eh_id  character [optional]
 #' @importFrom R6 R6Class
 #' @importFrom jsonlite fromJSON toJSON
 #' @export
-RapmScores <- R6::R6Class(
-  "RapmScores",
+RapmPublic <- R6::R6Class(
+  "RapmPublic",
   public = list(
     `id` = NULL,
     `api_id` = NULL,
@@ -141,9 +143,11 @@ RapmScores <- R6::R6Class(
     `total_rapm_context_xg_z` = NULL,
     `total_rapm_corsi_z` = NULL,
     `total_rapm_goals_z` = NULL,
+    `player` = NULL,
+    `eh_id` = NULL,
 
     #' @description
-    #' Initialize a new RapmScores class.
+    #' Initialize a new RapmPublic class.
     #'
     #' @param id id
     #' @param api_id api_id
@@ -209,8 +213,10 @@ RapmScores <- R6::R6Class(
     #' @param total_rapm_context_xg_z total_rapm_context_xg_z
     #' @param total_rapm_corsi_z total_rapm_corsi_z
     #' @param total_rapm_goals_z total_rapm_goals_z
+    #' @param player player
+    #' @param eh_id eh_id
     #' @param ... Other optional arguments.
-    initialize = function(`id` = NULL, `api_id` = NULL, `season` = NULL, `session` = NULL, `situation` = NULL, `team` = NULL, `pos` = NULL, `pos2` = NULL, `toi_minutes` = NULL, `def_toi_minutes` = NULL, `rapm_off` = NULL, `rapm_def` = NULL, `off_coeff_corsi` = NULL, `off_coeff_goals` = NULL, `def_coeff_corsi` = NULL, `def_coeff_goals` = NULL, `metric_for_context_xg` = NULL, `metric_against_context_xg` = NULL, `metric_diff_context_xg` = NULL, `metric_for_corsi` = NULL, `metric_against_corsi` = NULL, `metric_diff_corsi` = NULL, `metric_for_goals` = NULL, `metric_against_goals` = NULL, `metric_diff_goals` = NULL, `on_ice_for_60_context_xg` = NULL, `on_ice_against_60_context_xg` = NULL, `on_ice_diff_60_context_xg` = NULL, `on_ice_for_60_corsi` = NULL, `on_ice_against_60_corsi` = NULL, `on_ice_diff_60_corsi` = NULL, `on_ice_for_60_goals` = NULL, `on_ice_against_60_goals` = NULL, `on_ice_diff_60_goals` = NULL, `total_rapm_context_xg` = NULL, `total_rapm_corsi` = NULL, `total_rapm_goals` = NULL, `off_coeff_context_xg_z` = NULL, `off_coeff_corsi_z` = NULL, `off_coeff_goals_z` = NULL, `def_coeff_context_xg_z` = NULL, `def_coeff_corsi_z` = NULL, `def_coeff_goals_z` = NULL, `metric_for_context_xg_z` = NULL, `metric_against_context_xg_z` = NULL, `metric_diff_context_xg_z` = NULL, `metric_for_corsi_z` = NULL, `metric_against_corsi_z` = NULL, `metric_diff_corsi_z` = NULL, `metric_for_goals_z` = NULL, `metric_against_goals_z` = NULL, `metric_diff_goals_z` = NULL, `on_ice_for_60_context_xg_z` = NULL, `on_ice_against_60_context_xg_z` = NULL, `on_ice_diff_60_context_xg_z` = NULL, `on_ice_for_60_corsi_z` = NULL, `on_ice_against_60_corsi_z` = NULL, `on_ice_diff_60_corsi_z` = NULL, `on_ice_for_60_goals_z` = NULL, `on_ice_against_60_goals_z` = NULL, `on_ice_diff_60_goals_z` = NULL, `total_rapm_context_xg_z` = NULL, `total_rapm_corsi_z` = NULL, `total_rapm_goals_z` = NULL, ...) {
+    initialize = function(`id` = NULL, `api_id` = NULL, `season` = NULL, `session` = NULL, `situation` = NULL, `team` = NULL, `pos` = NULL, `pos2` = NULL, `toi_minutes` = NULL, `def_toi_minutes` = NULL, `rapm_off` = NULL, `rapm_def` = NULL, `off_coeff_corsi` = NULL, `off_coeff_goals` = NULL, `def_coeff_corsi` = NULL, `def_coeff_goals` = NULL, `metric_for_context_xg` = NULL, `metric_against_context_xg` = NULL, `metric_diff_context_xg` = NULL, `metric_for_corsi` = NULL, `metric_against_corsi` = NULL, `metric_diff_corsi` = NULL, `metric_for_goals` = NULL, `metric_against_goals` = NULL, `metric_diff_goals` = NULL, `on_ice_for_60_context_xg` = NULL, `on_ice_against_60_context_xg` = NULL, `on_ice_diff_60_context_xg` = NULL, `on_ice_for_60_corsi` = NULL, `on_ice_against_60_corsi` = NULL, `on_ice_diff_60_corsi` = NULL, `on_ice_for_60_goals` = NULL, `on_ice_against_60_goals` = NULL, `on_ice_diff_60_goals` = NULL, `total_rapm_context_xg` = NULL, `total_rapm_corsi` = NULL, `total_rapm_goals` = NULL, `off_coeff_context_xg_z` = NULL, `off_coeff_corsi_z` = NULL, `off_coeff_goals_z` = NULL, `def_coeff_context_xg_z` = NULL, `def_coeff_corsi_z` = NULL, `def_coeff_goals_z` = NULL, `metric_for_context_xg_z` = NULL, `metric_against_context_xg_z` = NULL, `metric_diff_context_xg_z` = NULL, `metric_for_corsi_z` = NULL, `metric_against_corsi_z` = NULL, `metric_diff_corsi_z` = NULL, `metric_for_goals_z` = NULL, `metric_against_goals_z` = NULL, `metric_diff_goals_z` = NULL, `on_ice_for_60_context_xg_z` = NULL, `on_ice_against_60_context_xg_z` = NULL, `on_ice_diff_60_context_xg_z` = NULL, `on_ice_for_60_corsi_z` = NULL, `on_ice_against_60_corsi_z` = NULL, `on_ice_diff_60_corsi_z` = NULL, `on_ice_for_60_goals_z` = NULL, `on_ice_against_60_goals_z` = NULL, `on_ice_diff_60_goals_z` = NULL, `total_rapm_context_xg_z` = NULL, `total_rapm_corsi_z` = NULL, `total_rapm_goals_z` = NULL, `player` = NULL, `eh_id` = NULL, ...) {
       if (!is.null(`id`)) {
         if (!(is.character(`id`) && length(`id`) == 1)) {
           stop(paste("Error! Invalid data for `id`. Must be a string:", `id`))
@@ -427,6 +433,18 @@ RapmScores <- R6::R6Class(
       if (!is.null(`total_rapm_goals_z`)) {
         self$`total_rapm_goals_z` <- `total_rapm_goals_z`
       }
+      if (!is.null(`player`)) {
+        if (!(is.character(`player`) && length(`player`) == 1)) {
+          stop(paste("Error! Invalid data for `player`. Must be a string:", `player`))
+        }
+        self$`player` <- `player`
+      }
+      if (!is.null(`eh_id`)) {
+        if (!(is.character(`eh_id`) && length(`eh_id`) == 1)) {
+          stop(paste("Error! Invalid data for `eh_id`. Must be a string:", `eh_id`))
+        }
+        self$`eh_id` <- `eh_id`
+      }
     },
 
     #' @description
@@ -441,9 +459,9 @@ RapmScores <- R6::R6Class(
     #'
     #' Convert the R6 object to a list to work more easily with other tooling.
     #'
-    #' @return RapmScores as a base R list.
+    #' @return RapmPublic as a base R list.
     #' @examples
-    #' # convert array of RapmScores (x) to a data frame
+    #' # convert array of RapmPublic (x) to a data frame
     #' \dontrun{
     #' library(purrr)
     #' library(tibble)
@@ -455,275 +473,283 @@ RapmScores <- R6::R6Class(
     },
 
     #' @description
-    #' Convert RapmScores to a base R type
+    #' Convert RapmPublic to a base R type
     #'
     #' @return A base R type, e.g. a list or numeric/character array.
     toSimpleType = function() {
-      RapmScoresObject <- list()
+      RapmPublicObject <- list()
       if (!is.null(self$`id`)) {
-        RapmScoresObject[["id"]] <-
+        RapmPublicObject[["id"]] <-
           self$`id`
       }
       if (!is.null(self$`api_id`)) {
-        RapmScoresObject[["api_id"]] <-
+        RapmPublicObject[["api_id"]] <-
           self$`api_id`
       }
       if (!is.null(self$`season`)) {
-        RapmScoresObject[["season"]] <-
+        RapmPublicObject[["season"]] <-
           self$`season`
       }
       if (!is.null(self$`session`)) {
-        RapmScoresObject[["session"]] <-
+        RapmPublicObject[["session"]] <-
           self$`session`
       }
       if (!is.null(self$`situation`)) {
-        RapmScoresObject[["situation"]] <-
+        RapmPublicObject[["situation"]] <-
           self$`situation`
       }
       if (!is.null(self$`team`)) {
-        RapmScoresObject[["team"]] <-
+        RapmPublicObject[["team"]] <-
           self$`team`
       }
       if (!is.null(self$`pos`)) {
-        RapmScoresObject[["pos"]] <-
+        RapmPublicObject[["pos"]] <-
           self$`pos`
       }
       if (!is.null(self$`pos2`)) {
-        RapmScoresObject[["pos2"]] <-
+        RapmPublicObject[["pos2"]] <-
           self$`pos2`
       }
       if (!is.null(self$`toi_minutes`)) {
-        RapmScoresObject[["toi_minutes"]] <-
+        RapmPublicObject[["toi_minutes"]] <-
           self$`toi_minutes`
       }
       if (!is.null(self$`def_toi_minutes`)) {
-        RapmScoresObject[["def_toi_minutes"]] <-
+        RapmPublicObject[["def_toi_minutes"]] <-
           self$`def_toi_minutes`
       }
       if (!is.null(self$`rapm_off`)) {
-        RapmScoresObject[["rapm_off"]] <-
+        RapmPublicObject[["rapm_off"]] <-
           self$`rapm_off`
       }
       if (!is.null(self$`rapm_def`)) {
-        RapmScoresObject[["rapm_def"]] <-
+        RapmPublicObject[["rapm_def"]] <-
           self$`rapm_def`
       }
       if (!is.null(self$`off_coeff_corsi`)) {
-        RapmScoresObject[["off_coeff_corsi"]] <-
+        RapmPublicObject[["off_coeff_corsi"]] <-
           self$`off_coeff_corsi`
       }
       if (!is.null(self$`off_coeff_goals`)) {
-        RapmScoresObject[["off_coeff_goals"]] <-
+        RapmPublicObject[["off_coeff_goals"]] <-
           self$`off_coeff_goals`
       }
       if (!is.null(self$`def_coeff_corsi`)) {
-        RapmScoresObject[["def_coeff_corsi"]] <-
+        RapmPublicObject[["def_coeff_corsi"]] <-
           self$`def_coeff_corsi`
       }
       if (!is.null(self$`def_coeff_goals`)) {
-        RapmScoresObject[["def_coeff_goals"]] <-
+        RapmPublicObject[["def_coeff_goals"]] <-
           self$`def_coeff_goals`
       }
       if (!is.null(self$`metric_for_context_xg`)) {
-        RapmScoresObject[["metric_for_context_xg"]] <-
+        RapmPublicObject[["metric_for_context_xg"]] <-
           self$`metric_for_context_xg`
       }
       if (!is.null(self$`metric_against_context_xg`)) {
-        RapmScoresObject[["metric_against_context_xg"]] <-
+        RapmPublicObject[["metric_against_context_xg"]] <-
           self$`metric_against_context_xg`
       }
       if (!is.null(self$`metric_diff_context_xg`)) {
-        RapmScoresObject[["metric_diff_context_xg"]] <-
+        RapmPublicObject[["metric_diff_context_xg"]] <-
           self$`metric_diff_context_xg`
       }
       if (!is.null(self$`metric_for_corsi`)) {
-        RapmScoresObject[["metric_for_corsi"]] <-
+        RapmPublicObject[["metric_for_corsi"]] <-
           self$`metric_for_corsi`
       }
       if (!is.null(self$`metric_against_corsi`)) {
-        RapmScoresObject[["metric_against_corsi"]] <-
+        RapmPublicObject[["metric_against_corsi"]] <-
           self$`metric_against_corsi`
       }
       if (!is.null(self$`metric_diff_corsi`)) {
-        RapmScoresObject[["metric_diff_corsi"]] <-
+        RapmPublicObject[["metric_diff_corsi"]] <-
           self$`metric_diff_corsi`
       }
       if (!is.null(self$`metric_for_goals`)) {
-        RapmScoresObject[["metric_for_goals"]] <-
+        RapmPublicObject[["metric_for_goals"]] <-
           self$`metric_for_goals`
       }
       if (!is.null(self$`metric_against_goals`)) {
-        RapmScoresObject[["metric_against_goals"]] <-
+        RapmPublicObject[["metric_against_goals"]] <-
           self$`metric_against_goals`
       }
       if (!is.null(self$`metric_diff_goals`)) {
-        RapmScoresObject[["metric_diff_goals"]] <-
+        RapmPublicObject[["metric_diff_goals"]] <-
           self$`metric_diff_goals`
       }
       if (!is.null(self$`on_ice_for_60_context_xg`)) {
-        RapmScoresObject[["on_ice_for_60_context_xg"]] <-
+        RapmPublicObject[["on_ice_for_60_context_xg"]] <-
           self$`on_ice_for_60_context_xg`
       }
       if (!is.null(self$`on_ice_against_60_context_xg`)) {
-        RapmScoresObject[["on_ice_against_60_context_xg"]] <-
+        RapmPublicObject[["on_ice_against_60_context_xg"]] <-
           self$`on_ice_against_60_context_xg`
       }
       if (!is.null(self$`on_ice_diff_60_context_xg`)) {
-        RapmScoresObject[["on_ice_diff_60_context_xg"]] <-
+        RapmPublicObject[["on_ice_diff_60_context_xg"]] <-
           self$`on_ice_diff_60_context_xg`
       }
       if (!is.null(self$`on_ice_for_60_corsi`)) {
-        RapmScoresObject[["on_ice_for_60_corsi"]] <-
+        RapmPublicObject[["on_ice_for_60_corsi"]] <-
           self$`on_ice_for_60_corsi`
       }
       if (!is.null(self$`on_ice_against_60_corsi`)) {
-        RapmScoresObject[["on_ice_against_60_corsi"]] <-
+        RapmPublicObject[["on_ice_against_60_corsi"]] <-
           self$`on_ice_against_60_corsi`
       }
       if (!is.null(self$`on_ice_diff_60_corsi`)) {
-        RapmScoresObject[["on_ice_diff_60_corsi"]] <-
+        RapmPublicObject[["on_ice_diff_60_corsi"]] <-
           self$`on_ice_diff_60_corsi`
       }
       if (!is.null(self$`on_ice_for_60_goals`)) {
-        RapmScoresObject[["on_ice_for_60_goals"]] <-
+        RapmPublicObject[["on_ice_for_60_goals"]] <-
           self$`on_ice_for_60_goals`
       }
       if (!is.null(self$`on_ice_against_60_goals`)) {
-        RapmScoresObject[["on_ice_against_60_goals"]] <-
+        RapmPublicObject[["on_ice_against_60_goals"]] <-
           self$`on_ice_against_60_goals`
       }
       if (!is.null(self$`on_ice_diff_60_goals`)) {
-        RapmScoresObject[["on_ice_diff_60_goals"]] <-
+        RapmPublicObject[["on_ice_diff_60_goals"]] <-
           self$`on_ice_diff_60_goals`
       }
       if (!is.null(self$`total_rapm_context_xg`)) {
-        RapmScoresObject[["total_rapm_context_xg"]] <-
+        RapmPublicObject[["total_rapm_context_xg"]] <-
           self$`total_rapm_context_xg`
       }
       if (!is.null(self$`total_rapm_corsi`)) {
-        RapmScoresObject[["total_rapm_corsi"]] <-
+        RapmPublicObject[["total_rapm_corsi"]] <-
           self$`total_rapm_corsi`
       }
       if (!is.null(self$`total_rapm_goals`)) {
-        RapmScoresObject[["total_rapm_goals"]] <-
+        RapmPublicObject[["total_rapm_goals"]] <-
           self$`total_rapm_goals`
       }
       if (!is.null(self$`off_coeff_context_xg_z`)) {
-        RapmScoresObject[["off_coeff_context_xg_z"]] <-
+        RapmPublicObject[["off_coeff_context_xg_z"]] <-
           self$`off_coeff_context_xg_z`
       }
       if (!is.null(self$`off_coeff_corsi_z`)) {
-        RapmScoresObject[["off_coeff_corsi_z"]] <-
+        RapmPublicObject[["off_coeff_corsi_z"]] <-
           self$`off_coeff_corsi_z`
       }
       if (!is.null(self$`off_coeff_goals_z`)) {
-        RapmScoresObject[["off_coeff_goals_z"]] <-
+        RapmPublicObject[["off_coeff_goals_z"]] <-
           self$`off_coeff_goals_z`
       }
       if (!is.null(self$`def_coeff_context_xg_z`)) {
-        RapmScoresObject[["def_coeff_context_xg_z"]] <-
+        RapmPublicObject[["def_coeff_context_xg_z"]] <-
           self$`def_coeff_context_xg_z`
       }
       if (!is.null(self$`def_coeff_corsi_z`)) {
-        RapmScoresObject[["def_coeff_corsi_z"]] <-
+        RapmPublicObject[["def_coeff_corsi_z"]] <-
           self$`def_coeff_corsi_z`
       }
       if (!is.null(self$`def_coeff_goals_z`)) {
-        RapmScoresObject[["def_coeff_goals_z"]] <-
+        RapmPublicObject[["def_coeff_goals_z"]] <-
           self$`def_coeff_goals_z`
       }
       if (!is.null(self$`metric_for_context_xg_z`)) {
-        RapmScoresObject[["metric_for_context_xg_z"]] <-
+        RapmPublicObject[["metric_for_context_xg_z"]] <-
           self$`metric_for_context_xg_z`
       }
       if (!is.null(self$`metric_against_context_xg_z`)) {
-        RapmScoresObject[["metric_against_context_xg_z"]] <-
+        RapmPublicObject[["metric_against_context_xg_z"]] <-
           self$`metric_against_context_xg_z`
       }
       if (!is.null(self$`metric_diff_context_xg_z`)) {
-        RapmScoresObject[["metric_diff_context_xg_z"]] <-
+        RapmPublicObject[["metric_diff_context_xg_z"]] <-
           self$`metric_diff_context_xg_z`
       }
       if (!is.null(self$`metric_for_corsi_z`)) {
-        RapmScoresObject[["metric_for_corsi_z"]] <-
+        RapmPublicObject[["metric_for_corsi_z"]] <-
           self$`metric_for_corsi_z`
       }
       if (!is.null(self$`metric_against_corsi_z`)) {
-        RapmScoresObject[["metric_against_corsi_z"]] <-
+        RapmPublicObject[["metric_against_corsi_z"]] <-
           self$`metric_against_corsi_z`
       }
       if (!is.null(self$`metric_diff_corsi_z`)) {
-        RapmScoresObject[["metric_diff_corsi_z"]] <-
+        RapmPublicObject[["metric_diff_corsi_z"]] <-
           self$`metric_diff_corsi_z`
       }
       if (!is.null(self$`metric_for_goals_z`)) {
-        RapmScoresObject[["metric_for_goals_z"]] <-
+        RapmPublicObject[["metric_for_goals_z"]] <-
           self$`metric_for_goals_z`
       }
       if (!is.null(self$`metric_against_goals_z`)) {
-        RapmScoresObject[["metric_against_goals_z"]] <-
+        RapmPublicObject[["metric_against_goals_z"]] <-
           self$`metric_against_goals_z`
       }
       if (!is.null(self$`metric_diff_goals_z`)) {
-        RapmScoresObject[["metric_diff_goals_z"]] <-
+        RapmPublicObject[["metric_diff_goals_z"]] <-
           self$`metric_diff_goals_z`
       }
       if (!is.null(self$`on_ice_for_60_context_xg_z`)) {
-        RapmScoresObject[["on_ice_for_60_context_xg_z"]] <-
+        RapmPublicObject[["on_ice_for_60_context_xg_z"]] <-
           self$`on_ice_for_60_context_xg_z`
       }
       if (!is.null(self$`on_ice_against_60_context_xg_z`)) {
-        RapmScoresObject[["on_ice_against_60_context_xg_z"]] <-
+        RapmPublicObject[["on_ice_against_60_context_xg_z"]] <-
           self$`on_ice_against_60_context_xg_z`
       }
       if (!is.null(self$`on_ice_diff_60_context_xg_z`)) {
-        RapmScoresObject[["on_ice_diff_60_context_xg_z"]] <-
+        RapmPublicObject[["on_ice_diff_60_context_xg_z"]] <-
           self$`on_ice_diff_60_context_xg_z`
       }
       if (!is.null(self$`on_ice_for_60_corsi_z`)) {
-        RapmScoresObject[["on_ice_for_60_corsi_z"]] <-
+        RapmPublicObject[["on_ice_for_60_corsi_z"]] <-
           self$`on_ice_for_60_corsi_z`
       }
       if (!is.null(self$`on_ice_against_60_corsi_z`)) {
-        RapmScoresObject[["on_ice_against_60_corsi_z"]] <-
+        RapmPublicObject[["on_ice_against_60_corsi_z"]] <-
           self$`on_ice_against_60_corsi_z`
       }
       if (!is.null(self$`on_ice_diff_60_corsi_z`)) {
-        RapmScoresObject[["on_ice_diff_60_corsi_z"]] <-
+        RapmPublicObject[["on_ice_diff_60_corsi_z"]] <-
           self$`on_ice_diff_60_corsi_z`
       }
       if (!is.null(self$`on_ice_for_60_goals_z`)) {
-        RapmScoresObject[["on_ice_for_60_goals_z"]] <-
+        RapmPublicObject[["on_ice_for_60_goals_z"]] <-
           self$`on_ice_for_60_goals_z`
       }
       if (!is.null(self$`on_ice_against_60_goals_z`)) {
-        RapmScoresObject[["on_ice_against_60_goals_z"]] <-
+        RapmPublicObject[["on_ice_against_60_goals_z"]] <-
           self$`on_ice_against_60_goals_z`
       }
       if (!is.null(self$`on_ice_diff_60_goals_z`)) {
-        RapmScoresObject[["on_ice_diff_60_goals_z"]] <-
+        RapmPublicObject[["on_ice_diff_60_goals_z"]] <-
           self$`on_ice_diff_60_goals_z`
       }
       if (!is.null(self$`total_rapm_context_xg_z`)) {
-        RapmScoresObject[["total_rapm_context_xg_z"]] <-
+        RapmPublicObject[["total_rapm_context_xg_z"]] <-
           self$`total_rapm_context_xg_z`
       }
       if (!is.null(self$`total_rapm_corsi_z`)) {
-        RapmScoresObject[["total_rapm_corsi_z"]] <-
+        RapmPublicObject[["total_rapm_corsi_z"]] <-
           self$`total_rapm_corsi_z`
       }
       if (!is.null(self$`total_rapm_goals_z`)) {
-        RapmScoresObject[["total_rapm_goals_z"]] <-
+        RapmPublicObject[["total_rapm_goals_z"]] <-
           self$`total_rapm_goals_z`
       }
-      return(RapmScoresObject)
+      if (!is.null(self$`player`)) {
+        RapmPublicObject[["player"]] <-
+          self$`player`
+      }
+      if (!is.null(self$`eh_id`)) {
+        RapmPublicObject[["eh_id"]] <-
+          self$`eh_id`
+      }
+      return(RapmPublicObject)
     },
 
     #' @description
-    #' Deserialize JSON string into an instance of RapmScores
+    #' Deserialize JSON string into an instance of RapmPublic
     #'
     #' @param input_json the JSON input
-    #' @return the instance of RapmScores
+    #' @return the instance of RapmPublic
     fromJSON = function(input_json) {
       this_object <- jsonlite::fromJSON(input_json)
       if (!is.null(this_object$`id`)) {
@@ -918,6 +944,12 @@ RapmScores <- R6::R6Class(
       if (!is.null(this_object$`total_rapm_goals_z`)) {
         self$`total_rapm_goals_z` <- this_object$`total_rapm_goals_z`
       }
+      if (!is.null(this_object$`player`)) {
+        self$`player` <- this_object$`player`
+      }
+      if (!is.null(this_object$`eh_id`)) {
+        self$`eh_id` <- this_object$`eh_id`
+      }
       self
     },
 
@@ -925,7 +957,7 @@ RapmScores <- R6::R6Class(
     #' To JSON String
     #' 
     #' @param ... Parameters passed to `jsonlite::toJSON`
-    #' @return RapmScores in JSON format
+    #' @return RapmPublic in JSON format
     toJSONString = function(...) {
       simple <- self$toSimpleType()
       json <- jsonlite::toJSON(simple, auto_unbox = TRUE, digits = NA, ...)
@@ -933,10 +965,10 @@ RapmScores <- R6::R6Class(
     },
 
     #' @description
-    #' Deserialize JSON string into an instance of RapmScores
+    #' Deserialize JSON string into an instance of RapmPublic
     #'
     #' @param input_json the JSON input
-    #' @return the instance of RapmScores
+    #' @return the instance of RapmPublic
     fromJSONString = function(input_json) {
       this_object <- jsonlite::fromJSON(input_json)
       self$`id` <- this_object$`id`
@@ -1003,11 +1035,13 @@ RapmScores <- R6::R6Class(
       self$`total_rapm_context_xg_z` <- this_object$`total_rapm_context_xg_z`
       self$`total_rapm_corsi_z` <- this_object$`total_rapm_corsi_z`
       self$`total_rapm_goals_z` <- this_object$`total_rapm_goals_z`
+      self$`player` <- this_object$`player`
+      self$`eh_id` <- this_object$`eh_id`
       self
     },
 
     #' @description
-    #' Validate JSON input with respect to RapmScores and throw an exception if invalid
+    #' Validate JSON input with respect to RapmPublic and throw an exception if invalid
     #'
     #' @param input the JSON input
     validateJSON = function(input) {
@@ -1017,7 +1051,7 @@ RapmScores <- R6::R6Class(
     #' @description
     #' To string (JSON format)
     #'
-    #' @return String representation of RapmScores
+    #' @return String representation of RapmPublic
     toString = function() {
       self$toJSONString()
     },
@@ -1050,13 +1084,13 @@ RapmScores <- R6::R6Class(
   lock_class = TRUE
 )
 ## Uncomment below to unlock the class to allow modifications of the method or field
-# RapmScores$unlock()
+# RapmPublic$unlock()
 #
 ## Below is an example to define the print function
-# RapmScores$set("public", "print", function(...) {
+# RapmPublic$set("public", "print", function(...) {
 #   print(jsonlite::prettify(self$toJSONString()))
 #   invisible(self)
 # })
 ## Uncomment below to lock the class to prevent modifications to the method or field
-# RapmScores$lock()
+# RapmPublic$lock()
 

@@ -96,16 +96,23 @@ test_that("is_away", {
   #expect_equal(model.instance$`is_away`, "EXPECTED_RESULT")
 })
 
-test_that("player", {
-  # tests for the property `player` (PlayerPublic)
+test_that("player_name", {
+  # tests for the property `player_name` (character)
 
   # uncomment below to test the property
-  #expect_equal(model.instance$`player`, "EXPECTED_RESULT")
+  #expect_equal(model.instance$`player_name`, "EXPECTED_RESULT")
 })
 
-test_that("game", {
-  # tests for the property `game` (GamePublic)
+test_that("eh_id", {
+  # tests for the property `eh_id` (character)
 
   # uncomment below to test the property
-  #expect_equal(model.instance$`game`, "EXPECTED_RESULT")
+  #expect_equal(model.instance$`eh_id`, "EXPECTED_RESULT")
+})
+
+test_that("game_date", {
+  # tests for the property `game_date` (character)
+
+  # uncomment below to test the property
+  #expect_equal(model.instance$`game_date`, "EXPECTED_RESULT")
 })

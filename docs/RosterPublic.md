@@ -17,7 +17,8 @@ Name | Type | Description | Notes
 **alternate_captain** | **integer** |  | [optional] 
 **status** | **character** |  | [optional] 
 **active** | **integer** |  | [optional] 
-**player** | [**PlayerPublic**](PlayerPublic.md) |  | [optional] 
-**game** | [**GamePublic**](GamePublic.md) |  | [optional] 
+**player_name** | **character** |  | [optional] 
+**eh_id** | **character** |  | [optional] 
+**game_date** | **character** |  | [optional] 
 
 

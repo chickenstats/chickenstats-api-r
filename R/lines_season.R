@@ -99,6 +99,12 @@
 #' @field opp_forwards_api_id  character [optional]
 #' @field opp_defense_api_id  character [optional]
 #' @field opp_goalie_api_id  integer [optional]
+#' @field forwards  character [optional]
+#' @field defense  character [optional]
+#' @field own_goalie  character [optional]
+#' @field opp_forwards  character [optional]
+#' @field opp_defense  character [optional]
+#' @field opp_goalie  character [optional]
 #' @importFrom R6 R6Class
 #' @importFrom jsonlite fromJSON toJSON
 #' @export
@@ -197,6 +203,12 @@ LinesSeason <- R6::R6Class(
     `opp_forwards_api_id` = NULL,
     `opp_defense_api_id` = NULL,
     `opp_goalie_api_id` = NULL,
+    `forwards` = NULL,
+    `defense` = NULL,
+    `own_goalie` = NULL,
+    `opp_forwards` = NULL,
+    `opp_defense` = NULL,
+    `opp_goalie` = NULL,
 
     #' @description
     #' Initialize a new LinesSeason class.
@@ -293,8 +305,14 @@ LinesSeason <- R6::R6Class(
     #' @param opp_forwards_api_id opp_forwards_api_id
     #' @param opp_defense_api_id opp_defense_api_id
     #' @param opp_goalie_api_id opp_goalie_api_id
+    #' @param forwards forwards
+    #' @param defense defense
+    #' @param own_goalie own_goalie
+    #' @param opp_forwards opp_forwards
+    #' @param opp_defense opp_defense
+    #' @param opp_goalie opp_goalie
     #' @param ... Other optional arguments.
-    initialize = function(`toi` = NULL, `gf` = 0, `ga` = 0, `gf_adj` = 0, `ga_adj` = 0, `hdgf` = 0, `hdga` = 0, `base_xgf` = 0, `base_xga` = 0, `base_xgf_adj` = 0, `base_xga_adj` = 0, `context_xgf` = 0, `context_xga` = 0, `context_xgf_adj` = 0, `context_xga_adj` = 0, `xgf` = 0, `xga` = 0, `xgf_adj` = 0, `xga_adj` = 0, `sf` = 0, `sa` = 0, `sf_adj` = 0, `sa_adj` = 0, `hdsf` = 0, `hdsa` = 0, `ff` = 0, `fa` = 0, `ff_adj` = 0, `fa_adj` = 0, `hdff` = 0, `hdfa` = 0, `cf` = 0, `ca` = 0, `cf_adj` = 0, `ca_adj` = 0, `bsf` = 0, `bsa` = 0, `bsf_adj` = 0, `bsa_adj` = 0, `msf` = 0, `msa` = 0, `msf_adj` = 0, `msa_adj` = 0, `hdmsf` = 0, `hdmsa` = 0, `teammate_block` = 0, `teammate_block_adj` = 0, `opp_teammate_block` = NULL, `opp_teammate_block_adj` = NULL, `give` = NULL, `take` = NULL, `ozs` = NULL, `nzs` = NULL, `dzs` = NULL, `otf` = NULL, `hf` = 0, `ht` = 0, `ozf` = 0, `nzf` = 0, `dzf` = 0, `fow` = 0, `fol` = 0, `ozfw` = 0, `ozfl` = 0, `nzfw` = 0, `nzfl` = 0, `dzfw` = 0, `dzfl` = 0, `pent0` = 0, `pent2` = 0, `pent4` = 0, `pent5` = 0, `pent10` = 0, `pend0` = 0, `pend2` = 0, `pend4` = 0, `pend5` = 0, `pend10` = 0, `season` = NULL, `session` = NULL, `game_id` = NULL, `team` = NULL, `opp_team` = NULL, `strength_state` = NULL, `period` = NULL, `score_state` = NULL, `forwards_api_id` = NULL, `defense_api_id` = NULL, `own_goalie_api_id` = NULL, `opp_forwards_api_id` = NULL, `opp_defense_api_id` = NULL, `opp_goalie_api_id` = NULL, ...) {
+    initialize = function(`toi` = NULL, `gf` = 0, `ga` = 0, `gf_adj` = 0, `ga_adj` = 0, `hdgf` = 0, `hdga` = 0, `base_xgf` = 0, `base_xga` = 0, `base_xgf_adj` = 0, `base_xga_adj` = 0, `context_xgf` = 0, `context_xga` = 0, `context_xgf_adj` = 0, `context_xga_adj` = 0, `xgf` = 0, `xga` = 0, `xgf_adj` = 0, `xga_adj` = 0, `sf` = 0, `sa` = 0, `sf_adj` = 0, `sa_adj` = 0, `hdsf` = 0, `hdsa` = 0, `ff` = 0, `fa` = 0, `ff_adj` = 0, `fa_adj` = 0, `hdff` = 0, `hdfa` = 0, `cf` = 0, `ca` = 0, `cf_adj` = 0, `ca_adj` = 0, `bsf` = 0, `bsa` = 0, `bsf_adj` = 0, `bsa_adj` = 0, `msf` = 0, `msa` = 0, `msf_adj` = 0, `msa_adj` = 0, `hdmsf` = 0, `hdmsa` = 0, `teammate_block` = 0, `teammate_block_adj` = 0, `opp_teammate_block` = NULL, `opp_teammate_block_adj` = NULL, `give` = NULL, `take` = NULL, `ozs` = NULL, `nzs` = NULL, `dzs` = NULL, `otf` = NULL, `hf` = 0, `ht` = 0, `ozf` = 0, `nzf` = 0, `dzf` = 0, `fow` = 0, `fol` = 0, `ozfw` = 0, `ozfl` = 0, `nzfw` = 0, `nzfl` = 0, `dzfw` = 0, `dzfl` = 0, `pent0` = 0, `pent2` = 0, `pent4` = 0, `pent5` = 0, `pent10` = 0, `pend0` = 0, `pend2` = 0, `pend4` = 0, `pend5` = 0, `pend10` = 0, `season` = NULL, `session` = NULL, `game_id` = NULL, `team` = NULL, `opp_team` = NULL, `strength_state` = NULL, `period` = NULL, `score_state` = NULL, `forwards_api_id` = NULL, `defense_api_id` = NULL, `own_goalie_api_id` = NULL, `opp_forwards_api_id` = NULL, `opp_defense_api_id` = NULL, `opp_goalie_api_id` = NULL, `forwards` = NULL, `defense` = NULL, `own_goalie` = NULL, `opp_forwards` = NULL, `opp_defense` = NULL, `opp_goalie` = NULL, ...) {
       if (!is.null(`toi`)) {
         self$`toi` <- `toi`
       }
@@ -766,6 +784,42 @@ LinesSeason <- R6::R6Class(
         }
         self$`opp_goalie_api_id` <- `opp_goalie_api_id`
       }
+      if (!is.null(`forwards`)) {
+        if (!(is.character(`forwards`) && length(`forwards`) == 1)) {
+          stop(paste("Error! Invalid data for `forwards`. Must be a string:", `forwards`))
+        }
+        self$`forwards` <- `forwards`
+      }
+      if (!is.null(`defense`)) {
+        if (!(is.character(`defense`) && length(`defense`) == 1)) {
+          stop(paste("Error! Invalid data for `defense`. Must be a string:", `defense`))
+        }
+        self$`defense` <- `defense`
+      }
+      if (!is.null(`own_goalie`)) {
+        if (!(is.character(`own_goalie`) && length(`own_goalie`) == 1)) {
+          stop(paste("Error! Invalid data for `own_goalie`. Must be a string:", `own_goalie`))
+        }
+        self$`own_goalie` <- `own_goalie`
+      }
+      if (!is.null(`opp_forwards`)) {
+        if (!(is.character(`opp_forwards`) && length(`opp_forwards`) == 1)) {
+          stop(paste("Error! Invalid data for `opp_forwards`. Must be a string:", `opp_forwards`))
+        }
+        self$`opp_forwards` <- `opp_forwards`
+      }
+      if (!is.null(`opp_defense`)) {
+        if (!(is.character(`opp_defense`) && length(`opp_defense`) == 1)) {
+          stop(paste("Error! Invalid data for `opp_defense`. Must be a string:", `opp_defense`))
+        }
+        self$`opp_defense` <- `opp_defense`
+      }
+      if (!is.null(`opp_goalie`)) {
+        if (!(is.character(`opp_goalie`) && length(`opp_goalie`) == 1)) {
+          stop(paste("Error! Invalid data for `opp_goalie`. Must be a string:", `opp_goalie`))
+        }
+        self$`opp_goalie` <- `opp_goalie`
+      }
     },
 
     #' @description
@@ -1167,6 +1221,30 @@ LinesSeason <- R6::R6Class(
         LinesSeasonObject[["opp_goalie_api_id"]] <-
           self$`opp_goalie_api_id`
       }
+      if (!is.null(self$`forwards`)) {
+        LinesSeasonObject[["forwards"]] <-
+          self$`forwards`
+      }
+      if (!is.null(self$`defense`)) {
+        LinesSeasonObject[["defense"]] <-
+          self$`defense`
+      }
+      if (!is.null(self$`own_goalie`)) {
+        LinesSeasonObject[["own_goalie"]] <-
+          self$`own_goalie`
+      }
+      if (!is.null(self$`opp_forwards`)) {
+        LinesSeasonObject[["opp_forwards"]] <-
+          self$`opp_forwards`
+      }
+      if (!is.null(self$`opp_defense`)) {
+        LinesSeasonObject[["opp_defense"]] <-
+          self$`opp_defense`
+      }
+      if (!is.null(self$`opp_goalie`)) {
+        LinesSeasonObject[["opp_goalie"]] <-
+          self$`opp_goalie`
+      }
       return(LinesSeasonObject)
     },
 
@@ -1453,6 +1531,24 @@ LinesSeason <- R6::R6Class(
       if (!is.null(this_object$`opp_goalie_api_id`)) {
         self$`opp_goalie_api_id` <- this_object$`opp_goalie_api_id`
       }
+      if (!is.null(this_object$`forwards`)) {
+        self$`forwards` <- this_object$`forwards`
+      }
+      if (!is.null(this_object$`defense`)) {
+        self$`defense` <- this_object$`defense`
+      }
+      if (!is.null(this_object$`own_goalie`)) {
+        self$`own_goalie` <- this_object$`own_goalie`
+      }
+      if (!is.null(this_object$`opp_forwards`)) {
+        self$`opp_forwards` <- this_object$`opp_forwards`
+      }
+      if (!is.null(this_object$`opp_defense`)) {
+        self$`opp_defense` <- this_object$`opp_defense`
+      }
+      if (!is.null(this_object$`opp_goalie`)) {
+        self$`opp_goalie` <- this_object$`opp_goalie`
+      }
       self
     },
 
@@ -1566,6 +1662,12 @@ LinesSeason <- R6::R6Class(
       self$`opp_forwards_api_id` <- this_object$`opp_forwards_api_id`
       self$`opp_defense_api_id` <- this_object$`opp_defense_api_id`
       self$`opp_goalie_api_id` <- this_object$`opp_goalie_api_id`
+      self$`forwards` <- this_object$`forwards`
+      self$`defense` <- this_object$`defense`
+      self$`own_goalie` <- this_object$`own_goalie`
+      self$`opp_forwards` <- this_object$`opp_forwards`
+      self$`opp_defense` <- this_object$`opp_defense`
+      self$`opp_goalie` <- this_object$`opp_goalie`
       self
     },
 

@@ -141,8 +141,10 @@ Name | Type | Description | Notes
 **cs_version** | **character** |  | [optional] 
 **shootout_attempt** | **integer** |  | [optional] 
 **shootout_goal** | **integer** |  | [optional] 
-**player** | [**PlayerPublic**](PlayerPublic.md) |  | [optional] 
-**game** | [**GamePublic**](GamePublic.md) |  | [optional] 
+**player_1** | **character** |  | [optional] 
+**player_2** | **character** |  | [optional] 
+**player_3** | **character** |  | [optional] 
+**game_date** | **character** |  | [optional] 
 **last_updated** | **character** |  | [optional] 
 
 

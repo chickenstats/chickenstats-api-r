@@ -12,7 +12,7 @@ test_that("ReadPbp", {
   # @param limit integer Rows per page. When omitted, 10,000 or your tier's maximum, whichever is smaller; the response's `limit` says which. A value over your tier's maximum is refused with a 400. (optional)
   # @param offset integer Rows to skip. At most 10,000,000; past that, narrow the query with a filter such as season or game_id. (optional)
   # @param with_total character Include the exact total row count. Set false on broad queries: the count scans every matching row, which on a season-wide filter costs far more than the page itself. `total` is then -1 and `has_next` still works. (optional)
-  # @param fields array[character] Columns to return, repeated or comma-separated: `fields=game_id&fields=event` or `fields=game_id,event`. Leave it out for every column. Names are the columns of this endpoint's rows; an unknown one is a 422. The columns `after` and `include` read, such as play-by-play's game_id and id, come back too. (optional)
+  # @param fields array[character] Columns to return, repeated or comma-separated: `fields=game_id&fields=event` or `fields=game_id,event`. Leave it out for every column. Names are the columns of this endpoint's rows; an unknown one is a 422. The columns `after` reads, play-by-play's game_id and id, come back too, and `include` still adds its record. (optional)
   # @param season array[integer]  (optional)
   # @param sessions array[character]  (optional)
   # @param game_id array[integer]  (optional)
@@ -23,9 +23,21 @@ test_that("ReadPbp", {
   # @param event_team array[character]  (optional)
   # @param opp_team array[character]  (optional)
   # @param strength_state array[character]  (optional)
-  # @param include array[character]  (optional)
+  # @param include array[character] Records to add to each row, repeated or comma-separated. `include=player` adds the player's columns, such as shoots, birth_date and height, and `include=game` the game's, such as home_team, start_time and venue, flat on the row. Where the row already has a column, such as position, season or game_id, the row's value wins. Rows carry the player's name in `player` and the game's `game_date` without it. (optional)
   # @param after character Cursor from the previous page's `next_cursor`. Reads the rows after it, in the same order, at the cost of one page however deep it is: use it instead of a large `offset`. Not combined with `offset`; `total` is -1 on a cursor page. (optional)
   # @return [PbpResponse]
+
+  # uncomment below to test the operation
+  #expect_equal(result, "EXPECTED_RESULT")
+})
+
+test_that("ReadPbpFile", {
+  # tests for ReadPbpFile
+  # base path: https://api.chickenstats.com
+  # Season play-by-play file
+  # A link to download a whole season of play-by-play as one parquet file, for the pro and elite tiers.  - The &#x60;url&#x60; works for 15 minutes; ask again for a fresh one. - Each call counts as 100 requests against the monthly quota. - The file&#39;s columns are exactly the rows of &#x60;/play_by_play&#x60;, in the same order and with the same names, ordered by &#x60;game_id&#x60; then &#x60;id&#x60;, compressed with zstd. - &#x60;rows&#x60;, &#x60;bytes&#x60; and &#x60;updated_at&#x60; describe the file the URL points to. It&#39;s rewritten whenever the season&#39;s play-by-play changes.
+  # @param season integer 
+  # @return [PbpFile]
 
   # uncomment below to test the operation
   #expect_equal(result, "EXPECTED_RESULT")

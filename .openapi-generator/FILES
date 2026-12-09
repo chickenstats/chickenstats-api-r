@@ -43,6 +43,7 @@ R/newsletter_preference.R
 R/newsletters.R
 R/o_auth_error.R
 R/password_recovery.R
+R/pbp_file.R
 R/pbp_public.R
 R/pbp_response.R
 R/play_by_play_api.R
@@ -52,8 +53,8 @@ R/players_api.R
 R/pred_goal_response.R
 R/pred_goal_row.R
 R/rapm_api.R
+R/rapm_public.R
 R/rapm_response.R
-R/rapm_scores.R
 R/recovery_codes.R
 R/recovery_confirm.R
 R/recovery_request.R
@@ -126,6 +127,7 @@ docs/NewsletterPreference.md
 docs/Newsletters.md
 docs/OAuthError.md
 docs/PasswordRecovery.md
+docs/PbpFile.md
 docs/PbpPublic.md
 docs/PbpResponse.md
 docs/PlayByPlayApi.md
@@ -135,8 +137,8 @@ docs/PlayersApi.md
 docs/PredGoalResponse.md
 docs/PredGoalRow.md
 docs/RapmApi.md
+docs/RapmPublic.md
 docs/RapmResponse.md
-docs/RapmScores.md
 docs/RecoveryCodes.md
 docs/RecoveryConfirm.md
 docs/RecoveryRequest.md
@@ -210,6 +212,7 @@ tests/testthat/test_newsletter_preference.R
 tests/testthat/test_newsletters.R
 tests/testthat/test_o_auth_error.R
 tests/testthat/test_password_recovery.R
+tests/testthat/test_pbp_file.R
 tests/testthat/test_pbp_public.R
 tests/testthat/test_pbp_response.R
 tests/testthat/test_play_by_play_api.R
@@ -219,8 +222,8 @@ tests/testthat/test_players_api.R
 tests/testthat/test_pred_goal_response.R
 tests/testthat/test_pred_goal_row.R
 tests/testthat/test_rapm_api.R
+tests/testthat/test_rapm_public.R
 tests/testthat/test_rapm_response.R
-tests/testthat/test_rapm_scores.R
 tests/testthat/test_recovery_codes.R
 tests/testthat/test_recovery_confirm.R
 tests/testthat/test_recovery_request.R
