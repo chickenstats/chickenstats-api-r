@@ -9,17 +9,17 @@
 #' @format An \code{R6Class} generator object
 #' @field api_id  integer [optional]
 #' @field eh_id  character [optional]
-#' @field name  character [optional]
+#' @field name The player's name, such as FILIP FORSBERG. character [optional]
 #' @field position  character [optional]
-#' @field shoots  character [optional]
-#' @field catches  character [optional]
-#' @field birth_date  character [optional]
-#' @field birth_city  character [optional]
-#' @field birth_state_province  character [optional]
-#' @field birth_country  character [optional]
-#' @field nationality  character [optional]
-#' @field height  numeric [optional]
-#' @field weight  integer [optional]
+#' @field shoots A skater's shooting hand, L or R. character [optional]
+#' @field catches A goalie's catching hand, L or R. character [optional]
+#' @field birth_date Date of birth. character [optional]
+#' @field birth_city City of birth. character [optional]
+#' @field birth_state_province State or province of birth. character [optional]
+#' @field birth_country Country of birth. character [optional]
+#' @field nationality Nationality. character [optional]
+#' @field height Height in inches. numeric [optional]
+#' @field weight Weight in pounds. integer [optional]
 #' @importFrom R6 R6Class
 #' @importFrom jsonlite fromJSON toJSON
 #' @export
@@ -45,17 +45,17 @@ PlayerPublic <- R6::R6Class(
     #'
     #' @param api_id api_id
     #' @param eh_id eh_id
-    #' @param name name
+    #' @param name The player's name, such as FILIP FORSBERG.
     #' @param position position
-    #' @param shoots shoots
-    #' @param catches catches
-    #' @param birth_date birth_date
-    #' @param birth_city birth_city
-    #' @param birth_state_province birth_state_province
-    #' @param birth_country birth_country
-    #' @param nationality nationality
-    #' @param height height
-    #' @param weight weight
+    #' @param shoots A skater's shooting hand, L or R.
+    #' @param catches A goalie's catching hand, L or R.
+    #' @param birth_date Date of birth.
+    #' @param birth_city City of birth.
+    #' @param birth_state_province State or province of birth.
+    #' @param birth_country Country of birth.
+    #' @param nationality Nationality.
+    #' @param height Height in inches.
+    #' @param weight Weight in pounds.
     #' @param ... Other optional arguments.
     initialize = function(`api_id` = NULL, `eh_id` = NULL, `name` = NULL, `position` = NULL, `shoots` = NULL, `catches` = NULL, `birth_date` = NULL, `birth_city` = NULL, `birth_state_province` = NULL, `birth_country` = NULL, `nationality` = NULL, `height` = NULL, `weight` = NULL, ...) {
       if (!is.null(`api_id`)) {

@@ -7,6 +7,7 @@ model_instance <- RapmPublic$new()
 
 test_that("id", {
   # tests for the property `id` (character)
+  # api_id, season, R and situation, joined by dashes: 8476887-20232024-R-EV.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`id`, "EXPECTED_RESULT")
@@ -14,6 +15,7 @@ test_that("id", {
 
 test_that("api_id", {
   # tests for the property `api_id` (integer)
+  # The player&#39;s NHL API ID, such as 8476887.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`api_id`, "EXPECTED_RESULT")
@@ -21,6 +23,7 @@ test_that("api_id", {
 
 test_that("season", {
   # tests for the property `season` (integer)
+  # Season, such as 20232024. 0 is the career, a minutes-weighted mean.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`season`, "EXPECTED_RESULT")
@@ -28,6 +31,7 @@ test_that("season", {
 
 test_that("session", {
   # tests for the property `session` (character)
+  # R: scores are fit on the regular season only.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`session`, "EXPECTED_RESULT")
@@ -35,6 +39,7 @@ test_that("session", {
 
 test_that("situation", {
   # tests for the property `situation` (character)
+  # EV for even strength, PP for the power play, SH for shorthanded.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`situation`, "EXPECTED_RESULT")
@@ -42,6 +47,7 @@ test_that("situation", {
 
 test_that("team", {
   # tests for the property `team` (character)
+  # The player&#39;s team: for a traded player, the one he played most for.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`team`, "EXPECTED_RESULT")
@@ -49,6 +55,7 @@ test_that("team", {
 
 test_that("pos", {
   # tests for the property `pos` (character)
+  # The player&#39;s position, such as C, L, R or D.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`pos`, "EXPECTED_RESULT")
@@ -56,6 +63,7 @@ test_that("pos", {
 
 test_that("pos2", {
   # tests for the property `pos2` (character)
+  # F for a forward, D for a defenseman.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`pos2`, "EXPECTED_RESULT")
@@ -63,6 +71,7 @@ test_that("pos2", {
 
 test_that("toi_minutes", {
   # tests for the property `toi_minutes` (numeric)
+  # Minutes on the ice behind the offensive coefficients.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`toi_minutes`, "EXPECTED_RESULT")
@@ -70,6 +79,7 @@ test_that("toi_minutes", {
 
 test_that("def_toi_minutes", {
   # tests for the property `def_toi_minutes` (numeric)
+  # Minutes on the ice behind the defensive coefficients.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`def_toi_minutes`, "EXPECTED_RESULT")
@@ -77,6 +87,7 @@ test_that("def_toi_minutes", {
 
 test_that("rapm_off", {
   # tests for the property `rapm_off` (numeric)
+  # Offensive RAPM on context xG: his effect on his team&#39;s. Higher is better.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`rapm_off`, "EXPECTED_RESULT")
@@ -84,6 +95,7 @@ test_that("rapm_off", {
 
 test_that("rapm_def", {
   # tests for the property `rapm_def` (numeric)
+  # Defensive RAPM on context xG: his effect on the opponents&#39;. Lower is better.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`rapm_def`, "EXPECTED_RESULT")
@@ -91,6 +103,7 @@ test_that("rapm_def", {
 
 test_that("off_coeff_corsi", {
   # tests for the property `off_coeff_corsi` (numeric)
+  # Offensive RAPM on shot attempts: his effect on his team&#39;s. Higher is better.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`off_coeff_corsi`, "EXPECTED_RESULT")
@@ -98,6 +111,7 @@ test_that("off_coeff_corsi", {
 
 test_that("off_coeff_goals", {
   # tests for the property `off_coeff_goals` (numeric)
+  # Offensive RAPM on goals: his effect on his team&#39;s. Higher is better.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`off_coeff_goals`, "EXPECTED_RESULT")
@@ -105,6 +119,7 @@ test_that("off_coeff_goals", {
 
 test_that("def_coeff_corsi", {
   # tests for the property `def_coeff_corsi` (numeric)
+  # Defensive RAPM on shot attempts: his effect on the opponents&#39;. Lower is better.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`def_coeff_corsi`, "EXPECTED_RESULT")
@@ -112,6 +127,7 @@ test_that("def_coeff_corsi", {
 
 test_that("def_coeff_goals", {
   # tests for the property `def_coeff_goals` (numeric)
+  # Defensive RAPM on goals: his effect on the opponents&#39;. Lower is better.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`def_coeff_goals`, "EXPECTED_RESULT")
@@ -119,6 +135,7 @@ test_that("def_coeff_goals", {
 
 test_that("metric_for_context_xg", {
   # tests for the property `metric_for_context_xg` (numeric)
+  # His team&#39;s context xG with him on the ice.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`metric_for_context_xg`, "EXPECTED_RESULT")
@@ -126,6 +143,7 @@ test_that("metric_for_context_xg", {
 
 test_that("metric_against_context_xg", {
   # tests for the property `metric_against_context_xg` (numeric)
+  # The opponents&#39; context xG with him on the ice.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`metric_against_context_xg`, "EXPECTED_RESULT")
@@ -133,6 +151,7 @@ test_that("metric_against_context_xg", {
 
 test_that("metric_diff_context_xg", {
   # tests for the property `metric_diff_context_xg` (numeric)
+  # Context xG for minus against with him on the ice.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`metric_diff_context_xg`, "EXPECTED_RESULT")
@@ -140,6 +159,7 @@ test_that("metric_diff_context_xg", {
 
 test_that("metric_for_corsi", {
   # tests for the property `metric_for_corsi` (numeric)
+  # His team&#39;s shot attempts with him on the ice.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`metric_for_corsi`, "EXPECTED_RESULT")
@@ -147,6 +167,7 @@ test_that("metric_for_corsi", {
 
 test_that("metric_against_corsi", {
   # tests for the property `metric_against_corsi` (numeric)
+  # The opponents&#39; shot attempts with him on the ice.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`metric_against_corsi`, "EXPECTED_RESULT")
@@ -154,6 +175,7 @@ test_that("metric_against_corsi", {
 
 test_that("metric_diff_corsi", {
   # tests for the property `metric_diff_corsi` (numeric)
+  # Shot attempts for minus against with him on the ice.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`metric_diff_corsi`, "EXPECTED_RESULT")
@@ -161,6 +183,7 @@ test_that("metric_diff_corsi", {
 
 test_that("metric_for_goals", {
   # tests for the property `metric_for_goals` (numeric)
+  # His team&#39;s goals with him on the ice.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`metric_for_goals`, "EXPECTED_RESULT")
@@ -168,6 +191,7 @@ test_that("metric_for_goals", {
 
 test_that("metric_against_goals", {
   # tests for the property `metric_against_goals` (numeric)
+  # The opponents&#39; goals with him on the ice.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`metric_against_goals`, "EXPECTED_RESULT")
@@ -175,6 +199,7 @@ test_that("metric_against_goals", {
 
 test_that("metric_diff_goals", {
   # tests for the property `metric_diff_goals` (numeric)
+  # Goals for minus against with him on the ice.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`metric_diff_goals`, "EXPECTED_RESULT")
@@ -182,6 +207,7 @@ test_that("metric_diff_goals", {
 
 test_that("on_ice_for_60_context_xg", {
   # tests for the property `on_ice_for_60_context_xg` (numeric)
+  # His team&#39;s context xG per 60 minutes with him on the ice.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`on_ice_for_60_context_xg`, "EXPECTED_RESULT")
@@ -189,6 +215,7 @@ test_that("on_ice_for_60_context_xg", {
 
 test_that("on_ice_against_60_context_xg", {
   # tests for the property `on_ice_against_60_context_xg` (numeric)
+  # The opponents&#39; context xG per 60 minutes with him on the ice.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`on_ice_against_60_context_xg`, "EXPECTED_RESULT")
@@ -196,6 +223,7 @@ test_that("on_ice_against_60_context_xg", {
 
 test_that("on_ice_diff_60_context_xg", {
   # tests for the property `on_ice_diff_60_context_xg` (numeric)
+  # Context xG for minus against per 60 minutes with him on the ice.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`on_ice_diff_60_context_xg`, "EXPECTED_RESULT")
@@ -203,6 +231,7 @@ test_that("on_ice_diff_60_context_xg", {
 
 test_that("on_ice_for_60_corsi", {
   # tests for the property `on_ice_for_60_corsi` (numeric)
+  # His team&#39;s shot attempts per 60 minutes with him on the ice.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`on_ice_for_60_corsi`, "EXPECTED_RESULT")
@@ -210,6 +239,7 @@ test_that("on_ice_for_60_corsi", {
 
 test_that("on_ice_against_60_corsi", {
   # tests for the property `on_ice_against_60_corsi` (numeric)
+  # The opponents&#39; shot attempts per 60 minutes with him on the ice.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`on_ice_against_60_corsi`, "EXPECTED_RESULT")
@@ -217,6 +247,7 @@ test_that("on_ice_against_60_corsi", {
 
 test_that("on_ice_diff_60_corsi", {
   # tests for the property `on_ice_diff_60_corsi` (numeric)
+  # Shot attempts for minus against per 60 minutes with him on the ice.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`on_ice_diff_60_corsi`, "EXPECTED_RESULT")
@@ -224,6 +255,7 @@ test_that("on_ice_diff_60_corsi", {
 
 test_that("on_ice_for_60_goals", {
   # tests for the property `on_ice_for_60_goals` (numeric)
+  # His team&#39;s goals per 60 minutes with him on the ice.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`on_ice_for_60_goals`, "EXPECTED_RESULT")
@@ -231,6 +263,7 @@ test_that("on_ice_for_60_goals", {
 
 test_that("on_ice_against_60_goals", {
   # tests for the property `on_ice_against_60_goals` (numeric)
+  # The opponents&#39; goals per 60 minutes with him on the ice.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`on_ice_against_60_goals`, "EXPECTED_RESULT")
@@ -238,6 +271,7 @@ test_that("on_ice_against_60_goals", {
 
 test_that("on_ice_diff_60_goals", {
   # tests for the property `on_ice_diff_60_goals` (numeric)
+  # Goals for minus against per 60 minutes with him on the ice.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`on_ice_diff_60_goals`, "EXPECTED_RESULT")
@@ -245,6 +279,7 @@ test_that("on_ice_diff_60_goals", {
 
 test_that("total_rapm_context_xg", {
   # tests for the property `total_rapm_context_xg` (numeric)
+  # Offensive minus defensive RAPM on context xG: his net effect.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`total_rapm_context_xg`, "EXPECTED_RESULT")
@@ -252,6 +287,7 @@ test_that("total_rapm_context_xg", {
 
 test_that("total_rapm_corsi", {
   # tests for the property `total_rapm_corsi` (numeric)
+  # Offensive minus defensive RAPM on shot attempts: his net effect.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`total_rapm_corsi`, "EXPECTED_RESULT")
@@ -259,6 +295,7 @@ test_that("total_rapm_corsi", {
 
 test_that("total_rapm_goals", {
   # tests for the property `total_rapm_goals` (numeric)
+  # Offensive minus defensive RAPM on goals: his net effect.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`total_rapm_goals`, "EXPECTED_RESULT")
@@ -266,6 +303,7 @@ test_that("total_rapm_goals", {
 
 test_that("off_coeff_context_xg_z", {
   # tests for the property `off_coeff_context_xg_z` (numeric)
+  # off_coeff_context_xg as a z-score within pos2, season and situation.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`off_coeff_context_xg_z`, "EXPECTED_RESULT")
@@ -273,6 +311,7 @@ test_that("off_coeff_context_xg_z", {
 
 test_that("off_coeff_corsi_z", {
   # tests for the property `off_coeff_corsi_z` (numeric)
+  # off_coeff_corsi as a z-score within pos2, season and situation.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`off_coeff_corsi_z`, "EXPECTED_RESULT")
@@ -280,6 +319,7 @@ test_that("off_coeff_corsi_z", {
 
 test_that("off_coeff_goals_z", {
   # tests for the property `off_coeff_goals_z` (numeric)
+  # off_coeff_goals as a z-score within pos2, season and situation.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`off_coeff_goals_z`, "EXPECTED_RESULT")
@@ -287,6 +327,7 @@ test_that("off_coeff_goals_z", {
 
 test_that("def_coeff_context_xg_z", {
   # tests for the property `def_coeff_context_xg_z` (numeric)
+  # def_coeff_context_xg as a z-score within pos2, season and situation.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`def_coeff_context_xg_z`, "EXPECTED_RESULT")
@@ -294,6 +335,7 @@ test_that("def_coeff_context_xg_z", {
 
 test_that("def_coeff_corsi_z", {
   # tests for the property `def_coeff_corsi_z` (numeric)
+  # def_coeff_corsi as a z-score within pos2, season and situation.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`def_coeff_corsi_z`, "EXPECTED_RESULT")
@@ -301,6 +343,7 @@ test_that("def_coeff_corsi_z", {
 
 test_that("def_coeff_goals_z", {
   # tests for the property `def_coeff_goals_z` (numeric)
+  # def_coeff_goals as a z-score within pos2, season and situation.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`def_coeff_goals_z`, "EXPECTED_RESULT")
@@ -308,6 +351,7 @@ test_that("def_coeff_goals_z", {
 
 test_that("metric_for_context_xg_z", {
   # tests for the property `metric_for_context_xg_z` (numeric)
+  # metric_for_context_xg as a z-score within pos2, season and situation.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`metric_for_context_xg_z`, "EXPECTED_RESULT")
@@ -315,6 +359,7 @@ test_that("metric_for_context_xg_z", {
 
 test_that("metric_against_context_xg_z", {
   # tests for the property `metric_against_context_xg_z` (numeric)
+  # metric_against_context_xg as a z-score within pos2, season and situation.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`metric_against_context_xg_z`, "EXPECTED_RESULT")
@@ -322,6 +367,7 @@ test_that("metric_against_context_xg_z", {
 
 test_that("metric_diff_context_xg_z", {
   # tests for the property `metric_diff_context_xg_z` (numeric)
+  # metric_diff_context_xg as a z-score within pos2, season and situation.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`metric_diff_context_xg_z`, "EXPECTED_RESULT")
@@ -329,6 +375,7 @@ test_that("metric_diff_context_xg_z", {
 
 test_that("metric_for_corsi_z", {
   # tests for the property `metric_for_corsi_z` (numeric)
+  # metric_for_corsi as a z-score within pos2, season and situation.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`metric_for_corsi_z`, "EXPECTED_RESULT")
@@ -336,6 +383,7 @@ test_that("metric_for_corsi_z", {
 
 test_that("metric_against_corsi_z", {
   # tests for the property `metric_against_corsi_z` (numeric)
+  # metric_against_corsi as a z-score within pos2, season and situation.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`metric_against_corsi_z`, "EXPECTED_RESULT")
@@ -343,6 +391,7 @@ test_that("metric_against_corsi_z", {
 
 test_that("metric_diff_corsi_z", {
   # tests for the property `metric_diff_corsi_z` (numeric)
+  # metric_diff_corsi as a z-score within pos2, season and situation.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`metric_diff_corsi_z`, "EXPECTED_RESULT")
@@ -350,6 +399,7 @@ test_that("metric_diff_corsi_z", {
 
 test_that("metric_for_goals_z", {
   # tests for the property `metric_for_goals_z` (numeric)
+  # metric_for_goals as a z-score within pos2, season and situation.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`metric_for_goals_z`, "EXPECTED_RESULT")
@@ -357,6 +407,7 @@ test_that("metric_for_goals_z", {
 
 test_that("metric_against_goals_z", {
   # tests for the property `metric_against_goals_z` (numeric)
+  # metric_against_goals as a z-score within pos2, season and situation.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`metric_against_goals_z`, "EXPECTED_RESULT")
@@ -364,6 +415,7 @@ test_that("metric_against_goals_z", {
 
 test_that("metric_diff_goals_z", {
   # tests for the property `metric_diff_goals_z` (numeric)
+  # metric_diff_goals as a z-score within pos2, season and situation.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`metric_diff_goals_z`, "EXPECTED_RESULT")
@@ -371,6 +423,7 @@ test_that("metric_diff_goals_z", {
 
 test_that("on_ice_for_60_context_xg_z", {
   # tests for the property `on_ice_for_60_context_xg_z` (numeric)
+  # on_ice_for_60_context_xg as a z-score within pos2, season and situation.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`on_ice_for_60_context_xg_z`, "EXPECTED_RESULT")
@@ -378,6 +431,7 @@ test_that("on_ice_for_60_context_xg_z", {
 
 test_that("on_ice_against_60_context_xg_z", {
   # tests for the property `on_ice_against_60_context_xg_z` (numeric)
+  # on_ice_against_60_context_xg as a z-score within pos2, season and situation.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`on_ice_against_60_context_xg_z`, "EXPECTED_RESULT")
@@ -385,6 +439,7 @@ test_that("on_ice_against_60_context_xg_z", {
 
 test_that("on_ice_diff_60_context_xg_z", {
   # tests for the property `on_ice_diff_60_context_xg_z` (numeric)
+  # on_ice_diff_60_context_xg as a z-score within pos2, season and situation.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`on_ice_diff_60_context_xg_z`, "EXPECTED_RESULT")
@@ -392,6 +447,7 @@ test_that("on_ice_diff_60_context_xg_z", {
 
 test_that("on_ice_for_60_corsi_z", {
   # tests for the property `on_ice_for_60_corsi_z` (numeric)
+  # on_ice_for_60_corsi as a z-score within pos2, season and situation.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`on_ice_for_60_corsi_z`, "EXPECTED_RESULT")
@@ -399,6 +455,7 @@ test_that("on_ice_for_60_corsi_z", {
 
 test_that("on_ice_against_60_corsi_z", {
   # tests for the property `on_ice_against_60_corsi_z` (numeric)
+  # on_ice_against_60_corsi as a z-score within pos2, season and situation.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`on_ice_against_60_corsi_z`, "EXPECTED_RESULT")
@@ -406,6 +463,7 @@ test_that("on_ice_against_60_corsi_z", {
 
 test_that("on_ice_diff_60_corsi_z", {
   # tests for the property `on_ice_diff_60_corsi_z` (numeric)
+  # on_ice_diff_60_corsi as a z-score within pos2, season and situation.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`on_ice_diff_60_corsi_z`, "EXPECTED_RESULT")
@@ -413,6 +471,7 @@ test_that("on_ice_diff_60_corsi_z", {
 
 test_that("on_ice_for_60_goals_z", {
   # tests for the property `on_ice_for_60_goals_z` (numeric)
+  # on_ice_for_60_goals as a z-score within pos2, season and situation.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`on_ice_for_60_goals_z`, "EXPECTED_RESULT")
@@ -420,6 +479,7 @@ test_that("on_ice_for_60_goals_z", {
 
 test_that("on_ice_against_60_goals_z", {
   # tests for the property `on_ice_against_60_goals_z` (numeric)
+  # on_ice_against_60_goals as a z-score within pos2, season and situation.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`on_ice_against_60_goals_z`, "EXPECTED_RESULT")
@@ -427,6 +487,7 @@ test_that("on_ice_against_60_goals_z", {
 
 test_that("on_ice_diff_60_goals_z", {
   # tests for the property `on_ice_diff_60_goals_z` (numeric)
+  # on_ice_diff_60_goals as a z-score within pos2, season and situation.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`on_ice_diff_60_goals_z`, "EXPECTED_RESULT")
@@ -434,6 +495,7 @@ test_that("on_ice_diff_60_goals_z", {
 
 test_that("total_rapm_context_xg_z", {
   # tests for the property `total_rapm_context_xg_z` (numeric)
+  # total_rapm_context_xg as a z-score within pos2, season and situation.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`total_rapm_context_xg_z`, "EXPECTED_RESULT")
@@ -441,6 +503,7 @@ test_that("total_rapm_context_xg_z", {
 
 test_that("total_rapm_corsi_z", {
   # tests for the property `total_rapm_corsi_z` (numeric)
+  # total_rapm_corsi as a z-score within pos2, season and situation.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`total_rapm_corsi_z`, "EXPECTED_RESULT")
@@ -448,6 +511,7 @@ test_that("total_rapm_corsi_z", {
 
 test_that("total_rapm_goals_z", {
   # tests for the property `total_rapm_goals_z` (numeric)
+  # total_rapm_goals as a z-score within pos2, season and situation.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`total_rapm_goals_z`, "EXPECTED_RESULT")
@@ -455,6 +519,7 @@ test_that("total_rapm_goals_z", {
 
 test_that("player", {
   # tests for the property `player` (character)
+  # The player&#39;s name, such as FILIP FORSBERG.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`player`, "EXPECTED_RESULT")
@@ -462,6 +527,7 @@ test_that("player", {
 
 test_that("eh_id", {
   # tests for the property `eh_id` (character)
+  # The player&#39;s Evolving Hockey ID, such as FILIP.FORSBERG.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`eh_id`, "EXPECTED_RESULT")

@@ -12,16 +12,16 @@
 #' @field session  character [optional]
 #' @field game_date  character [optional]
 #' @field start_time  character [optional]
-#' @field start_time_utc  character [optional]
+#' @field start_time_utc Start of the game in UTC. character [optional]
 #' @field game_state  character [optional]
-#' @field game_schedule_state  character [optional]
-#' @field game_outcome  character [optional]
+#' @field game_schedule_state Schedule state as the NHL API gives it, such as OK or PPD. character [optional]
+#' @field game_outcome How the game ended as the NHL API gives it: REG, OT or SO. character [optional]
 #' @field home_team  character [optional]
 #' @field away_team  character [optional]
 #' @field home_score  integer [optional]
 #' @field away_score  integer [optional]
 #' @field venue  character [optional]
-#' @field venue_location  character [optional]
+#' @field venue_location The venue's city. character [optional]
 #' @field venue_timezone  character [optional]
 #' @field neutral_site  integer [optional]
 #' @importFrom R6 R6Class
@@ -56,16 +56,16 @@ GamePublic <- R6::R6Class(
     #' @param session session
     #' @param game_date game_date
     #' @param start_time start_time
-    #' @param start_time_utc start_time_utc
+    #' @param start_time_utc Start of the game in UTC.
     #' @param game_state game_state
-    #' @param game_schedule_state game_schedule_state
-    #' @param game_outcome game_outcome
+    #' @param game_schedule_state Schedule state as the NHL API gives it, such as OK or PPD.
+    #' @param game_outcome How the game ended as the NHL API gives it: REG, OT or SO.
     #' @param home_team home_team
     #' @param away_team away_team
     #' @param home_score home_score
     #' @param away_score away_score
     #' @param venue venue
-    #' @param venue_location venue_location
+    #' @param venue_location The venue's city.
     #' @param venue_timezone venue_timezone
     #' @param neutral_site neutral_site
     #' @param ... Other optional arguments.

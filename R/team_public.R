@@ -7,10 +7,10 @@
 #' @title TeamPublic
 #' @description TeamPublic Class
 #' @format An \code{R6Class} generator object
-#' @field code  character
-#' @field team_name  character [optional]
-#' @field division  character [optional]
-#' @field conference  character [optional]
+#' @field code Three-letter team code, such as NSH. character
+#' @field team_name Full team name, such as Nashville Predators. character [optional]
+#' @field division Division, such as Central. character [optional]
+#' @field conference Conference, such as Western. character [optional]
 #' @importFrom R6 R6Class
 #' @importFrom jsonlite fromJSON toJSON
 #' @export
@@ -25,10 +25,10 @@ TeamPublic <- R6::R6Class(
     #' @description
     #' Initialize a new TeamPublic class.
     #'
-    #' @param code code
-    #' @param team_name team_name
-    #' @param division division
-    #' @param conference conference
+    #' @param code Three-letter team code, such as NSH.
+    #' @param team_name Full team name, such as Nashville Predators.
+    #' @param division Division, such as Central.
+    #' @param conference Conference, such as Western.
     #' @param ... Other optional arguments.
     initialize = function(`code`, `team_name` = NULL, `division` = NULL, `conference` = NULL, ...) {
       if (!missing(`code`)) {

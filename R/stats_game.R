@@ -7,15 +7,15 @@
 #' @title StatsGame
 #' @description StatsGame Class
 #' @format An \code{R6Class} generator object
+#' @field game_id NHL game ID, such as 2023020001. integer [optional]
+#' @field period Period, such as 1, 2 or 3; 4 and up are overtime. Null on a whole-game row. integer [optional]
 #' @field season  integer [optional]
 #' @field session  character [optional]
-#' @field game_id  integer [optional]
 #' @field api_id  integer [optional]
 #' @field position  character [optional]
 #' @field team  character [optional]
 #' @field opp_team  character [optional]
 #' @field strength_state  character [optional]
-#' @field period  integer [optional]
 #' @field score_state  character [optional]
 #' @field forwards_api_id  character [optional]
 #' @field defense_api_id  character [optional]
@@ -151,30 +151,30 @@
 #' @field nzs  integer [optional]
 #' @field dzs  integer [optional]
 #' @field otf  integer [optional]
-#' @field forwards  character [optional]
-#' @field defense  character [optional]
-#' @field own_goalie  character [optional]
-#' @field opp_forwards  character [optional]
-#' @field opp_defense  character [optional]
-#' @field opp_goalie  character [optional]
-#' @field player  character [optional]
-#' @field eh_id  character [optional]
-#' @field game_date  character [optional]
+#' @field forwards Names of the row's team's forwards on the ice, as in forwards_api_id. character [optional]
+#' @field defense Names of the row's team's defensemen on the ice, as in defense_api_id. character [optional]
+#' @field own_goalie Name of the row's team's goalie, own_goalie_api_id. character [optional]
+#' @field opp_forwards Names of the opposing forwards on the ice, as in opp_forwards_api_id. character [optional]
+#' @field opp_defense Names of the opposing defensemen on the ice, as in opp_defense_api_id. character [optional]
+#' @field opp_goalie Name of the opposing goalie, opp_goalie_api_id. character [optional]
+#' @field player The player's name, such as FILIP FORSBERG. character [optional]
+#' @field eh_id The player's Evolving Hockey ID, such as FILIP.FORSBERG. character [optional]
+#' @field game_date Date of the game, such as 2023-10-10. character [optional]
 #' @importFrom R6 R6Class
 #' @importFrom jsonlite fromJSON toJSON
 #' @export
 StatsGame <- R6::R6Class(
   "StatsGame",
   public = list(
+    `game_id` = NULL,
+    `period` = NULL,
     `season` = NULL,
     `session` = NULL,
-    `game_id` = NULL,
     `api_id` = NULL,
     `position` = NULL,
     `team` = NULL,
     `opp_team` = NULL,
     `strength_state` = NULL,
-    `period` = NULL,
     `score_state` = NULL,
     `forwards_api_id` = NULL,
     `defense_api_id` = NULL,
@@ -323,15 +323,15 @@ StatsGame <- R6::R6Class(
     #' @description
     #' Initialize a new StatsGame class.
     #'
+    #' @param game_id NHL game ID, such as 2023020001.
+    #' @param period Period, such as 1, 2 or 3; 4 and up are overtime. Null on a whole-game row.
     #' @param season season
     #' @param session session
-    #' @param game_id game_id
     #' @param api_id api_id
     #' @param position position
     #' @param team team
     #' @param opp_team opp_team
     #' @param strength_state strength_state
-    #' @param period period
     #' @param score_state score_state
     #' @param forwards_api_id forwards_api_id
     #' @param defense_api_id defense_api_id
@@ -467,17 +467,29 @@ StatsGame <- R6::R6Class(
     #' @param nzs nzs. Default to 0.
     #' @param dzs dzs. Default to 0.
     #' @param otf otf. Default to 0.
-    #' @param forwards forwards
-    #' @param defense defense
-    #' @param own_goalie own_goalie
-    #' @param opp_forwards opp_forwards
-    #' @param opp_defense opp_defense
-    #' @param opp_goalie opp_goalie
-    #' @param player player
-    #' @param eh_id eh_id
-    #' @param game_date game_date
+    #' @param forwards Names of the row's team's forwards on the ice, as in forwards_api_id.
+    #' @param defense Names of the row's team's defensemen on the ice, as in defense_api_id.
+    #' @param own_goalie Name of the row's team's goalie, own_goalie_api_id.
+    #' @param opp_forwards Names of the opposing forwards on the ice, as in opp_forwards_api_id.
+    #' @param opp_defense Names of the opposing defensemen on the ice, as in opp_defense_api_id.
+    #' @param opp_goalie Name of the opposing goalie, opp_goalie_api_id.
+    #' @param player The player's name, such as FILIP FORSBERG.
+    #' @param eh_id The player's Evolving Hockey ID, such as FILIP.FORSBERG.
+    #' @param game_date Date of the game, such as 2023-10-10.
     #' @param ... Other optional arguments.
-    initialize = function(`season` = NULL, `session` = NULL, `game_id` = NULL, `api_id` = NULL, `position` = NULL, `team` = NULL, `opp_team` = NULL, `strength_state` = NULL, `period` = NULL, `score_state` = NULL, `forwards_api_id` = NULL, `defense_api_id` = NULL, `own_goalie_api_id` = NULL, `opp_forwards_api_id` = NULL, `opp_defense_api_id` = NULL, `opp_goalie_api_id` = NULL, `toi` = NULL, `g` = 0, `g_adj` = 0, `ihdg` = 0, `a1` = 0, `a2` = 0, `base_ixg` = 0, `base_ixg_adj` = 0, `ixg` = 0, `ixg_adj` = 0, `context_ixg` = 0, `context_ixg_adj` = 0, `isf` = 0, `isf_adj` = 0, `ihdsf` = 0, `imsf` = 0, `imsf_adj` = 0, `ihdm` = 0, `iff` = 0, `iff_adj` = 0, `ihdf` = 0, `isb` = 0, `isb_adj` = 0, `icf` = 0, `icf_adj` = 0, `ibs` = 0, `ibs_adj` = 0, `igive` = 0, `itake` = 0, `ihf` = 0, `iht` = 0, `ifow` = 0, `ifol` = 0, `iozfw` = 0, `iozfl` = 0, `inzfw` = 0, `inzfl` = 0, `idzfw` = 0, `idzfl` = 0, `a1_xg` = 0, `a2_xg` = 0, `ipent0` = 0, `ipent2` = 0, `ipent4` = 0, `ipent5` = 0, `ipent10` = 0, `ipend0` = 0, `ipend2` = 0, `ipend4` = 0, `ipend5` = 0, `ipend10` = 0, `gf` = 0, `ga` = 0, `gf_adj` = 0, `ga_adj` = 0, `hdgf` = 0, `hdga` = 0, `base_xgf` = 0, `base_xga` = 0, `base_xgf_adj` = 0, `base_xga_adj` = 0, `context_xgf` = 0, `context_xga` = 0, `context_xgf_adj` = 0, `context_xga_adj` = 0, `xgf` = 0, `xga` = 0, `xgf_adj` = 0, `xga_adj` = 0, `sf` = 0, `sa` = 0, `sf_adj` = 0, `sa_adj` = 0, `hdsf` = 0, `hdsa` = 0, `ff` = 0, `fa` = 0, `ff_adj` = 0, `fa_adj` = 0, `hdff` = 0, `hdfa` = 0, `cf` = 0, `ca` = 0, `cf_adj` = 0, `ca_adj` = 0, `bsf` = 0, `bsa` = 0, `bsf_adj` = 0, `bsa_adj` = 0, `msf` = 0, `msa` = 0, `msf_adj` = 0, `msa_adj` = 0, `hdmsf` = 0, `hdmsa` = 0, `teammate_block` = 0, `teammate_block_adj` = 0, `opp_teammate_block` = NULL, `opp_teammate_block_adj` = NULL, `give` = NULL, `take` = NULL, `hf` = 0, `ht` = 0, `ozf` = 0, `nzf` = 0, `dzf` = 0, `fow` = 0, `fol` = 0, `ozfw` = 0, `ozfl` = 0, `nzfw` = 0, `nzfl` = 0, `dzfw` = 0, `dzfl` = 0, `pent0` = 0, `pent2` = 0, `pent4` = 0, `pent5` = 0, `pent10` = 0, `pend0` = 0, `pend2` = 0, `pend4` = 0, `pend5` = 0, `pend10` = 0, `ozs` = 0, `nzs` = 0, `dzs` = 0, `otf` = 0, `forwards` = NULL, `defense` = NULL, `own_goalie` = NULL, `opp_forwards` = NULL, `opp_defense` = NULL, `opp_goalie` = NULL, `player` = NULL, `eh_id` = NULL, `game_date` = NULL, ...) {
+    initialize = function(`game_id` = NULL, `period` = NULL, `season` = NULL, `session` = NULL, `api_id` = NULL, `position` = NULL, `team` = NULL, `opp_team` = NULL, `strength_state` = NULL, `score_state` = NULL, `forwards_api_id` = NULL, `defense_api_id` = NULL, `own_goalie_api_id` = NULL, `opp_forwards_api_id` = NULL, `opp_defense_api_id` = NULL, `opp_goalie_api_id` = NULL, `toi` = NULL, `g` = 0, `g_adj` = 0, `ihdg` = 0, `a1` = 0, `a2` = 0, `base_ixg` = 0, `base_ixg_adj` = 0, `ixg` = 0, `ixg_adj` = 0, `context_ixg` = 0, `context_ixg_adj` = 0, `isf` = 0, `isf_adj` = 0, `ihdsf` = 0, `imsf` = 0, `imsf_adj` = 0, `ihdm` = 0, `iff` = 0, `iff_adj` = 0, `ihdf` = 0, `isb` = 0, `isb_adj` = 0, `icf` = 0, `icf_adj` = 0, `ibs` = 0, `ibs_adj` = 0, `igive` = 0, `itake` = 0, `ihf` = 0, `iht` = 0, `ifow` = 0, `ifol` = 0, `iozfw` = 0, `iozfl` = 0, `inzfw` = 0, `inzfl` = 0, `idzfw` = 0, `idzfl` = 0, `a1_xg` = 0, `a2_xg` = 0, `ipent0` = 0, `ipent2` = 0, `ipent4` = 0, `ipent5` = 0, `ipent10` = 0, `ipend0` = 0, `ipend2` = 0, `ipend4` = 0, `ipend5` = 0, `ipend10` = 0, `gf` = 0, `ga` = 0, `gf_adj` = 0, `ga_adj` = 0, `hdgf` = 0, `hdga` = 0, `base_xgf` = 0, `base_xga` = 0, `base_xgf_adj` = 0, `base_xga_adj` = 0, `context_xgf` = 0, `context_xga` = 0, `context_xgf_adj` = 0, `context_xga_adj` = 0, `xgf` = 0, `xga` = 0, `xgf_adj` = 0, `xga_adj` = 0, `sf` = 0, `sa` = 0, `sf_adj` = 0, `sa_adj` = 0, `hdsf` = 0, `hdsa` = 0, `ff` = 0, `fa` = 0, `ff_adj` = 0, `fa_adj` = 0, `hdff` = 0, `hdfa` = 0, `cf` = 0, `ca` = 0, `cf_adj` = 0, `ca_adj` = 0, `bsf` = 0, `bsa` = 0, `bsf_adj` = 0, `bsa_adj` = 0, `msf` = 0, `msa` = 0, `msf_adj` = 0, `msa_adj` = 0, `hdmsf` = 0, `hdmsa` = 0, `teammate_block` = 0, `teammate_block_adj` = 0, `opp_teammate_block` = NULL, `opp_teammate_block_adj` = NULL, `give` = NULL, `take` = NULL, `hf` = 0, `ht` = 0, `ozf` = 0, `nzf` = 0, `dzf` = 0, `fow` = 0, `fol` = 0, `ozfw` = 0, `ozfl` = 0, `nzfw` = 0, `nzfl` = 0, `dzfw` = 0, `dzfl` = 0, `pent0` = 0, `pent2` = 0, `pent4` = 0, `pent5` = 0, `pent10` = 0, `pend0` = 0, `pend2` = 0, `pend4` = 0, `pend5` = 0, `pend10` = 0, `ozs` = 0, `nzs` = 0, `dzs` = 0, `otf` = 0, `forwards` = NULL, `defense` = NULL, `own_goalie` = NULL, `opp_forwards` = NULL, `opp_defense` = NULL, `opp_goalie` = NULL, `player` = NULL, `eh_id` = NULL, `game_date` = NULL, ...) {
+      if (!is.null(`game_id`)) {
+        if (!(is.numeric(`game_id`) && length(`game_id`) == 1)) {
+          stop(paste("Error! Invalid data for `game_id`. Must be an integer:", `game_id`))
+        }
+        self$`game_id` <- `game_id`
+      }
+      if (!is.null(`period`)) {
+        if (!(is.numeric(`period`) && length(`period`) == 1)) {
+          stop(paste("Error! Invalid data for `period`. Must be an integer:", `period`))
+        }
+        self$`period` <- `period`
+      }
       if (!is.null(`season`)) {
         if (!(is.numeric(`season`) && length(`season`) == 1)) {
           stop(paste("Error! Invalid data for `season`. Must be an integer:", `season`))
@@ -489,12 +501,6 @@ StatsGame <- R6::R6Class(
           stop(paste("Error! Invalid data for `session`. Must be a string:", `session`))
         }
         self$`session` <- `session`
-      }
-      if (!is.null(`game_id`)) {
-        if (!(is.numeric(`game_id`) && length(`game_id`) == 1)) {
-          stop(paste("Error! Invalid data for `game_id`. Must be an integer:", `game_id`))
-        }
-        self$`game_id` <- `game_id`
       }
       if (!is.null(`api_id`)) {
         if (!(is.numeric(`api_id`) && length(`api_id`) == 1)) {
@@ -525,12 +531,6 @@ StatsGame <- R6::R6Class(
           stop(paste("Error! Invalid data for `strength_state`. Must be a string:", `strength_state`))
         }
         self$`strength_state` <- `strength_state`
-      }
-      if (!is.null(`period`)) {
-        if (!(is.numeric(`period`) && length(`period`) == 1)) {
-          stop(paste("Error! Invalid data for `period`. Must be an integer:", `period`))
-        }
-        self$`period` <- `period`
       }
       if (!is.null(`score_state`)) {
         if (!(is.character(`score_state`) && length(`score_state`) == 1)) {
@@ -1303,6 +1303,14 @@ StatsGame <- R6::R6Class(
     #' @return A base R type, e.g. a list or numeric/character array.
     toSimpleType = function() {
       StatsGameObject <- list()
+      if (!is.null(self$`game_id`)) {
+        StatsGameObject[["game_id"]] <-
+          self$`game_id`
+      }
+      if (!is.null(self$`period`)) {
+        StatsGameObject[["period"]] <-
+          self$`period`
+      }
       if (!is.null(self$`season`)) {
         StatsGameObject[["season"]] <-
           self$`season`
@@ -1310,10 +1318,6 @@ StatsGame <- R6::R6Class(
       if (!is.null(self$`session`)) {
         StatsGameObject[["session"]] <-
           self$`session`
-      }
-      if (!is.null(self$`game_id`)) {
-        StatsGameObject[["game_id"]] <-
-          self$`game_id`
       }
       if (!is.null(self$`api_id`)) {
         StatsGameObject[["api_id"]] <-
@@ -1334,10 +1338,6 @@ StatsGame <- R6::R6Class(
       if (!is.null(self$`strength_state`)) {
         StatsGameObject[["strength_state"]] <-
           self$`strength_state`
-      }
-      if (!is.null(self$`period`)) {
-        StatsGameObject[["period"]] <-
-          self$`period`
       }
       if (!is.null(self$`score_state`)) {
         StatsGameObject[["score_state"]] <-
@@ -1925,14 +1925,17 @@ StatsGame <- R6::R6Class(
     #' @return the instance of StatsGame
     fromJSON = function(input_json) {
       this_object <- jsonlite::fromJSON(input_json)
+      if (!is.null(this_object$`game_id`)) {
+        self$`game_id` <- this_object$`game_id`
+      }
+      if (!is.null(this_object$`period`)) {
+        self$`period` <- this_object$`period`
+      }
       if (!is.null(this_object$`season`)) {
         self$`season` <- this_object$`season`
       }
       if (!is.null(this_object$`session`)) {
         self$`session` <- this_object$`session`
-      }
-      if (!is.null(this_object$`game_id`)) {
-        self$`game_id` <- this_object$`game_id`
       }
       if (!is.null(this_object$`api_id`)) {
         self$`api_id` <- this_object$`api_id`
@@ -1948,9 +1951,6 @@ StatsGame <- R6::R6Class(
       }
       if (!is.null(this_object$`strength_state`)) {
         self$`strength_state` <- this_object$`strength_state`
-      }
-      if (!is.null(this_object$`period`)) {
-        self$`period` <- this_object$`period`
       }
       if (!is.null(this_object$`score_state`)) {
         self$`score_state` <- this_object$`score_state`
@@ -2405,15 +2405,15 @@ StatsGame <- R6::R6Class(
     #' @return the instance of StatsGame
     fromJSONString = function(input_json) {
       this_object <- jsonlite::fromJSON(input_json)
+      self$`game_id` <- this_object$`game_id`
+      self$`period` <- this_object$`period`
       self$`season` <- this_object$`season`
       self$`session` <- this_object$`session`
-      self$`game_id` <- this_object$`game_id`
       self$`api_id` <- this_object$`api_id`
       self$`position` <- this_object$`position`
       self$`team` <- this_object$`team`
       self$`opp_team` <- this_object$`opp_team`
       self$`strength_state` <- this_object$`strength_state`
-      self$`period` <- this_object$`period`
       self$`score_state` <- this_object$`score_state`
       self$`forwards_api_id` <- this_object$`forwards_api_id`
       self$`defense_api_id` <- this_object$`defense_api_id`

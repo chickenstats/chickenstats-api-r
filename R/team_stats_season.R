@@ -87,11 +87,9 @@
 #' @field pend10  integer [optional]
 #' @field season  integer [optional]
 #' @field session  character [optional]
-#' @field game_id  integer [optional]
 #' @field team  character [optional]
 #' @field opp_team  character [optional]
 #' @field strength_state  character [optional]
-#' @field period  integer [optional]
 #' @field score_state  character [optional]
 #' @importFrom R6 R6Class
 #' @importFrom jsonlite fromJSON toJSON
@@ -179,11 +177,9 @@ TeamStatsSeason <- R6::R6Class(
     `pend10` = NULL,
     `season` = NULL,
     `session` = NULL,
-    `game_id` = NULL,
     `team` = NULL,
     `opp_team` = NULL,
     `strength_state` = NULL,
-    `period` = NULL,
     `score_state` = NULL,
 
     #' @description
@@ -269,14 +265,12 @@ TeamStatsSeason <- R6::R6Class(
     #' @param pend10 pend10. Default to 0.
     #' @param season season
     #' @param session session
-    #' @param game_id game_id
     #' @param team team
     #' @param opp_team opp_team
     #' @param strength_state strength_state
-    #' @param period period
     #' @param score_state score_state
     #' @param ... Other optional arguments.
-    initialize = function(`toi` = NULL, `gf` = 0, `ga` = 0, `gf_adj` = 0, `ga_adj` = 0, `hdgf` = 0, `hdga` = 0, `base_xgf` = 0, `base_xga` = 0, `base_xgf_adj` = 0, `base_xga_adj` = 0, `context_xgf` = 0, `context_xga` = 0, `context_xgf_adj` = 0, `context_xga_adj` = 0, `xgf` = 0, `xga` = 0, `xgf_adj` = 0, `xga_adj` = 0, `sf` = 0, `sa` = 0, `sf_adj` = 0, `sa_adj` = 0, `hdsf` = 0, `hdsa` = 0, `ff` = 0, `fa` = 0, `ff_adj` = 0, `fa_adj` = 0, `hdff` = 0, `hdfa` = 0, `cf` = 0, `ca` = 0, `cf_adj` = 0, `ca_adj` = 0, `bsf` = 0, `bsa` = 0, `bsf_adj` = 0, `bsa_adj` = 0, `msf` = 0, `msa` = 0, `msf_adj` = 0, `msa_adj` = 0, `hdmsf` = 0, `hdmsa` = 0, `teammate_block` = 0, `teammate_block_adj` = 0, `opp_teammate_block` = NULL, `opp_teammate_block_adj` = NULL, `give` = NULL, `take` = NULL, `ozs` = NULL, `nzs` = NULL, `dzs` = NULL, `otf` = NULL, `hf` = 0, `ht` = 0, `ozf` = 0, `nzf` = 0, `dzf` = 0, `fow` = 0, `fol` = 0, `ozfw` = 0, `ozfl` = 0, `nzfw` = 0, `nzfl` = 0, `dzfw` = 0, `dzfl` = 0, `pent0` = 0, `pent2` = 0, `pent4` = 0, `pent5` = 0, `pent10` = 0, `pend0` = 0, `pend2` = 0, `pend4` = 0, `pend5` = 0, `pend10` = 0, `season` = NULL, `session` = NULL, `game_id` = NULL, `team` = NULL, `opp_team` = NULL, `strength_state` = NULL, `period` = NULL, `score_state` = NULL, ...) {
+    initialize = function(`toi` = NULL, `gf` = 0, `ga` = 0, `gf_adj` = 0, `ga_adj` = 0, `hdgf` = 0, `hdga` = 0, `base_xgf` = 0, `base_xga` = 0, `base_xgf_adj` = 0, `base_xga_adj` = 0, `context_xgf` = 0, `context_xga` = 0, `context_xgf_adj` = 0, `context_xga_adj` = 0, `xgf` = 0, `xga` = 0, `xgf_adj` = 0, `xga_adj` = 0, `sf` = 0, `sa` = 0, `sf_adj` = 0, `sa_adj` = 0, `hdsf` = 0, `hdsa` = 0, `ff` = 0, `fa` = 0, `ff_adj` = 0, `fa_adj` = 0, `hdff` = 0, `hdfa` = 0, `cf` = 0, `ca` = 0, `cf_adj` = 0, `ca_adj` = 0, `bsf` = 0, `bsa` = 0, `bsf_adj` = 0, `bsa_adj` = 0, `msf` = 0, `msa` = 0, `msf_adj` = 0, `msa_adj` = 0, `hdmsf` = 0, `hdmsa` = 0, `teammate_block` = 0, `teammate_block_adj` = 0, `opp_teammate_block` = NULL, `opp_teammate_block_adj` = NULL, `give` = NULL, `take` = NULL, `ozs` = NULL, `nzs` = NULL, `dzs` = NULL, `otf` = NULL, `hf` = 0, `ht` = 0, `ozf` = 0, `nzf` = 0, `dzf` = 0, `fow` = 0, `fol` = 0, `ozfw` = 0, `ozfl` = 0, `nzfw` = 0, `nzfl` = 0, `dzfw` = 0, `dzfl` = 0, `pent0` = 0, `pent2` = 0, `pent4` = 0, `pent5` = 0, `pent10` = 0, `pend0` = 0, `pend2` = 0, `pend4` = 0, `pend5` = 0, `pend10` = 0, `season` = NULL, `session` = NULL, `team` = NULL, `opp_team` = NULL, `strength_state` = NULL, `score_state` = NULL, ...) {
       if (!is.null(`toi`)) {
         self$`toi` <- `toi`
       }
@@ -676,12 +670,6 @@ TeamStatsSeason <- R6::R6Class(
         }
         self$`session` <- `session`
       }
-      if (!is.null(`game_id`)) {
-        if (!(is.numeric(`game_id`) && length(`game_id`) == 1)) {
-          stop(paste("Error! Invalid data for `game_id`. Must be an integer:", `game_id`))
-        }
-        self$`game_id` <- `game_id`
-      }
       if (!is.null(`team`)) {
         if (!(is.character(`team`) && length(`team`) == 1)) {
           stop(paste("Error! Invalid data for `team`. Must be a string:", `team`))
@@ -699,12 +687,6 @@ TeamStatsSeason <- R6::R6Class(
           stop(paste("Error! Invalid data for `strength_state`. Must be a string:", `strength_state`))
         }
         self$`strength_state` <- `strength_state`
-      }
-      if (!is.null(`period`)) {
-        if (!(is.numeric(`period`) && length(`period`) == 1)) {
-          stop(paste("Error! Invalid data for `period`. Must be an integer:", `period`))
-        }
-        self$`period` <- `period`
       }
       if (!is.null(`score_state`)) {
         if (!(is.character(`score_state`) && length(`score_state`) == 1)) {
@@ -1065,10 +1047,6 @@ TeamStatsSeason <- R6::R6Class(
         TeamStatsSeasonObject[["session"]] <-
           self$`session`
       }
-      if (!is.null(self$`game_id`)) {
-        TeamStatsSeasonObject[["game_id"]] <-
-          self$`game_id`
-      }
       if (!is.null(self$`team`)) {
         TeamStatsSeasonObject[["team"]] <-
           self$`team`
@@ -1080,10 +1058,6 @@ TeamStatsSeason <- R6::R6Class(
       if (!is.null(self$`strength_state`)) {
         TeamStatsSeasonObject[["strength_state"]] <-
           self$`strength_state`
-      }
-      if (!is.null(self$`period`)) {
-        TeamStatsSeasonObject[["period"]] <-
-          self$`period`
       }
       if (!is.null(self$`score_state`)) {
         TeamStatsSeasonObject[["score_state"]] <-
@@ -1339,9 +1313,6 @@ TeamStatsSeason <- R6::R6Class(
       if (!is.null(this_object$`session`)) {
         self$`session` <- this_object$`session`
       }
-      if (!is.null(this_object$`game_id`)) {
-        self$`game_id` <- this_object$`game_id`
-      }
       if (!is.null(this_object$`team`)) {
         self$`team` <- this_object$`team`
       }
@@ -1350,9 +1321,6 @@ TeamStatsSeason <- R6::R6Class(
       }
       if (!is.null(this_object$`strength_state`)) {
         self$`strength_state` <- this_object$`strength_state`
-      }
-      if (!is.null(this_object$`period`)) {
-        self$`period` <- this_object$`period`
       }
       if (!is.null(this_object$`score_state`)) {
         self$`score_state` <- this_object$`score_state`
@@ -1458,11 +1426,9 @@ TeamStatsSeason <- R6::R6Class(
       self$`pend10` <- this_object$`pend10`
       self$`season` <- this_object$`season`
       self$`session` <- this_object$`session`
-      self$`game_id` <- this_object$`game_id`
       self$`team` <- this_object$`team`
       self$`opp_team` <- this_object$`opp_team`
       self$`strength_state` <- this_object$`strength_state`
-      self$`period` <- this_object$`period`
       self$`score_state` <- this_object$`score_state`
       self
     },

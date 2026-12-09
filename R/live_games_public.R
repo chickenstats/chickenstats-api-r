@@ -7,17 +7,17 @@
 #' @title LiveGamesPublic
 #' @description LiveGamesPublic Class
 #' @format An \code{R6Class} generator object
-#' @field game_id  integer
-#' @field game_date  character
-#' @field home_team  character
-#' @field away_team  character
-#' @field game_state  character
-#' @field period  integer
-#' @field time_remaining  character
-#' @field home_score  integer
-#' @field away_score  integer
-#' @field last_updated  character
-#' @field xg_status  character [optional]
+#' @field game_id NHL game ID, such as 2026020001. integer
+#' @field game_date Date of the game, such as 2026-12-08. character
+#' @field home_team Three-letter code of the home team, such as NSH. character
+#' @field away_team Three-letter code of the away team, such as DAL. character
+#' @field game_state State of the game as the NHL API gives it, such as LIVE or FINAL. character
+#' @field period The period being played. integer
+#' @field time_remaining Time left in the period, such as 12:34. character
+#' @field home_score Goals scored by the home team. integer
+#' @field away_score Goals scored by the away team. integer
+#' @field last_updated When the live scraper last wrote this game. character
+#' @field xg_status Whether this game's live xG is filled in: 'scored'; 'disabled', when live xG scoring is switched off and the xG columns are null on purpose; or 'failed', when scoring was tried and did not finish, so the xG columns are null until the next change to the game is scored. Null for a game not scored since this field was added. character [optional]
 #' @importFrom R6 R6Class
 #' @importFrom jsonlite fromJSON toJSON
 #' @export
@@ -39,17 +39,17 @@ LiveGamesPublic <- R6::R6Class(
     #' @description
     #' Initialize a new LiveGamesPublic class.
     #'
-    #' @param game_id game_id
-    #' @param game_date game_date
-    #' @param home_team home_team
-    #' @param away_team away_team
-    #' @param game_state game_state
-    #' @param period period
-    #' @param time_remaining time_remaining
-    #' @param home_score home_score
-    #' @param away_score away_score
-    #' @param last_updated last_updated
-    #' @param xg_status xg_status
+    #' @param game_id NHL game ID, such as 2026020001.
+    #' @param game_date Date of the game, such as 2026-12-08.
+    #' @param home_team Three-letter code of the home team, such as NSH.
+    #' @param away_team Three-letter code of the away team, such as DAL.
+    #' @param game_state State of the game as the NHL API gives it, such as LIVE or FINAL.
+    #' @param period The period being played.
+    #' @param time_remaining Time left in the period, such as 12:34.
+    #' @param home_score Goals scored by the home team.
+    #' @param away_score Goals scored by the away team.
+    #' @param last_updated When the live scraper last wrote this game.
+    #' @param xg_status Whether this game's live xG is filled in: 'scored'; 'disabled', when live xG scoring is switched off and the xG columns are null on purpose; or 'failed', when scoring was tried and did not finish, so the xG columns are null until the next change to the game is scored. Null for a game not scored since this field was added.
     #' @param ... Other optional arguments.
     initialize = function(`game_id`, `game_date`, `home_team`, `away_team`, `game_state`, `period`, `time_remaining`, `home_score`, `away_score`, `last_updated`, `xg_status` = NULL, ...) {
       if (!missing(`game_id`)) {

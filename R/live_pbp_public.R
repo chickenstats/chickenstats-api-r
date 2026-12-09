@@ -97,12 +97,12 @@
 #' @field change_off_goalie_count  integer [optional]
 #' @field change_on_goalie_api_id  character [optional]
 #' @field change_off_goalie_api_id  character [optional]
-#' @field base_xg  numeric [optional]
-#' @field base_xg_adj  numeric [optional]
-#' @field context_xg  numeric [optional]
-#' @field context_xg_adj  numeric [optional]
-#' @field pred_goal  numeric [optional]
-#' @field pred_goal_adj  numeric [optional]
+#' @field base_xg Expected goals from where the shot was taken and what kind of shot it was. Null for anything but a shot, miss or goal, or before the game is scored. numeric [optional]
+#' @field base_xg_adj base_xg adjusted for score and venue. numeric [optional]
+#' @field context_xg Expected goals from base_xg's inputs plus what led up to the shot. numeric [optional]
+#' @field context_xg_adj context_xg adjusted for score and venue. numeric [optional]
+#' @field pred_goal Expected goals from context_xg's inputs plus who took the shot and who faced it. numeric [optional]
+#' @field pred_goal_adj pred_goal adjusted for score and venue. numeric [optional]
 #' @field goal  integer [optional]
 #' @field goal_adj  numeric [optional]
 #' @field hd_goal  integer [optional]
@@ -144,11 +144,11 @@
 #' @field cs_version  character [optional]
 #' @field shootout_attempt  integer [optional]
 #' @field shootout_goal  integer [optional]
-#' @field player_1  character [optional]
-#' @field player_2  character [optional]
-#' @field player_3  character [optional]
-#' @field game_date  character [optional]
-#' @field last_updated  character [optional]
+#' @field player_1 Name of the player in player_1_api_id. character [optional]
+#' @field player_2 Name of the player in player_2_api_id. character [optional]
+#' @field player_3 Name of the player in player_3_api_id. character [optional]
+#' @field game_date Date of the game, such as 2023-10-10. character [optional]
+#' @field last_updated When the live scraper last wrote this row. character [optional]
 #' @importFrom R6 R6Class
 #' @importFrom jsonlite fromJSON toJSON
 #' @export
@@ -391,12 +391,12 @@ LivePbpPublic <- R6::R6Class(
     #' @param change_off_goalie_count change_off_goalie_count
     #' @param change_on_goalie_api_id change_on_goalie_api_id
     #' @param change_off_goalie_api_id change_off_goalie_api_id
-    #' @param base_xg base_xg
-    #' @param base_xg_adj base_xg_adj
-    #' @param context_xg context_xg
-    #' @param context_xg_adj context_xg_adj
-    #' @param pred_goal pred_goal
-    #' @param pred_goal_adj pred_goal_adj
+    #' @param base_xg Expected goals from where the shot was taken and what kind of shot it was. Null for anything but a shot, miss or goal, or before the game is scored.
+    #' @param base_xg_adj base_xg adjusted for score and venue.
+    #' @param context_xg Expected goals from base_xg's inputs plus what led up to the shot.
+    #' @param context_xg_adj context_xg adjusted for score and venue.
+    #' @param pred_goal Expected goals from context_xg's inputs plus who took the shot and who faced it.
+    #' @param pred_goal_adj pred_goal adjusted for score and venue.
     #' @param goal goal. Default to 0.
     #' @param goal_adj goal_adj. Default to 0.
     #' @param hd_goal hd_goal. Default to 0.
@@ -438,11 +438,11 @@ LivePbpPublic <- R6::R6Class(
     #' @param cs_version cs_version
     #' @param shootout_attempt shootout_attempt
     #' @param shootout_goal shootout_goal
-    #' @param player_1 player_1
-    #' @param player_2 player_2
-    #' @param player_3 player_3
-    #' @param game_date game_date
-    #' @param last_updated last_updated
+    #' @param player_1 Name of the player in player_1_api_id.
+    #' @param player_2 Name of the player in player_2_api_id.
+    #' @param player_3 Name of the player in player_3_api_id.
+    #' @param game_date Date of the game, such as 2023-10-10.
+    #' @param last_updated When the live scraper last wrote this row.
     #' @param ... Other optional arguments.
     initialize = function(`id` = NULL, `season` = NULL, `session` = NULL, `game_id` = NULL, `event_idx` = NULL, `period` = NULL, `period_seconds` = NULL, `game_seconds` = NULL, `strength_state` = NULL, `event_team` = NULL, `opp_team` = NULL, `event` = NULL, `description` = NULL, `zone` = NULL, `coords_x` = NULL, `coords_y` = NULL, `danger` = NULL, `high_danger` = NULL, `player_1_api_id` = NULL, `player_1_type` = NULL, `player_2_api_id` = NULL, `player_2_type` = NULL, `player_3_api_id` = NULL, `player_3_type` = NULL, `score_state` = NULL, `score_diff` = NULL, `forwards_percent` = NULL, `opp_forwards_percent` = NULL, `shot_type` = NULL, `event_length` = NULL, `event_distance` = NULL, `pbp_distance` = NULL, `event_angle` = NULL, `penalty` = NULL, `penalty_length` = NULL, `event_team_skaters` = NULL, `teammates_api_id` = NULL, `own_goalie_api_id` = NULL, `forwards_api_id` = NULL, `forwards_count` = NULL, `defense_api_id` = NULL, `defense_count` = NULL, `opp_strength_state` = NULL, `opp_score_state` = NULL, `opp_score_diff` = NULL, `opp_team_skaters` = NULL, `opp_team_on_api_id` = NULL, `opp_goalie_api_id` = NULL, `opp_forwards_api_id` = NULL, `opp_forwards_count` = NULL, `opp_defense_api_id` = NULL, `opp_defense_count` = NULL, `home_score` = NULL, `home_score_diff` = NULL, `away_score` = NULL, `away_score_diff` = NULL, `is_home` = NULL, `is_away` = NULL, `home_skaters` = NULL, `away_skaters` = NULL, `home_on_api_id` = NULL, `away_on_api_id` = NULL, `home_forwards_api_id` = NULL, `home_forwards_count` = NULL, `home_forwards_percent` = NULL, `home_defense_api_id` = NULL, `home_defense_count` = NULL, `home_goalie_api_id` = NULL, `away_forwards_api_id` = NULL, `away_forwards_count` = NULL, `away_forwards_percent` = NULL, `away_defense_api_id` = NULL, `away_defense_count` = NULL, `away_goalie_api_id` = NULL, `change_on_count` = NULL, `change_off_count` = NULL, `change_on_api_id` = NULL, `change_off_api_id` = NULL, `change_on_forwards_count` = NULL, `change_off_forwards_count` = NULL, `change_on_forwards_api_id` = NULL, `change_off_forwards_api_id` = NULL, `change_on_defense_count` = NULL, `change_off_defense_count` = NULL, `change_on_defense_api_id` = NULL, `change_off_defense_api_id` = NULL, `change_on_goalie_count` = NULL, `change_off_goalie_count` = NULL, `change_on_goalie_api_id` = NULL, `change_off_goalie_api_id` = NULL, `base_xg` = NULL, `base_xg_adj` = NULL, `context_xg` = NULL, `context_xg_adj` = NULL, `pred_goal` = NULL, `pred_goal_adj` = NULL, `goal` = 0, `goal_adj` = 0, `hd_goal` = 0, `shot` = 0, `shot_adj` = 0, `hd_shot` = 0, `miss` = 0, `miss_adj` = 0, `hd_miss` = 0, `fenwick` = 0, `fenwick_adj` = 0, `hd_fenwick` = 0, `corsi` = 0, `corsi_adj` = 0, `block` = 0, `block_adj` = 0, `teammate_block` = 0, `teammate_block_adj` = 0, `hit` = 0, `give` = 0, `take` = 0, `fac` = 0, `penl` = 0, `change` = 0, `stop` = 0, `chl` = 0, `ozf` = 0, `nzf` = 0, `dzf` = 0, `ozc` = 0, `nzc` = 0, `dzc` = 0, `otf` = 0, `pen0` = 0, `pen2` = 0, `pen4` = 0, `pen5` = 0, `pen10` = 0, `cs_version` = NULL, `shootout_attempt` = NULL, `shootout_goal` = NULL, `player_1` = NULL, `player_2` = NULL, `player_3` = NULL, `game_date` = NULL, `last_updated` = NULL, ...) {
       if (!is.null(`id`)) {

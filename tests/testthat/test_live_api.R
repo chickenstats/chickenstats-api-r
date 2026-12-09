@@ -9,7 +9,7 @@ test_that("ReadLiveGames", {
   # tests for ReadLiveGames
   # base path: https://api.chickenstats.com
   # Live games
-  # @param since character  (optional)
+  # @param since character Only games that changed after this time, such as 2026-12-08T19:00:00Z. Pass the time of your last poll to fetch only what's new. (optional)
   # @return [array[LiveGamesPublic]]
 
   # uncomment below to test the operation
@@ -21,12 +21,13 @@ test_that("ReadLivePbp", {
   # base path: https://api.chickenstats.com
   # Live play-by-play
   # Play-by-play for live games. Live scoring is off, so xG fields are null.
-  # @param game_id array[integer]  (optional)
   # @param limit integer Rows per page. When omitted, 10,000 or your tier's maximum, whichever is smaller; the response's `limit` says which. A value over your tier's maximum is refused with a 400. (optional)
   # @param offset integer Rows to skip. At most 10,000,000; past that, narrow the query with a filter such as season or game_id. (optional)
-  # @param with_total character  (optional)
-  # @param fields array[character] Columns to return, repeated or comma-separated: `fields=game_id&fields=event` or `fields=game_id,event`. Leave it out for every column. Names are the columns of this endpoint's rows; an unknown one is a 422. The columns `after` reads, play-by-play's game_id and id, come back too, and `include` still adds its record. (optional)
-  # @param since character  (optional)
+  # @param after character Cursor from the previous page's `next_cursor`. Reads the rows after it, in the same order, at the cost of one page however deep it is: use it instead of a large `offset`. Send the same filters with it. Not combined with `offset`; `total` is -1 on a cursor page. (optional)
+  # @param with_total character Include the exact total row count. Off here, since the count costs a poller a second pass. (optional)
+  # @param fields array[character] Columns to return, repeated or comma-separated: `fields=game_id&fields=event` or `fields=game_id,event`. Leave it out for every column. Names are the columns of this endpoint's rows; an unknown one is a 422. Play-by-play's game_id and id come back too, and `include` still adds its record. (optional)
+  # @param game_id array[integer] NHL game IDs, such as 2023020001. (optional)
+  # @param since character Only games that changed after this time, such as 2026-12-08T19:00:00Z. Pass the time of your last poll to fetch only what's new. (optional)
   # @return [LivePbpResponse]
 
   # uncomment below to test the operation

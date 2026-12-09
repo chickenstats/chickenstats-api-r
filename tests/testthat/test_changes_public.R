@@ -196,6 +196,7 @@ test_that("is_home", {
 
 test_that("game_date", {
   # tests for the property `game_date` (character)
+  # Date of the game, such as 2023-10-10.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`game_date`, "EXPECTED_RESULT")

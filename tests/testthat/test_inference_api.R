@@ -10,13 +10,14 @@ test_that("ReadPredGoal", {
   # base path: https://api.chickenstats.com
   # Expected goals (pred_goal)
   # Pre-computed xG for shot/miss/goal events in finished, scored games.  Live games are not scored right now, so nothing here is live.
-  # @param game_id array[integer]  (optional)
-  # @param season array[integer]  (optional)
-  # @param sessions array[character]  (optional)
   # @param limit integer Rows per page. When omitted, 10,000 or your tier's maximum, whichever is smaller; the response's `limit` says which. A value over your tier's maximum is refused with a 400. (optional)
   # @param offset integer Rows to skip. At most 10,000,000; past that, narrow the query with a filter such as season or game_id. (optional)
-  # @param with_total character  (optional)
-  # @param fields array[character] Columns to return, repeated or comma-separated: `fields=game_id&fields=event` or `fields=game_id,event`. Leave it out for every column. Names are the columns of this endpoint's rows; an unknown one is a 422. The columns `after` reads, play-by-play's game_id and id, come back too, and `include` still adds its record. (optional)
+  # @param after character Cursor from the previous page's `next_cursor`. Reads the rows after it, in the same order, at the cost of one page however deep it is: use it instead of a large `offset`. Send the same filters with it. Not combined with `offset`; `total` is -1 on a cursor page. (optional)
+  # @param with_total character Include the exact total row count. Set false on broad queries: the count scans every matching row, which on a season-wide filter costs far more than the page itself. `total` is then -1 and `has_next` still works. (optional)
+  # @param fields array[character] Columns to return, repeated or comma-separated: `fields=game_id&fields=event` or `fields=game_id,event`. Leave it out for every column. Names are the columns of this endpoint's rows; an unknown one is a 422. Play-by-play's game_id and id come back too, and `include` still adds its record. (optional)
+  # @param game_id array[integer] NHL game IDs, such as 2023020001. (optional)
+  # @param season array[integer] Seasons, as 8-digit numbers: 20232024 is 2023-24. (optional)
+  # @param sessions array[character] R for the regular season, P for the playoffs. Leave it out for both. (optional)
   # @return [PredGoalResponse]
 
   # uncomment below to test the operation

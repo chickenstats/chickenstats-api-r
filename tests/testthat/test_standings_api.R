@@ -9,8 +9,8 @@ test_that("ReadStandings", {
   # tests for ReadStandings
   # base path: https://api.chickenstats.com
   # Standings
-  # @param season array[integer]  (optional)
-  # @param team array[character]  (optional)
+  # @param season array[integer] Seasons, as 8-digit numbers: 20232024 is 2023-24. (optional)
+  # @param team array[character] Three-letter team codes, such as NSH. (optional)
   # @return [StandingsResponse]
 
   # uncomment below to test the operation

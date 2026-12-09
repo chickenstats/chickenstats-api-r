@@ -17,8 +17,8 @@ Name | Type | Description | Notes
 **goalie** | **integer** |  | [optional] [default to 0] 
 **is_home** | **integer** |  | [optional] 
 **is_away** | **integer** |  | [optional] 
-**player_name** | **character** |  | [optional] 
-**eh_id** | **character** |  | [optional] 
-**game_date** | **character** |  | [optional] 
+**player_name** | **character** | The player&#39;s name, such as FILIP FORSBERG. | [optional] 
+**eh_id** | **character** | The player&#39;s Evolving Hockey ID, such as FILIP.FORSBERG. | [optional] 
+**game_date** | **character** | Date of the game, such as 2023-10-10. | [optional] 
 
 

@@ -15,14 +15,14 @@
 #' @field jersey  integer [optional]
 #' @field position  character [optional]
 #' @field starter  integer [optional]
-#' @field rookie  integer [optional]
-#' @field captain  integer [optional]
-#' @field alternate_captain  integer [optional]
+#' @field rookie 1 for a rookie. integer [optional]
+#' @field captain 1 for the captain. integer [optional]
+#' @field alternate_captain 1 for an alternate captain. integer [optional]
 #' @field status  character [optional]
-#' @field active  integer [optional]
-#' @field player_name  character [optional]
-#' @field eh_id  character [optional]
-#' @field game_date  character [optional]
+#' @field active 1 for a player on the active roster. integer [optional]
+#' @field player_name The player's name, such as FILIP FORSBERG. character [optional]
+#' @field eh_id The player's Evolving Hockey ID, such as FILIP.FORSBERG. character [optional]
+#' @field game_date Date of the game, such as 2023-10-10. character [optional]
 #' @importFrom R6 R6Class
 #' @importFrom jsonlite fromJSON toJSON
 #' @export
@@ -57,14 +57,14 @@ RosterPublic <- R6::R6Class(
     #' @param jersey jersey
     #' @param position position
     #' @param starter starter
-    #' @param rookie rookie
-    #' @param captain captain
-    #' @param alternate_captain alternate_captain
+    #' @param rookie 1 for a rookie.
+    #' @param captain 1 for the captain.
+    #' @param alternate_captain 1 for an alternate captain.
     #' @param status status
-    #' @param active active
-    #' @param player_name player_name
-    #' @param eh_id eh_id
-    #' @param game_date game_date
+    #' @param active 1 for a player on the active roster.
+    #' @param player_name The player's name, such as FILIP FORSBERG.
+    #' @param eh_id The player's Evolving Hockey ID, such as FILIP.FORSBERG.
+    #' @param game_date Date of the game, such as 2023-10-10.
     #' @param ... Other optional arguments.
     initialize = function(`season` = NULL, `session` = NULL, `game_id` = NULL, `api_id` = NULL, `team` = NULL, `jersey` = NULL, `position` = NULL, `starter` = NULL, `rookie` = NULL, `captain` = NULL, `alternate_captain` = NULL, `status` = NULL, `active` = NULL, `player_name` = NULL, `eh_id` = NULL, `game_date` = NULL, ...) {
       if (!is.null(`season`)) {

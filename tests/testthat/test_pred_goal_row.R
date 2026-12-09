@@ -63,6 +63,7 @@ test_that("player_1_api_id", {
 
 test_that("base_xg", {
   # tests for the property `base_xg` (numeric)
+  # Expected goals from where the shot was taken and what kind of shot it was. Null for anything but a shot, miss or goal, or before the game is scored.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`base_xg`, "EXPECTED_RESULT")
@@ -70,6 +71,7 @@ test_that("base_xg", {
 
 test_that("context_xg", {
   # tests for the property `context_xg` (numeric)
+  # Expected goals from base_xg&#39;s inputs plus what led up to the shot.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`context_xg`, "EXPECTED_RESULT")
@@ -77,6 +79,7 @@ test_that("context_xg", {
 
 test_that("pred_goal", {
   # tests for the property `pred_goal` (numeric)
+  # Expected goals from context_xg&#39;s inputs plus who took the shot and who faced it.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`pred_goal`, "EXPECTED_RESULT")
@@ -84,6 +87,7 @@ test_that("pred_goal", {
 
 test_that("player_1", {
   # tests for the property `player_1` (character)
+  # Name of the player in player_1_api_id.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`player_1`, "EXPECTED_RESULT")
@@ -91,6 +95,7 @@ test_that("player_1", {
 
 test_that("game_date", {
   # tests for the property `game_date` (character)
+  # Date of the game, such as 2023-10-10.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`game_date`, "EXPECTED_RESULT")

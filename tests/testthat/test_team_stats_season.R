@@ -565,13 +565,6 @@ test_that("session", {
   #expect_equal(model.instance$`session`, "EXPECTED_RESULT")
 })
 
-test_that("game_id", {
-  # tests for the property `game_id` (integer)
-
-  # uncomment below to test the property
-  #expect_equal(model.instance$`game_id`, "EXPECTED_RESULT")
-})
-
 test_that("team", {
   # tests for the property `team` (character)
 
@@ -591,13 +584,6 @@ test_that("strength_state", {
 
   # uncomment below to test the property
   #expect_equal(model.instance$`strength_state`, "EXPECTED_RESULT")
-})
-
-test_that("period", {
-  # tests for the property `period` (integer)
-
-  # uncomment below to test the property
-  #expect_equal(model.instance$`period`, "EXPECTED_RESULT")
 })
 
 test_that("score_state", {

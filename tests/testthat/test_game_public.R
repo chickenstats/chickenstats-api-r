@@ -42,6 +42,7 @@ test_that("start_time", {
 
 test_that("start_time_utc", {
   # tests for the property `start_time_utc` (character)
+  # Start of the game in UTC.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`start_time_utc`, "EXPECTED_RESULT")
@@ -56,6 +57,7 @@ test_that("game_state", {
 
 test_that("game_schedule_state", {
   # tests for the property `game_schedule_state` (character)
+  # Schedule state as the NHL API gives it, such as OK or PPD.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`game_schedule_state`, "EXPECTED_RESULT")
@@ -63,6 +65,7 @@ test_that("game_schedule_state", {
 
 test_that("game_outcome", {
   # tests for the property `game_outcome` (character)
+  # How the game ended as the NHL API gives it: REG, OT or SO.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`game_outcome`, "EXPECTED_RESULT")
@@ -105,6 +108,7 @@ test_that("venue", {
 
 test_that("venue_location", {
   # tests for the property `venue_location` (character)
+  # The venue&#39;s city.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`venue_location`, "EXPECTED_RESULT")

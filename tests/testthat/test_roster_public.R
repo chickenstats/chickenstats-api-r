@@ -63,6 +63,7 @@ test_that("starter", {
 
 test_that("rookie", {
   # tests for the property `rookie` (integer)
+  # 1 for a rookie.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`rookie`, "EXPECTED_RESULT")
@@ -70,6 +71,7 @@ test_that("rookie", {
 
 test_that("captain", {
   # tests for the property `captain` (integer)
+  # 1 for the captain.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`captain`, "EXPECTED_RESULT")
@@ -77,6 +79,7 @@ test_that("captain", {
 
 test_that("alternate_captain", {
   # tests for the property `alternate_captain` (integer)
+  # 1 for an alternate captain.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`alternate_captain`, "EXPECTED_RESULT")
@@ -91,6 +94,7 @@ test_that("status", {
 
 test_that("active", {
   # tests for the property `active` (integer)
+  # 1 for a player on the active roster.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`active`, "EXPECTED_RESULT")
@@ -98,6 +102,7 @@ test_that("active", {
 
 test_that("player_name", {
   # tests for the property `player_name` (character)
+  # The player&#39;s name, such as FILIP FORSBERG.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`player_name`, "EXPECTED_RESULT")
@@ -105,6 +110,7 @@ test_that("player_name", {
 
 test_that("eh_id", {
   # tests for the property `eh_id` (character)
+  # The player&#39;s Evolving Hockey ID, such as FILIP.FORSBERG.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`eh_id`, "EXPECTED_RESULT")
@@ -112,6 +118,7 @@ test_that("eh_id", {
 
 test_that("game_date", {
   # tests for the property `game_date` (character)
+  # Date of the game, such as 2023-10-10.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`game_date`, "EXPECTED_RESULT")

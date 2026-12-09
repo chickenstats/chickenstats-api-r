@@ -7,6 +7,7 @@ model_instance <- TeamPublic$new()
 
 test_that("code", {
   # tests for the property `code` (character)
+  # Three-letter team code, such as NSH.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`code`, "EXPECTED_RESULT")
@@ -14,6 +15,7 @@ test_that("code", {
 
 test_that("team_name", {
   # tests for the property `team_name` (character)
+  # Full team name, such as Nashville Predators.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`team_name`, "EXPECTED_RESULT")
@@ -21,6 +23,7 @@ test_that("team_name", {
 
 test_that("division", {
   # tests for the property `division` (character)
+  # Division, such as Central.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`division`, "EXPECTED_RESULT")
@@ -28,6 +31,7 @@ test_that("division", {
 
 test_that("conference", {
   # tests for the property `conference` (character)
+  # Conference, such as Western.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`conference`, "EXPECTED_RESULT")

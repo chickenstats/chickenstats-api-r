@@ -5,6 +5,22 @@ context("Test TeamStatsGame")
 
 model_instance <- TeamStatsGame$new()
 
+test_that("game_id", {
+  # tests for the property `game_id` (integer)
+  # NHL game ID, such as 2023020001.
+
+  # uncomment below to test the property
+  #expect_equal(model.instance$`game_id`, "EXPECTED_RESULT")
+})
+
+test_that("period", {
+  # tests for the property `period` (integer)
+  # Period, such as 1, 2 or 3; 4 and up are overtime. Null on a whole-game row.
+
+  # uncomment below to test the property
+  #expect_equal(model.instance$`period`, "EXPECTED_RESULT")
+})
+
 test_that("toi", {
   # tests for the property `toi` (numeric)
 
@@ -565,13 +581,6 @@ test_that("session", {
   #expect_equal(model.instance$`session`, "EXPECTED_RESULT")
 })
 
-test_that("game_id", {
-  # tests for the property `game_id` (integer)
-
-  # uncomment below to test the property
-  #expect_equal(model.instance$`game_id`, "EXPECTED_RESULT")
-})
-
 test_that("team", {
   # tests for the property `team` (character)
 
@@ -593,13 +602,6 @@ test_that("strength_state", {
   #expect_equal(model.instance$`strength_state`, "EXPECTED_RESULT")
 })
 
-test_that("period", {
-  # tests for the property `period` (integer)
-
-  # uncomment below to test the property
-  #expect_equal(model.instance$`period`, "EXPECTED_RESULT")
-})
-
 test_that("score_state", {
   # tests for the property `score_state` (character)
 
@@ -609,6 +611,7 @@ test_that("score_state", {
 
 test_that("game_date", {
   # tests for the property `game_date` (character)
+  # Date of the game, such as 2023-10-10.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`game_date`, "EXPECTED_RESULT")

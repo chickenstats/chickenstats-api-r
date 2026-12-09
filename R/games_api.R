@@ -1,8 +1,8 @@
 #' chickenstats API
 #'
-#'  NHL play-by-play, stats, lines and team data, from the same pipeline behind [chickenstats.com](https://chickenstats.com).  ## Quickstart  Get a token on [your account's API page](https://chickenstats.com/account/api). The [chickenstats](https://docs.chickenstats.com) library pages for you and returns a Polars frame (or pandas), from 1.9.2 on:  ```python from chickenstats.api import ChickenStats  cs = ChickenStats(token=\"<token>\")  # or set CHICKENSTATS_API_TOKEN stats = cs.download_season_stats(season=20162017, sessions=\"P\") ```  Or, from 1.9.3, run `chickenstats login` once and call `ChickenStats()` with no token.  Anything else sends the token as a bearer token and pages with `limit` and `offset`:  ```bash curl -H \"Authorization: Bearer $TOKEN\" \\   \"https://api.chickenstats.com/api/v1/chicken_nhl/play_by_play?season=20162017&sessions=P&limit=100\" ```  A script that signs itself in uses OAuth 2.0 at `/api/v1/auth/token` (password, refresh and device grants). Log in on the website and every Try it out here uses your session.  Try it out asks for 100 rows, so the page stays quick. Leave `limit` out of your own calls and you get 10,000, or your tier's maximum if that's smaller.  ## Quotas and errors  Metered responses carry `X-Quota-Limit`, `X-Quota-Used` and `X-Quota-Remaining`, so you can watch your monthly allowance before it runs out.  | Status | What it means | | ------ | ------------- | | 400 | `limit` is over your tier's maximum rows per request | | 401 | The token is missing, invalid or expired | | 403 | Your tier doesn't include this data | | 422 | A parameter failed validation | | 429 | You're over your monthly quota, or the rate limit |  Every error comes back as `{\"detail\": ..., \"request_id\": ...}`, and the id is in the `X-Request-ID` header too. Send it along if you report a problem. 
+#'  NHL play-by-play, stats, lines and team data, from the same pipeline behind [chickenstats.com](https://chickenstats.com).  ## Quickstart  Get a token on [your account's API page](https://chickenstats.com/account/api). The [chickenstats](https://docs.chickenstats.com) library pages for you and returns a Polars frame (or pandas), from 1.9.2 on:  ```python from chickenstats.api import ChickenStats  cs = ChickenStats(token=\"<token>\")  # or set CHICKENSTATS_API_TOKEN stats = cs.download_season_stats(season=20162017, sessions=\"P\") ```  Or, from 1.9.3, run `chickenstats login` once and call `ChickenStats()` with no token.  Anything else sends the token as a bearer token and pages with `limit` and `offset`:  ```bash curl -H \"Authorization: Bearer $TOKEN\" \\   \"https://api.chickenstats.com/api/v1/chicken_nhl/play_by_play?season=20162017&sessions=P&limit=100\" ```  A script that signs itself in uses OAuth 2.0 at `/api/v1/auth/token` (password, refresh and device grants). Log in on the website and every Try it out here uses your session.  Try it out asks for 100 rows, so the page stays quick. Leave `limit` out of your own calls and you get 10,000, or your tier's maximum if that's smaller.  ## Parameters  Every data route follows the same rules:  - A list takes repeated values, comma-separated ones, or both:   `team=NSH&team=DAL` and `team=NSH,DAL` are the same. - A filter is named after the row column it matches, such as `team`,   `event_team`, `strength_state` or `api_id`. A player's name filter pairs   with an id filter: `player` and `api_id`, `player_1` and `player_1_api_id`.   The exceptions are `sessions`, which matches `session` and takes `R` and   `P`; `play_id`, which matches play-by-play's `id`; and `goalie` and   `goalie_api_id`, which match `opp_goalie_api_id`. - An on/off parameter is a boolean that splits the rows by the columns it   names: `score_state`, `teammates` and `opposition` are off unless you turn   them on. `linemates` is on by default, since a `/lines` row without its   line is a `/team_stats` row. - `level` picks the grain of a game-level route: `game`, the default, or   `period`. Season rows have no `game_id` or `period`. - `fields` and `include` are lists too, and work the same on every route that   takes them.  ## Quotas and errors  Metered responses carry `X-Quota-Limit`, `X-Quota-Used` and `X-Quota-Remaining`, so you can watch your monthly allowance before it runs out.  | Status | What it means | | ------ | ------------- | | 400 | `limit` is over your tier's maximum rows per request | | 401 | The token is missing, invalid or expired | | 403 | Your tier doesn't include this data | | 422 | A parameter failed validation | | 429 | You're over your monthly quota, or the rate limit |  Every error comes back as `{\"code\": ..., \"detail\": ..., \"request_id\": ...}`. `code` is a stable name to branch on, such as `quota_exceeded` or `tier_season_not_allowed`; each route lists the ones it sends. `detail` says it in words. The id is in the `X-Request-ID` header too. Send it along if you report a problem. 
 #'
-#' The version of the OpenAPI document: 0.3.6
+#' The version of the OpenAPI document: 0.3.7
 #' Contact: chicken@chickenandstats.com
 #' Generated by: https://openapi-generator.tech
 #'
@@ -36,11 +36,12 @@
 #' library(chickenstats.api)
 #' var_limit <- 56 # integer | Rows per page. When omitted, 10,000 or your tier's maximum, whichever is smaller; the response's `limit` says which. A value over your tier's maximum is refused with a 400. (Optional)
 #' var_offset <- 0 # integer | Rows to skip. At most 10,000,000; past that, narrow the query with a filter such as season or game_id. (Optional)
+#' var_after <- "after_example" # character | Cursor from the previous page's `next_cursor`. Reads the rows after it, in the same order, at the cost of one page however deep it is: use it instead of a large `offset`. Send the same filters with it. Not combined with `offset`; `total` is -1 on a cursor page. (Optional)
 #' var_with_total <- TRUE # character | Include the exact total row count. Set false on broad queries: the count scans every matching row, which on a season-wide filter costs far more than the page itself. `total` is then -1 and `has_next` still works. (Optional)
-#' var_fields <- c("inner_example") # array[character] | Columns to return, repeated or comma-separated: `fields=game_id&fields=event` or `fields=game_id,event`. Leave it out for every column. Names are the columns of this endpoint's rows; an unknown one is a 422. The columns `after` reads, play-by-play's game_id and id, come back too, and `include` still adds its record. (Optional)
-#' var_season <- c(123) # array[integer] |  (Optional)
-#' var_sessions <- c("R") # array[character] |  (Optional)
-#' var_team <- c("inner_example") # array[character] |  (Optional)
+#' var_fields <- c("inner_example") # array[character] | Columns to return, repeated or comma-separated: `fields=game_id&fields=event` or `fields=game_id,event`. Leave it out for every column. Names are the columns of this endpoint's rows; an unknown one is a 422. Play-by-play's game_id and id come back too, and `include` still adds its record. (Optional)
+#' var_season <- c(123) # array[integer] | Seasons, as 8-digit numbers: 20232024 is 2023-24. (Optional)
+#' var_sessions <- c("R") # array[character] | R for the regular season, P for the playoffs. Leave it out for both. (Optional)
+#' var_team <- c("inner_example") # array[character] | Three-letter team codes, such as NSH, home or away. (Optional)
 #'
 #' #Games
 #' api_instance <- GamesApi$new()
@@ -49,8 +50,8 @@
 #' api_instance$api_client$access_token <- Sys.getenv("ACCESS_TOKEN")
 #'
 #' # to save the result into a file, simply add the optional `data_file` parameter, e.g.
-#' # result <- api_instance$ReadGames(limit = var_limit, offset = var_offset, with_total = var_with_total, fields = var_fields, season = var_season, sessions = var_sessions, team = var_teamdata_file = "result.txt")
-#' result <- api_instance$ReadGames(limit = var_limit, offset = var_offset, with_total = var_with_total, fields = var_fields, season = var_season, sessions = var_sessions, team = var_team)
+#' # result <- api_instance$ReadGames(limit = var_limit, offset = var_offset, after = var_after, with_total = var_with_total, fields = var_fields, season = var_season, sessions = var_sessions, team = var_teamdata_file = "result.txt")
+#' result <- api_instance$ReadGames(limit = var_limit, offset = var_offset, after = var_after, with_total = var_with_total, fields = var_fields, season = var_season, sessions = var_sessions, team = var_team)
 #' dput(result)
 #'
 #'
@@ -184,17 +185,18 @@ GamesApi <- R6::R6Class(
     #'
     #' @param limit (optional) Rows per page. When omitted, 10,000 or your tier's maximum, whichever is smaller; the response's `limit` says which. A value over your tier's maximum is refused with a 400.
     #' @param offset (optional) Rows to skip. At most 10,000,000; past that, narrow the query with a filter such as season or game_id. (default value: 0)
+    #' @param after (optional) Cursor from the previous page's `next_cursor`. Reads the rows after it, in the same order, at the cost of one page however deep it is: use it instead of a large `offset`. Send the same filters with it. Not combined with `offset`; `total` is -1 on a cursor page.
     #' @param with_total (optional) Include the exact total row count. Set false on broad queries: the count scans every matching row, which on a season-wide filter costs far more than the page itself. `total` is then -1 and `has_next` still works. (default value: TRUE)
-    #' @param fields (optional) Columns to return, repeated or comma-separated: `fields=game_id&fields=event` or `fields=game_id,event`. Leave it out for every column. Names are the columns of this endpoint's rows; an unknown one is a 422. The columns `after` reads, play-by-play's game_id and id, come back too, and `include` still adds its record.
-    #' @param season (optional) No description
-    #' @param sessions (optional) No description
-    #' @param team (optional) No description
+    #' @param fields (optional) Columns to return, repeated or comma-separated: `fields=game_id&fields=event` or `fields=game_id,event`. Leave it out for every column. Names are the columns of this endpoint's rows; an unknown one is a 422. Play-by-play's game_id and id come back too, and `include` still adds its record.
+    #' @param season (optional) Seasons, as 8-digit numbers: 20232024 is 2023-24.
+    #' @param sessions (optional) R for the regular season, P for the playoffs. Leave it out for both.
+    #' @param team (optional) Three-letter team codes, such as NSH, home or away.
     #' @param data_file (optional) name of the data file to save the result
     #' @param ... Other optional arguments
     #'
     #' @return GameResponse
-    ReadGames = function(limit = NULL, offset = 0, with_total = TRUE, fields = NULL, season = NULL, sessions = NULL, team = NULL, data_file = NULL, ...) {
-      local_var_response <- self$ReadGamesWithHttpInfo(limit, offset, with_total, fields, season, sessions, team, data_file = data_file, ...)
+    ReadGames = function(limit = NULL, offset = 0, after = NULL, with_total = TRUE, fields = NULL, season = NULL, sessions = NULL, team = NULL, data_file = NULL, ...) {
+      local_var_response <- self$ReadGamesWithHttpInfo(limit, offset, after, with_total, fields, season, sessions, team, data_file = data_file, ...)
       if (local_var_response$status_code >= 200 && local_var_response$status_code <= 299) {
         return(local_var_response$content)
       } else if (local_var_response$status_code >= 300 && local_var_response$status_code <= 399) {
@@ -211,16 +213,17 @@ GamesApi <- R6::R6Class(
     #'
     #' @param limit (optional) Rows per page. When omitted, 10,000 or your tier's maximum, whichever is smaller; the response's `limit` says which. A value over your tier's maximum is refused with a 400.
     #' @param offset (optional) Rows to skip. At most 10,000,000; past that, narrow the query with a filter such as season or game_id. (default value: 0)
+    #' @param after (optional) Cursor from the previous page's `next_cursor`. Reads the rows after it, in the same order, at the cost of one page however deep it is: use it instead of a large `offset`. Send the same filters with it. Not combined with `offset`; `total` is -1 on a cursor page.
     #' @param with_total (optional) Include the exact total row count. Set false on broad queries: the count scans every matching row, which on a season-wide filter costs far more than the page itself. `total` is then -1 and `has_next` still works. (default value: TRUE)
-    #' @param fields (optional) Columns to return, repeated or comma-separated: `fields=game_id&fields=event` or `fields=game_id,event`. Leave it out for every column. Names are the columns of this endpoint's rows; an unknown one is a 422. The columns `after` reads, play-by-play's game_id and id, come back too, and `include` still adds its record.
-    #' @param season (optional) No description
-    #' @param sessions (optional) No description
-    #' @param team (optional) No description
+    #' @param fields (optional) Columns to return, repeated or comma-separated: `fields=game_id&fields=event` or `fields=game_id,event`. Leave it out for every column. Names are the columns of this endpoint's rows; an unknown one is a 422. Play-by-play's game_id and id come back too, and `include` still adds its record.
+    #' @param season (optional) Seasons, as 8-digit numbers: 20232024 is 2023-24.
+    #' @param sessions (optional) R for the regular season, P for the playoffs. Leave it out for both.
+    #' @param team (optional) Three-letter team codes, such as NSH, home or away.
     #' @param data_file (optional) name of the data file to save the result
     #' @param ... Other optional arguments
     #'
     #' @return API response (GameResponse) with additional information such as HTTP status code, headers
-    ReadGamesWithHttpInfo = function(limit = NULL, offset = 0, with_total = TRUE, fields = NULL, season = NULL, sessions = NULL, team = NULL, data_file = NULL, ...) {
+    ReadGamesWithHttpInfo = function(limit = NULL, offset = 0, after = NULL, with_total = TRUE, fields = NULL, season = NULL, sessions = NULL, team = NULL, data_file = NULL, ...) {
       args <- list(...)
       query_params <- list()
       header_params <- c()
@@ -249,9 +252,12 @@ GamesApi <- R6::R6Class(
 
 
 
+
       query_params[["limit"]] <- `limit`
 
       query_params[["offset"]] <- `offset`
+
+      query_params[["after"]] <- `after`
 
       query_params[["with_total"]] <- `with_total`
 

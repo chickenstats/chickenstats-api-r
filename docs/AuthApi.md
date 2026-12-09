@@ -24,7 +24,7 @@ Method | HTTP request | Description
 
 Approve a device sign-in
 
-Approve or deny the device showing this code, for the signed-in person.
+Approve or deny the device showing this code, for the signed-in person.  Needs a sign-in in the last ten minutes, or a stolen access token could trade itself for a device's long-lived session.
 
 ### Example
 ```R
@@ -67,8 +67,9 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | Successful Response |  -  |
-| **401** | No token, or an expired or revoked one: error_description is token_expired (refresh), token_revoked (sign in again), recent_sign_in_required (sign in again for this change), or named_token_expired or named_token_revoked (make a new API token). |  -  |
-| **422** | Validation Error |  -  |
+| **401** | No token, or an expired or revoked one. code is not_authenticated or invalid_token; token_expired (refresh); token_revoked or no_account (sign in again); recent_sign_in_required (sign in again for this change); or named_token_expired or named_token_revoked (make a new API token). error_description repeats the token codes. |  -  |
+| **4XX** | A client error. See &#x60;code&#x60;. |  -  |
+| **5XX** | A server error: internal_error, server_busy, query_timeout, auth_unavailable or service_unavailable. Quote the request_id if you report it. |  -  |
 
 # **ConfirmRecovery**
 > Message ConfirmRecovery(recovery_confirm)
@@ -116,7 +117,8 @@ No authorization required
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | Successful Response |  -  |
-| **422** | Validation Error |  -  |
+| **4XX** | A client error. See &#x60;code&#x60;. |  -  |
+| **5XX** | A server error: internal_error, server_busy, query_timeout, auth_unavailable or service_unavailable. Quote the request_id if you report it. |  -  |
 
 # **EndAllSessions**
 > EndAllSessions()
@@ -158,7 +160,9 @@ void (empty response body)
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **204** | Successful Response |  -  |
-| **401** | No token, or an expired or revoked one: error_description is token_expired (refresh), token_revoked (sign in again), recent_sign_in_required (sign in again for this change), or named_token_expired or named_token_revoked (make a new API token). |  -  |
+| **401** | No token, or an expired or revoked one. code is not_authenticated or invalid_token; token_expired (refresh); token_revoked or no_account (sign in again); recent_sign_in_required (sign in again for this change); or named_token_expired or named_token_revoked (make a new API token). error_description repeats the token codes. |  -  |
+| **4XX** | A client error. See &#x60;code&#x60;. |  -  |
+| **5XX** | A server error: internal_error, server_busy, query_timeout, auth_unavailable or service_unavailable. Quote the request_id if you report it. |  -  |
 
 # **GetToken**
 > Token GetToken(grant_type = var.grant_type, username = var.username, password = var.password, refresh_token = var.refresh_token, subject_token = var.subject_token, subject_token_type = var.subject_token_type, device_code = var.device_code, mfa_token = var.mfa_token, otp = var.otp, client_id = var.client_id, client_secret = var.client_secret, scope = var.scope)
@@ -232,7 +236,8 @@ No authorization required
 | **403** | mfa_required: the account has an authenticator app. Send mfa_token and the code as otp with grant_type urn:chickenstats:params:oauth:grant-type:mfa-otp. |  -  |
 | **429** | Too many attempts; wait and retry. |  -  |
 | **503** | Firebase didn&#39;t answer; retry. A refresh token stays live. |  -  |
-| **422** | Validation Error |  -  |
+| **4XX** | A client error. See &#x60;code&#x60;. |  -  |
+| **5XX** | A server error: internal_error, server_busy, query_timeout, auth_unavailable or service_unavailable. Quote the request_id if you report it. |  -  |
 
 # **MakeRecoveryCodes**
 > RecoveryCodes MakeRecoveryCodes()
@@ -277,7 +282,9 @@ This endpoint does not need any parameter.
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | Successful Response |  -  |
-| **401** | No token, or an expired or revoked one: error_description is token_expired (refresh), token_revoked (sign in again), recent_sign_in_required (sign in again for this change), or named_token_expired or named_token_revoked (make a new API token). |  -  |
+| **401** | No token, or an expired or revoked one. code is not_authenticated or invalid_token; token_expired (refresh); token_revoked or no_account (sign in again); recent_sign_in_required (sign in again for this change); or named_token_expired or named_token_revoked (make a new API token). error_description repeats the token codes. |  -  |
+| **4XX** | A client error. See &#x60;code&#x60;. |  -  |
+| **5XX** | A server error: internal_error, server_busy, query_timeout, auth_unavailable or service_unavailable. Quote the request_id if you report it. |  -  |
 
 # **RecoverPassword**
 > Message RecoverPassword(password_recovery)
@@ -325,7 +332,8 @@ No authorization required
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | Successful Response |  -  |
-| **422** | Validation Error |  -  |
+| **4XX** | A client error. See &#x60;code&#x60;. |  -  |
+| **5XX** | A server error: internal_error, server_busy, query_timeout, auth_unavailable or service_unavailable. Quote the request_id if you report it. |  -  |
 
 # **ResetPassword**
 > Message ResetPassword(new_password)
@@ -373,7 +381,8 @@ No authorization required
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | Successful Response |  -  |
-| **422** | Validation Error |  -  |
+| **4XX** | A client error. See &#x60;code&#x60;. |  -  |
+| **5XX** | A server error: internal_error, server_busy, query_timeout, auth_unavailable or service_unavailable. Quote the request_id if you report it. |  -  |
 
 # **RevokeToken**
 > RevokeToken(token = var.token, token_type_hint = var.token_type_hint, client_id = var.client_id)
@@ -423,7 +432,8 @@ No authorization required
 |-------------|-------------|------------------|
 | **200** | Revoked, or was never valid |  -  |
 | **400** | An RFC 6749 error. |  -  |
-| **422** | Validation Error |  -  |
+| **4XX** | A client error. See &#x60;code&#x60;. |  -  |
+| **5XX** | A server error: internal_error, server_busy, query_timeout, auth_unavailable or service_unavailable. Quote the request_id if you report it. |  -  |
 
 # **SetPassword**
 > Message SetPassword(new_password)
@@ -471,7 +481,8 @@ No authorization required
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | Successful Response |  -  |
-| **422** | Validation Error |  -  |
+| **4XX** | A client error. See &#x60;code&#x60;. |  -  |
+| **5XX** | A server error: internal_error, server_busy, query_timeout, auth_unavailable or service_unavailable. Quote the request_id if you report it. |  -  |
 
 # **StartDeviceSignIn**
 > DeviceAuthorization StartDeviceSignIn(client_id = var.client_id, scope = var.scope)
@@ -521,7 +532,8 @@ No authorization required
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | Successful Response |  -  |
-| **422** | Validation Error |  -  |
+| **4XX** | A client error. See &#x60;code&#x60;. |  -  |
+| **5XX** | A server error: internal_error, server_busy, query_timeout, auth_unavailable or service_unavailable. Quote the request_id if you report it. |  -  |
 
 # **UseRecoveryCode**
 > Message UseRecoveryCode(recovery_request)
@@ -569,7 +581,8 @@ No authorization required
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | Successful Response |  -  |
-| **422** | Validation Error |  -  |
+| **4XX** | A client error. See &#x60;code&#x60;. |  -  |
+| **5XX** | A server error: internal_error, server_busy, query_timeout, auth_unavailable or service_unavailable. Quote the request_id if you report it. |  -  |
 
 # **VerifyEmail**
 > EmailVerified VerifyEmail(email_verification)
@@ -617,7 +630,8 @@ No authorization required
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | Successful Response |  -  |
-| **422** | Validation Error |  -  |
+| **4XX** | A client error. See &#x60;code&#x60;. |  -  |
+| **5XX** | A server error: internal_error, server_busy, query_timeout, auth_unavailable or service_unavailable. Quote the request_id if you report it. |  -  |
 
 # **Whoami**
 > WhoAmI Whoami()
@@ -662,5 +676,7 @@ This endpoint does not need any parameter.
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | Successful Response |  -  |
-| **401** | No token, or an expired or revoked one: error_description is token_expired (refresh), token_revoked (sign in again), recent_sign_in_required (sign in again for this change), or named_token_expired or named_token_revoked (make a new API token). |  -  |
+| **401** | No token, or an expired or revoked one. code is not_authenticated or invalid_token; token_expired (refresh); token_revoked or no_account (sign in again); recent_sign_in_required (sign in again for this change); or named_token_expired or named_token_revoked (make a new API token). error_description repeats the token codes. |  -  |
+| **4XX** | A client error. See &#x60;code&#x60;. |  -  |
+| **5XX** | A server error: internal_error, server_busy, query_timeout, auth_unavailable or service_unavailable. Quote the request_id if you report it. |  -  |
 

@@ -84,11 +84,9 @@ Name | Type | Description | Notes
 **pend10** | **integer** |  | [optional] [default to 0] 
 **season** | **integer** |  | [optional] 
 **session** | **character** |  | [optional] 
-**game_id** | **integer** |  | [optional] 
 **team** | **character** |  | [optional] 
 **opp_team** | **character** |  | [optional] 
 **strength_state** | **character** |  | [optional] 
-**period** | **integer** |  | [optional] 
 **score_state** | **character** |  | [optional] 
 
 

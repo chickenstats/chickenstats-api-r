@@ -565,13 +565,6 @@ test_that("session", {
   #expect_equal(model.instance$`session`, "EXPECTED_RESULT")
 })
 
-test_that("game_id", {
-  # tests for the property `game_id` (integer)
-
-  # uncomment below to test the property
-  #expect_equal(model.instance$`game_id`, "EXPECTED_RESULT")
-})
-
 test_that("team", {
   # tests for the property `team` (character)
 
@@ -591,13 +584,6 @@ test_that("strength_state", {
 
   # uncomment below to test the property
   #expect_equal(model.instance$`strength_state`, "EXPECTED_RESULT")
-})
-
-test_that("period", {
-  # tests for the property `period` (integer)
-
-  # uncomment below to test the property
-  #expect_equal(model.instance$`period`, "EXPECTED_RESULT")
 })
 
 test_that("score_state", {
@@ -651,6 +637,7 @@ test_that("opp_goalie_api_id", {
 
 test_that("forwards", {
   # tests for the property `forwards` (character)
+  # Names of the row&#39;s team&#39;s forwards on the ice, as in forwards_api_id.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`forwards`, "EXPECTED_RESULT")
@@ -658,6 +645,7 @@ test_that("forwards", {
 
 test_that("defense", {
   # tests for the property `defense` (character)
+  # Names of the row&#39;s team&#39;s defensemen on the ice, as in defense_api_id.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`defense`, "EXPECTED_RESULT")
@@ -665,6 +653,7 @@ test_that("defense", {
 
 test_that("own_goalie", {
   # tests for the property `own_goalie` (character)
+  # Name of the row&#39;s team&#39;s goalie, own_goalie_api_id.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`own_goalie`, "EXPECTED_RESULT")
@@ -672,6 +661,7 @@ test_that("own_goalie", {
 
 test_that("opp_forwards", {
   # tests for the property `opp_forwards` (character)
+  # Names of the opposing forwards on the ice, as in opp_forwards_api_id.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`opp_forwards`, "EXPECTED_RESULT")
@@ -679,6 +669,7 @@ test_that("opp_forwards", {
 
 test_that("opp_defense", {
   # tests for the property `opp_defense` (character)
+  # Names of the opposing defensemen on the ice, as in opp_defense_api_id.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`opp_defense`, "EXPECTED_RESULT")
@@ -686,6 +677,7 @@ test_that("opp_defense", {
 
 test_that("opp_goalie", {
   # tests for the property `opp_goalie` (character)
+  # Name of the opposing goalie, opp_goalie_api_id.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`opp_goalie`, "EXPECTED_RESULT")

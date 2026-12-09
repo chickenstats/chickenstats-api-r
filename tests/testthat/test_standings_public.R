@@ -28,6 +28,7 @@ test_that("points", {
 
 test_that("points_percentage", {
   # tests for the property `points_percentage` (numeric)
+  # Points as a share of the points available, such as 0.604.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`points_percentage`, "EXPECTED_RESULT")
@@ -49,6 +50,7 @@ test_that("losses", {
 
 test_that("otl", {
   # tests for the property `otl` (integer)
+  # Losses in overtime or the shootout.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`otl`, "EXPECTED_RESULT")
@@ -63,6 +65,7 @@ test_that("games_played", {
 
 test_that("goals_scored", {
   # tests for the property `goals_scored` (integer)
+  # Goals scored.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`goals_scored`, "EXPECTED_RESULT")
@@ -77,6 +80,7 @@ test_that("goals_against", {
 
 test_that("streak", {
   # tests for the property `streak` (character)
+  # The current streak, W, L or OT and its length, such as W3.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`streak`, "EXPECTED_RESULT")
@@ -84,6 +88,7 @@ test_that("streak", {
 
 test_that("last_updated", {
   # tests for the property `last_updated` (character)
+  # When these standings were loaded.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`last_updated`, "EXPECTED_RESULT")

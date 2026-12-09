@@ -7,72 +7,72 @@
 #' @title RapmPublic
 #' @description RapmPublic Class
 #' @format An \code{R6Class} generator object
-#' @field id  character [optional]
-#' @field api_id  integer [optional]
-#' @field season  integer [optional]
-#' @field session  character [optional]
-#' @field situation  character [optional]
-#' @field team  character [optional]
-#' @field pos  character [optional]
-#' @field pos2  character [optional]
-#' @field toi_minutes  numeric [optional]
-#' @field def_toi_minutes  numeric [optional]
-#' @field rapm_off  numeric [optional]
-#' @field rapm_def  numeric [optional]
-#' @field off_coeff_corsi  numeric [optional]
-#' @field off_coeff_goals  numeric [optional]
-#' @field def_coeff_corsi  numeric [optional]
-#' @field def_coeff_goals  numeric [optional]
-#' @field metric_for_context_xg  numeric [optional]
-#' @field metric_against_context_xg  numeric [optional]
-#' @field metric_diff_context_xg  numeric [optional]
-#' @field metric_for_corsi  numeric [optional]
-#' @field metric_against_corsi  numeric [optional]
-#' @field metric_diff_corsi  numeric [optional]
-#' @field metric_for_goals  numeric [optional]
-#' @field metric_against_goals  numeric [optional]
-#' @field metric_diff_goals  numeric [optional]
-#' @field on_ice_for_60_context_xg  numeric [optional]
-#' @field on_ice_against_60_context_xg  numeric [optional]
-#' @field on_ice_diff_60_context_xg  numeric [optional]
-#' @field on_ice_for_60_corsi  numeric [optional]
-#' @field on_ice_against_60_corsi  numeric [optional]
-#' @field on_ice_diff_60_corsi  numeric [optional]
-#' @field on_ice_for_60_goals  numeric [optional]
-#' @field on_ice_against_60_goals  numeric [optional]
-#' @field on_ice_diff_60_goals  numeric [optional]
-#' @field total_rapm_context_xg  numeric [optional]
-#' @field total_rapm_corsi  numeric [optional]
-#' @field total_rapm_goals  numeric [optional]
-#' @field off_coeff_context_xg_z  numeric [optional]
-#' @field off_coeff_corsi_z  numeric [optional]
-#' @field off_coeff_goals_z  numeric [optional]
-#' @field def_coeff_context_xg_z  numeric [optional]
-#' @field def_coeff_corsi_z  numeric [optional]
-#' @field def_coeff_goals_z  numeric [optional]
-#' @field metric_for_context_xg_z  numeric [optional]
-#' @field metric_against_context_xg_z  numeric [optional]
-#' @field metric_diff_context_xg_z  numeric [optional]
-#' @field metric_for_corsi_z  numeric [optional]
-#' @field metric_against_corsi_z  numeric [optional]
-#' @field metric_diff_corsi_z  numeric [optional]
-#' @field metric_for_goals_z  numeric [optional]
-#' @field metric_against_goals_z  numeric [optional]
-#' @field metric_diff_goals_z  numeric [optional]
-#' @field on_ice_for_60_context_xg_z  numeric [optional]
-#' @field on_ice_against_60_context_xg_z  numeric [optional]
-#' @field on_ice_diff_60_context_xg_z  numeric [optional]
-#' @field on_ice_for_60_corsi_z  numeric [optional]
-#' @field on_ice_against_60_corsi_z  numeric [optional]
-#' @field on_ice_diff_60_corsi_z  numeric [optional]
-#' @field on_ice_for_60_goals_z  numeric [optional]
-#' @field on_ice_against_60_goals_z  numeric [optional]
-#' @field on_ice_diff_60_goals_z  numeric [optional]
-#' @field total_rapm_context_xg_z  numeric [optional]
-#' @field total_rapm_corsi_z  numeric [optional]
-#' @field total_rapm_goals_z  numeric [optional]
-#' @field player  character [optional]
-#' @field eh_id  character [optional]
+#' @field id api_id, season, R and situation, joined by dashes: 8476887-20232024-R-EV. character [optional]
+#' @field api_id The player's NHL API ID, such as 8476887. integer [optional]
+#' @field season Season, such as 20232024. 0 is the career, a minutes-weighted mean. integer [optional]
+#' @field session R: scores are fit on the regular season only. character [optional]
+#' @field situation EV for even strength, PP for the power play, SH for shorthanded. character [optional]
+#' @field team The player's team: for a traded player, the one he played most for. character [optional]
+#' @field pos The player's position, such as C, L, R or D. character [optional]
+#' @field pos2 F for a forward, D for a defenseman. character [optional]
+#' @field toi_minutes Minutes on the ice behind the offensive coefficients. numeric [optional]
+#' @field def_toi_minutes Minutes on the ice behind the defensive coefficients. numeric [optional]
+#' @field rapm_off Offensive RAPM on context xG: his effect on his team's. Higher is better. numeric [optional]
+#' @field rapm_def Defensive RAPM on context xG: his effect on the opponents'. Lower is better. numeric [optional]
+#' @field off_coeff_corsi Offensive RAPM on shot attempts: his effect on his team's. Higher is better. numeric [optional]
+#' @field off_coeff_goals Offensive RAPM on goals: his effect on his team's. Higher is better. numeric [optional]
+#' @field def_coeff_corsi Defensive RAPM on shot attempts: his effect on the opponents'. Lower is better. numeric [optional]
+#' @field def_coeff_goals Defensive RAPM on goals: his effect on the opponents'. Lower is better. numeric [optional]
+#' @field metric_for_context_xg His team's context xG with him on the ice. numeric [optional]
+#' @field metric_against_context_xg The opponents' context xG with him on the ice. numeric [optional]
+#' @field metric_diff_context_xg Context xG for minus against with him on the ice. numeric [optional]
+#' @field metric_for_corsi His team's shot attempts with him on the ice. numeric [optional]
+#' @field metric_against_corsi The opponents' shot attempts with him on the ice. numeric [optional]
+#' @field metric_diff_corsi Shot attempts for minus against with him on the ice. numeric [optional]
+#' @field metric_for_goals His team's goals with him on the ice. numeric [optional]
+#' @field metric_against_goals The opponents' goals with him on the ice. numeric [optional]
+#' @field metric_diff_goals Goals for minus against with him on the ice. numeric [optional]
+#' @field on_ice_for_60_context_xg His team's context xG per 60 minutes with him on the ice. numeric [optional]
+#' @field on_ice_against_60_context_xg The opponents' context xG per 60 minutes with him on the ice. numeric [optional]
+#' @field on_ice_diff_60_context_xg Context xG for minus against per 60 minutes with him on the ice. numeric [optional]
+#' @field on_ice_for_60_corsi His team's shot attempts per 60 minutes with him on the ice. numeric [optional]
+#' @field on_ice_against_60_corsi The opponents' shot attempts per 60 minutes with him on the ice. numeric [optional]
+#' @field on_ice_diff_60_corsi Shot attempts for minus against per 60 minutes with him on the ice. numeric [optional]
+#' @field on_ice_for_60_goals His team's goals per 60 minutes with him on the ice. numeric [optional]
+#' @field on_ice_against_60_goals The opponents' goals per 60 minutes with him on the ice. numeric [optional]
+#' @field on_ice_diff_60_goals Goals for minus against per 60 minutes with him on the ice. numeric [optional]
+#' @field total_rapm_context_xg Offensive minus defensive RAPM on context xG: his net effect. numeric [optional]
+#' @field total_rapm_corsi Offensive minus defensive RAPM on shot attempts: his net effect. numeric [optional]
+#' @field total_rapm_goals Offensive minus defensive RAPM on goals: his net effect. numeric [optional]
+#' @field off_coeff_context_xg_z off_coeff_context_xg as a z-score within pos2, season and situation. numeric [optional]
+#' @field off_coeff_corsi_z off_coeff_corsi as a z-score within pos2, season and situation. numeric [optional]
+#' @field off_coeff_goals_z off_coeff_goals as a z-score within pos2, season and situation. numeric [optional]
+#' @field def_coeff_context_xg_z def_coeff_context_xg as a z-score within pos2, season and situation. numeric [optional]
+#' @field def_coeff_corsi_z def_coeff_corsi as a z-score within pos2, season and situation. numeric [optional]
+#' @field def_coeff_goals_z def_coeff_goals as a z-score within pos2, season and situation. numeric [optional]
+#' @field metric_for_context_xg_z metric_for_context_xg as a z-score within pos2, season and situation. numeric [optional]
+#' @field metric_against_context_xg_z metric_against_context_xg as a z-score within pos2, season and situation. numeric [optional]
+#' @field metric_diff_context_xg_z metric_diff_context_xg as a z-score within pos2, season and situation. numeric [optional]
+#' @field metric_for_corsi_z metric_for_corsi as a z-score within pos2, season and situation. numeric [optional]
+#' @field metric_against_corsi_z metric_against_corsi as a z-score within pos2, season and situation. numeric [optional]
+#' @field metric_diff_corsi_z metric_diff_corsi as a z-score within pos2, season and situation. numeric [optional]
+#' @field metric_for_goals_z metric_for_goals as a z-score within pos2, season and situation. numeric [optional]
+#' @field metric_against_goals_z metric_against_goals as a z-score within pos2, season and situation. numeric [optional]
+#' @field metric_diff_goals_z metric_diff_goals as a z-score within pos2, season and situation. numeric [optional]
+#' @field on_ice_for_60_context_xg_z on_ice_for_60_context_xg as a z-score within pos2, season and situation. numeric [optional]
+#' @field on_ice_against_60_context_xg_z on_ice_against_60_context_xg as a z-score within pos2, season and situation. numeric [optional]
+#' @field on_ice_diff_60_context_xg_z on_ice_diff_60_context_xg as a z-score within pos2, season and situation. numeric [optional]
+#' @field on_ice_for_60_corsi_z on_ice_for_60_corsi as a z-score within pos2, season and situation. numeric [optional]
+#' @field on_ice_against_60_corsi_z on_ice_against_60_corsi as a z-score within pos2, season and situation. numeric [optional]
+#' @field on_ice_diff_60_corsi_z on_ice_diff_60_corsi as a z-score within pos2, season and situation. numeric [optional]
+#' @field on_ice_for_60_goals_z on_ice_for_60_goals as a z-score within pos2, season and situation. numeric [optional]
+#' @field on_ice_against_60_goals_z on_ice_against_60_goals as a z-score within pos2, season and situation. numeric [optional]
+#' @field on_ice_diff_60_goals_z on_ice_diff_60_goals as a z-score within pos2, season and situation. numeric [optional]
+#' @field total_rapm_context_xg_z total_rapm_context_xg as a z-score within pos2, season and situation. numeric [optional]
+#' @field total_rapm_corsi_z total_rapm_corsi as a z-score within pos2, season and situation. numeric [optional]
+#' @field total_rapm_goals_z total_rapm_goals as a z-score within pos2, season and situation. numeric [optional]
+#' @field player The player's name, such as FILIP FORSBERG. character [optional]
+#' @field eh_id The player's Evolving Hockey ID, such as FILIP.FORSBERG. character [optional]
 #' @importFrom R6 R6Class
 #' @importFrom jsonlite fromJSON toJSON
 #' @export
@@ -149,72 +149,72 @@ RapmPublic <- R6::R6Class(
     #' @description
     #' Initialize a new RapmPublic class.
     #'
-    #' @param id id
-    #' @param api_id api_id
-    #' @param season season
-    #' @param session session
-    #' @param situation situation
-    #' @param team team
-    #' @param pos pos
-    #' @param pos2 pos2
-    #' @param toi_minutes toi_minutes
-    #' @param def_toi_minutes def_toi_minutes
-    #' @param rapm_off rapm_off
-    #' @param rapm_def rapm_def
-    #' @param off_coeff_corsi off_coeff_corsi
-    #' @param off_coeff_goals off_coeff_goals
-    #' @param def_coeff_corsi def_coeff_corsi
-    #' @param def_coeff_goals def_coeff_goals
-    #' @param metric_for_context_xg metric_for_context_xg
-    #' @param metric_against_context_xg metric_against_context_xg
-    #' @param metric_diff_context_xg metric_diff_context_xg
-    #' @param metric_for_corsi metric_for_corsi
-    #' @param metric_against_corsi metric_against_corsi
-    #' @param metric_diff_corsi metric_diff_corsi
-    #' @param metric_for_goals metric_for_goals
-    #' @param metric_against_goals metric_against_goals
-    #' @param metric_diff_goals metric_diff_goals
-    #' @param on_ice_for_60_context_xg on_ice_for_60_context_xg
-    #' @param on_ice_against_60_context_xg on_ice_against_60_context_xg
-    #' @param on_ice_diff_60_context_xg on_ice_diff_60_context_xg
-    #' @param on_ice_for_60_corsi on_ice_for_60_corsi
-    #' @param on_ice_against_60_corsi on_ice_against_60_corsi
-    #' @param on_ice_diff_60_corsi on_ice_diff_60_corsi
-    #' @param on_ice_for_60_goals on_ice_for_60_goals
-    #' @param on_ice_against_60_goals on_ice_against_60_goals
-    #' @param on_ice_diff_60_goals on_ice_diff_60_goals
-    #' @param total_rapm_context_xg total_rapm_context_xg
-    #' @param total_rapm_corsi total_rapm_corsi
-    #' @param total_rapm_goals total_rapm_goals
-    #' @param off_coeff_context_xg_z off_coeff_context_xg_z
-    #' @param off_coeff_corsi_z off_coeff_corsi_z
-    #' @param off_coeff_goals_z off_coeff_goals_z
-    #' @param def_coeff_context_xg_z def_coeff_context_xg_z
-    #' @param def_coeff_corsi_z def_coeff_corsi_z
-    #' @param def_coeff_goals_z def_coeff_goals_z
-    #' @param metric_for_context_xg_z metric_for_context_xg_z
-    #' @param metric_against_context_xg_z metric_against_context_xg_z
-    #' @param metric_diff_context_xg_z metric_diff_context_xg_z
-    #' @param metric_for_corsi_z metric_for_corsi_z
-    #' @param metric_against_corsi_z metric_against_corsi_z
-    #' @param metric_diff_corsi_z metric_diff_corsi_z
-    #' @param metric_for_goals_z metric_for_goals_z
-    #' @param metric_against_goals_z metric_against_goals_z
-    #' @param metric_diff_goals_z metric_diff_goals_z
-    #' @param on_ice_for_60_context_xg_z on_ice_for_60_context_xg_z
-    #' @param on_ice_against_60_context_xg_z on_ice_against_60_context_xg_z
-    #' @param on_ice_diff_60_context_xg_z on_ice_diff_60_context_xg_z
-    #' @param on_ice_for_60_corsi_z on_ice_for_60_corsi_z
-    #' @param on_ice_against_60_corsi_z on_ice_against_60_corsi_z
-    #' @param on_ice_diff_60_corsi_z on_ice_diff_60_corsi_z
-    #' @param on_ice_for_60_goals_z on_ice_for_60_goals_z
-    #' @param on_ice_against_60_goals_z on_ice_against_60_goals_z
-    #' @param on_ice_diff_60_goals_z on_ice_diff_60_goals_z
-    #' @param total_rapm_context_xg_z total_rapm_context_xg_z
-    #' @param total_rapm_corsi_z total_rapm_corsi_z
-    #' @param total_rapm_goals_z total_rapm_goals_z
-    #' @param player player
-    #' @param eh_id eh_id
+    #' @param id api_id, season, R and situation, joined by dashes: 8476887-20232024-R-EV.
+    #' @param api_id The player's NHL API ID, such as 8476887.
+    #' @param season Season, such as 20232024. 0 is the career, a minutes-weighted mean.
+    #' @param session R: scores are fit on the regular season only.
+    #' @param situation EV for even strength, PP for the power play, SH for shorthanded.
+    #' @param team The player's team: for a traded player, the one he played most for.
+    #' @param pos The player's position, such as C, L, R or D.
+    #' @param pos2 F for a forward, D for a defenseman.
+    #' @param toi_minutes Minutes on the ice behind the offensive coefficients.
+    #' @param def_toi_minutes Minutes on the ice behind the defensive coefficients.
+    #' @param rapm_off Offensive RAPM on context xG: his effect on his team's. Higher is better.
+    #' @param rapm_def Defensive RAPM on context xG: his effect on the opponents'. Lower is better.
+    #' @param off_coeff_corsi Offensive RAPM on shot attempts: his effect on his team's. Higher is better.
+    #' @param off_coeff_goals Offensive RAPM on goals: his effect on his team's. Higher is better.
+    #' @param def_coeff_corsi Defensive RAPM on shot attempts: his effect on the opponents'. Lower is better.
+    #' @param def_coeff_goals Defensive RAPM on goals: his effect on the opponents'. Lower is better.
+    #' @param metric_for_context_xg His team's context xG with him on the ice.
+    #' @param metric_against_context_xg The opponents' context xG with him on the ice.
+    #' @param metric_diff_context_xg Context xG for minus against with him on the ice.
+    #' @param metric_for_corsi His team's shot attempts with him on the ice.
+    #' @param metric_against_corsi The opponents' shot attempts with him on the ice.
+    #' @param metric_diff_corsi Shot attempts for minus against with him on the ice.
+    #' @param metric_for_goals His team's goals with him on the ice.
+    #' @param metric_against_goals The opponents' goals with him on the ice.
+    #' @param metric_diff_goals Goals for minus against with him on the ice.
+    #' @param on_ice_for_60_context_xg His team's context xG per 60 minutes with him on the ice.
+    #' @param on_ice_against_60_context_xg The opponents' context xG per 60 minutes with him on the ice.
+    #' @param on_ice_diff_60_context_xg Context xG for minus against per 60 minutes with him on the ice.
+    #' @param on_ice_for_60_corsi His team's shot attempts per 60 minutes with him on the ice.
+    #' @param on_ice_against_60_corsi The opponents' shot attempts per 60 minutes with him on the ice.
+    #' @param on_ice_diff_60_corsi Shot attempts for minus against per 60 minutes with him on the ice.
+    #' @param on_ice_for_60_goals His team's goals per 60 minutes with him on the ice.
+    #' @param on_ice_against_60_goals The opponents' goals per 60 minutes with him on the ice.
+    #' @param on_ice_diff_60_goals Goals for minus against per 60 minutes with him on the ice.
+    #' @param total_rapm_context_xg Offensive minus defensive RAPM on context xG: his net effect.
+    #' @param total_rapm_corsi Offensive minus defensive RAPM on shot attempts: his net effect.
+    #' @param total_rapm_goals Offensive minus defensive RAPM on goals: his net effect.
+    #' @param off_coeff_context_xg_z off_coeff_context_xg as a z-score within pos2, season and situation.
+    #' @param off_coeff_corsi_z off_coeff_corsi as a z-score within pos2, season and situation.
+    #' @param off_coeff_goals_z off_coeff_goals as a z-score within pos2, season and situation.
+    #' @param def_coeff_context_xg_z def_coeff_context_xg as a z-score within pos2, season and situation.
+    #' @param def_coeff_corsi_z def_coeff_corsi as a z-score within pos2, season and situation.
+    #' @param def_coeff_goals_z def_coeff_goals as a z-score within pos2, season and situation.
+    #' @param metric_for_context_xg_z metric_for_context_xg as a z-score within pos2, season and situation.
+    #' @param metric_against_context_xg_z metric_against_context_xg as a z-score within pos2, season and situation.
+    #' @param metric_diff_context_xg_z metric_diff_context_xg as a z-score within pos2, season and situation.
+    #' @param metric_for_corsi_z metric_for_corsi as a z-score within pos2, season and situation.
+    #' @param metric_against_corsi_z metric_against_corsi as a z-score within pos2, season and situation.
+    #' @param metric_diff_corsi_z metric_diff_corsi as a z-score within pos2, season and situation.
+    #' @param metric_for_goals_z metric_for_goals as a z-score within pos2, season and situation.
+    #' @param metric_against_goals_z metric_against_goals as a z-score within pos2, season and situation.
+    #' @param metric_diff_goals_z metric_diff_goals as a z-score within pos2, season and situation.
+    #' @param on_ice_for_60_context_xg_z on_ice_for_60_context_xg as a z-score within pos2, season and situation.
+    #' @param on_ice_against_60_context_xg_z on_ice_against_60_context_xg as a z-score within pos2, season and situation.
+    #' @param on_ice_diff_60_context_xg_z on_ice_diff_60_context_xg as a z-score within pos2, season and situation.
+    #' @param on_ice_for_60_corsi_z on_ice_for_60_corsi as a z-score within pos2, season and situation.
+    #' @param on_ice_against_60_corsi_z on_ice_against_60_corsi as a z-score within pos2, season and situation.
+    #' @param on_ice_diff_60_corsi_z on_ice_diff_60_corsi as a z-score within pos2, season and situation.
+    #' @param on_ice_for_60_goals_z on_ice_for_60_goals as a z-score within pos2, season and situation.
+    #' @param on_ice_against_60_goals_z on_ice_against_60_goals as a z-score within pos2, season and situation.
+    #' @param on_ice_diff_60_goals_z on_ice_diff_60_goals as a z-score within pos2, season and situation.
+    #' @param total_rapm_context_xg_z total_rapm_context_xg as a z-score within pos2, season and situation.
+    #' @param total_rapm_corsi_z total_rapm_corsi as a z-score within pos2, season and situation.
+    #' @param total_rapm_goals_z total_rapm_goals as a z-score within pos2, season and situation.
+    #' @param player The player's name, such as FILIP FORSBERG.
+    #' @param eh_id The player's Evolving Hockey ID, such as FILIP.FORSBERG.
     #' @param ... Other optional arguments.
     initialize = function(`id` = NULL, `api_id` = NULL, `season` = NULL, `session` = NULL, `situation` = NULL, `team` = NULL, `pos` = NULL, `pos2` = NULL, `toi_minutes` = NULL, `def_toi_minutes` = NULL, `rapm_off` = NULL, `rapm_def` = NULL, `off_coeff_corsi` = NULL, `off_coeff_goals` = NULL, `def_coeff_corsi` = NULL, `def_coeff_goals` = NULL, `metric_for_context_xg` = NULL, `metric_against_context_xg` = NULL, `metric_diff_context_xg` = NULL, `metric_for_corsi` = NULL, `metric_against_corsi` = NULL, `metric_diff_corsi` = NULL, `metric_for_goals` = NULL, `metric_against_goals` = NULL, `metric_diff_goals` = NULL, `on_ice_for_60_context_xg` = NULL, `on_ice_against_60_context_xg` = NULL, `on_ice_diff_60_context_xg` = NULL, `on_ice_for_60_corsi` = NULL, `on_ice_against_60_corsi` = NULL, `on_ice_diff_60_corsi` = NULL, `on_ice_for_60_goals` = NULL, `on_ice_against_60_goals` = NULL, `on_ice_diff_60_goals` = NULL, `total_rapm_context_xg` = NULL, `total_rapm_corsi` = NULL, `total_rapm_goals` = NULL, `off_coeff_context_xg_z` = NULL, `off_coeff_corsi_z` = NULL, `off_coeff_goals_z` = NULL, `def_coeff_context_xg_z` = NULL, `def_coeff_corsi_z` = NULL, `def_coeff_goals_z` = NULL, `metric_for_context_xg_z` = NULL, `metric_against_context_xg_z` = NULL, `metric_diff_context_xg_z` = NULL, `metric_for_corsi_z` = NULL, `metric_against_corsi_z` = NULL, `metric_diff_corsi_z` = NULL, `metric_for_goals_z` = NULL, `metric_against_goals_z` = NULL, `metric_diff_goals_z` = NULL, `on_ice_for_60_context_xg_z` = NULL, `on_ice_against_60_context_xg_z` = NULL, `on_ice_diff_60_context_xg_z` = NULL, `on_ice_for_60_corsi_z` = NULL, `on_ice_against_60_corsi_z` = NULL, `on_ice_diff_60_corsi_z` = NULL, `on_ice_for_60_goals_z` = NULL, `on_ice_against_60_goals_z` = NULL, `on_ice_diff_60_goals_z` = NULL, `total_rapm_context_xg_z` = NULL, `total_rapm_corsi_z` = NULL, `total_rapm_goals_z` = NULL, `player` = NULL, `eh_id` = NULL, ...) {
       if (!is.null(`id`)) {

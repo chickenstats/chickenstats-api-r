@@ -10,15 +10,15 @@
 #' @field season  integer
 #' @field team  character
 #' @field points  integer [optional]
-#' @field points_percentage  numeric [optional]
+#' @field points_percentage Points as a share of the points available, such as 0.604. numeric [optional]
 #' @field wins  integer [optional]
 #' @field losses  integer [optional]
-#' @field otl  integer [optional]
+#' @field otl Losses in overtime or the shootout. integer [optional]
 #' @field games_played  integer [optional]
-#' @field goals_scored  integer [optional]
+#' @field goals_scored Goals scored. integer [optional]
 #' @field goals_against  integer [optional]
-#' @field streak  character [optional]
-#' @field last_updated  character [optional]
+#' @field streak The current streak, W, L or OT and its length, such as W3. character [optional]
+#' @field last_updated When these standings were loaded. character [optional]
 #' @importFrom R6 R6Class
 #' @importFrom jsonlite fromJSON toJSON
 #' @export
@@ -44,15 +44,15 @@ StandingsPublic <- R6::R6Class(
     #' @param season season
     #' @param team team
     #' @param points points
-    #' @param points_percentage points_percentage
+    #' @param points_percentage Points as a share of the points available, such as 0.604.
     #' @param wins wins
     #' @param losses losses
-    #' @param otl otl
+    #' @param otl Losses in overtime or the shootout.
     #' @param games_played games_played
-    #' @param goals_scored goals_scored
+    #' @param goals_scored Goals scored.
     #' @param goals_against goals_against
-    #' @param streak streak
-    #' @param last_updated last_updated
+    #' @param streak The current streak, W, L or OT and its length, such as W3.
+    #' @param last_updated When these standings were loaded.
     #' @param ... Other optional arguments.
     initialize = function(`season`, `team`, `points` = NULL, `points_percentage` = NULL, `wins` = NULL, `losses` = NULL, `otl` = NULL, `games_played` = NULL, `goals_scored` = NULL, `goals_against` = NULL, `streak` = NULL, `last_updated` = NULL, ...) {
       if (!missing(`season`)) {

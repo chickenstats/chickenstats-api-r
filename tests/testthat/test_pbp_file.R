@@ -23,6 +23,7 @@ test_that("expires_at", {
 
 test_that("season", {
   # tests for the property `season` (integer)
+  # Season in the file, such as 20232024.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`season`, "EXPECTED_RESULT")
@@ -30,6 +31,7 @@ test_that("season", {
 
 test_that("rows", {
   # tests for the property `rows` (integer)
+  # Rows in the file.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`rows`, "EXPECTED_RESULT")
@@ -37,6 +39,7 @@ test_that("rows", {
 
 test_that("bytes", {
   # tests for the property `bytes` (integer)
+  # Size of the file in bytes.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`bytes`, "EXPECTED_RESULT")

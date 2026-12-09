@@ -8,25 +8,36 @@
 #' @description UserUpdateMe Class
 #' @format An \code{R6Class} generator object
 #' @field full_name  character [optional]
+#' @field _field_list a list of fields list(character)
+#' @field additional_properties additional properties list(character) [optional]
 #' @importFrom R6 R6Class
 #' @importFrom jsonlite fromJSON toJSON
 #' @export
 UserUpdateMe <- R6::R6Class(
   "UserUpdateMe",
+  inherit = AnyType,
   public = list(
     `full_name` = NULL,
+    `_field_list` = c("full_name"),
+    `additional_properties` = list(),
 
     #' @description
     #' Initialize a new UserUpdateMe class.
     #'
     #' @param full_name full_name
+    #' @param additional_properties additional properties (optional)
     #' @param ... Other optional arguments.
-    initialize = function(`full_name` = NULL, ...) {
+    initialize = function(`full_name` = NULL, additional_properties = NULL, ...) {
       if (!is.null(`full_name`)) {
         if (!(is.character(`full_name`) && length(`full_name`) == 1)) {
           stop(paste("Error! Invalid data for `full_name`. Must be a string:", `full_name`))
         }
         self$`full_name` <- `full_name`
+      }
+      if (!is.null(additional_properties)) {
+        for (key in names(additional_properties)) {
+          self$additional_properties[[key]] <- additional_properties[[key]]
+        }
       }
     },
 
@@ -65,6 +76,10 @@ UserUpdateMe <- R6::R6Class(
         UserUpdateMeObject[["full_name"]] <-
           self$`full_name`
       }
+      for (key in names(self$additional_properties)) {
+        UserUpdateMeObject[[key]] <- self$additional_properties[[key]]
+      }
+
       return(UserUpdateMeObject)
     },
 
@@ -78,6 +93,13 @@ UserUpdateMe <- R6::R6Class(
       if (!is.null(this_object$`full_name`)) {
         self$`full_name` <- this_object$`full_name`
       }
+      # process additional properties/fields in the payload
+      for (key in names(this_object)) {
+        if (!(key %in% self$`_field_list`)) { # json key not in list of fields
+          self$additional_properties[[key]] <- this_object[[key]]
+        }
+      }
+
       self
     },
 
@@ -88,6 +110,9 @@ UserUpdateMe <- R6::R6Class(
     #' @return UserUpdateMe in JSON format
     toJSONString = function(...) {
       simple <- self$toSimpleType()
+      for (key in names(self$additional_properties)) {
+        simple[[key]] <- self$additional_properties[[key]]
+      }
       json <- jsonlite::toJSON(simple, auto_unbox = TRUE, digits = NA, ...)
       return(as.character(jsonlite::minify(json)))
     },
@@ -100,6 +125,13 @@ UserUpdateMe <- R6::R6Class(
     fromJSONString = function(input_json) {
       this_object <- jsonlite::fromJSON(input_json)
       self$`full_name` <- this_object$`full_name`
+      # process additional properties/fields in the payload
+      for (key in names(this_object)) {
+        if (!(key %in% self$`_field_list`)) { # json key not in list of fields
+          self$additional_properties[[key]] <- this_object[[key]]
+        }
+      }
+
       self
     },
 

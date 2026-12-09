@@ -20,9 +20,9 @@
 #' @field goalie  integer [optional]
 #' @field is_home  integer [optional]
 #' @field is_away  integer [optional]
-#' @field player_name  character [optional]
-#' @field eh_id  character [optional]
-#' @field game_date  character [optional]
+#' @field player_name The player's name, such as FILIP FORSBERG. character [optional]
+#' @field eh_id The player's Evolving Hockey ID, such as FILIP.FORSBERG. character [optional]
+#' @field game_date Date of the game, such as 2023-10-10. character [optional]
 #' @importFrom R6 R6Class
 #' @importFrom jsonlite fromJSON toJSON
 #' @export
@@ -62,9 +62,9 @@ ShiftsPublic <- R6::R6Class(
     #' @param goalie goalie. Default to 0.
     #' @param is_home is_home
     #' @param is_away is_away
-    #' @param player_name player_name
-    #' @param eh_id eh_id
-    #' @param game_date game_date
+    #' @param player_name The player's name, such as FILIP FORSBERG.
+    #' @param eh_id The player's Evolving Hockey ID, such as FILIP.FORSBERG.
+    #' @param game_date Date of the game, such as 2023-10-10.
     #' @param ... Other optional arguments.
     initialize = function(`season` = NULL, `session` = NULL, `game_id` = NULL, `api_id` = NULL, `team` = NULL, `shift_count` = NULL, `period` = NULL, `start_time_seconds` = NULL, `end_time_seconds` = NULL, `duration_seconds` = NULL, `goalie` = 0, `is_home` = NULL, `is_away` = NULL, `player_name` = NULL, `eh_id` = NULL, `game_date` = NULL, ...) {
       if (!is.null(`season`)) {

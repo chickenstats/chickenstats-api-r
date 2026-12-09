@@ -21,6 +21,7 @@ test_that("eh_id", {
 
 test_that("name", {
   # tests for the property `name` (character)
+  # The player&#39;s name, such as FILIP FORSBERG.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`name`, "EXPECTED_RESULT")
@@ -35,6 +36,7 @@ test_that("position", {
 
 test_that("shoots", {
   # tests for the property `shoots` (character)
+  # A skater&#39;s shooting hand, L or R.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`shoots`, "EXPECTED_RESULT")
@@ -42,6 +44,7 @@ test_that("shoots", {
 
 test_that("catches", {
   # tests for the property `catches` (character)
+  # A goalie&#39;s catching hand, L or R.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`catches`, "EXPECTED_RESULT")
@@ -49,6 +52,7 @@ test_that("catches", {
 
 test_that("birth_date", {
   # tests for the property `birth_date` (character)
+  # Date of birth.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`birth_date`, "EXPECTED_RESULT")
@@ -56,6 +60,7 @@ test_that("birth_date", {
 
 test_that("birth_city", {
   # tests for the property `birth_city` (character)
+  # City of birth.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`birth_city`, "EXPECTED_RESULT")
@@ -63,6 +68,7 @@ test_that("birth_city", {
 
 test_that("birth_state_province", {
   # tests for the property `birth_state_province` (character)
+  # State or province of birth.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`birth_state_province`, "EXPECTED_RESULT")
@@ -70,6 +76,7 @@ test_that("birth_state_province", {
 
 test_that("birth_country", {
   # tests for the property `birth_country` (character)
+  # Country of birth.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`birth_country`, "EXPECTED_RESULT")
@@ -77,6 +84,7 @@ test_that("birth_country", {
 
 test_that("nationality", {
   # tests for the property `nationality` (character)
+  # Nationality.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`nationality`, "EXPECTED_RESULT")
@@ -84,6 +92,7 @@ test_that("nationality", {
 
 test_that("height", {
   # tests for the property `height` (numeric)
+  # Height in inches.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`height`, "EXPECTED_RESULT")
@@ -91,6 +100,7 @@ test_that("height", {
 
 test_that("weight", {
   # tests for the property `weight` (integer)
+  # Weight in pounds.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`weight`, "EXPECTED_RESULT")

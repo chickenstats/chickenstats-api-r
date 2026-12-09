@@ -1,4 +1,4 @@
-# chickenstats.api::ValidationErrorLocInner
+# chickenstats.api::Detail
 
 
 ## Properties

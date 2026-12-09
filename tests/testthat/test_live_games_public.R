@@ -7,6 +7,7 @@ model_instance <- LiveGamesPublic$new()
 
 test_that("game_id", {
   # tests for the property `game_id` (integer)
+  # NHL game ID, such as 2026020001.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`game_id`, "EXPECTED_RESULT")
@@ -14,6 +15,7 @@ test_that("game_id", {
 
 test_that("game_date", {
   # tests for the property `game_date` (character)
+  # Date of the game, such as 2026-12-08.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`game_date`, "EXPECTED_RESULT")
@@ -21,6 +23,7 @@ test_that("game_date", {
 
 test_that("home_team", {
   # tests for the property `home_team` (character)
+  # Three-letter code of the home team, such as NSH.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`home_team`, "EXPECTED_RESULT")
@@ -28,6 +31,7 @@ test_that("home_team", {
 
 test_that("away_team", {
   # tests for the property `away_team` (character)
+  # Three-letter code of the away team, such as DAL.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`away_team`, "EXPECTED_RESULT")
@@ -35,6 +39,7 @@ test_that("away_team", {
 
 test_that("game_state", {
   # tests for the property `game_state` (character)
+  # State of the game as the NHL API gives it, such as LIVE or FINAL.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`game_state`, "EXPECTED_RESULT")
@@ -42,6 +47,7 @@ test_that("game_state", {
 
 test_that("period", {
   # tests for the property `period` (integer)
+  # The period being played.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`period`, "EXPECTED_RESULT")
@@ -49,6 +55,7 @@ test_that("period", {
 
 test_that("time_remaining", {
   # tests for the property `time_remaining` (character)
+  # Time left in the period, such as 12:34.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`time_remaining`, "EXPECTED_RESULT")
@@ -56,6 +63,7 @@ test_that("time_remaining", {
 
 test_that("home_score", {
   # tests for the property `home_score` (integer)
+  # Goals scored by the home team.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`home_score`, "EXPECTED_RESULT")
@@ -63,6 +71,7 @@ test_that("home_score", {
 
 test_that("away_score", {
   # tests for the property `away_score` (integer)
+  # Goals scored by the away team.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`away_score`, "EXPECTED_RESULT")
@@ -70,6 +79,7 @@ test_that("away_score", {
 
 test_that("last_updated", {
   # tests for the property `last_updated` (character)
+  # When the live scraper last wrote this game.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`last_updated`, "EXPECTED_RESULT")
@@ -77,6 +87,7 @@ test_that("last_updated", {
 
 test_that("xg_status", {
   # tests for the property `xg_status` (character)
+  # Whether this game&#39;s live xG is filled in: &#39;scored&#39;; &#39;disabled&#39;, when live xG scoring is switched off and the xG columns are null on purpose; or &#39;failed&#39;, when scoring was tried and did not finish, so the xG columns are null until the next change to the game is scored. Null for a game not scored since this field was added.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`xg_status`, "EXPECTED_RESULT")

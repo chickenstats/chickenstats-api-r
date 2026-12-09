@@ -9,9 +9,9 @@
 #' @format An \code{R6Class} generator object
 #' @field url Signed GET URL to the parquet file. character
 #' @field expires_at When the URL stops working. character
-#' @field season  integer
-#' @field rows  integer
-#' @field bytes  integer
+#' @field season Season in the file, such as 20232024. integer
+#' @field rows Rows in the file. integer
+#' @field bytes Size of the file in bytes. integer
 #' @field updated_at When the file was written. character
 #' @importFrom R6 R6Class
 #' @importFrom jsonlite fromJSON toJSON
@@ -31,9 +31,9 @@ PbpFile <- R6::R6Class(
     #'
     #' @param url Signed GET URL to the parquet file.
     #' @param expires_at When the URL stops working.
-    #' @param season season
-    #' @param rows rows
-    #' @param bytes bytes
+    #' @param season Season in the file, such as 20232024.
+    #' @param rows Rows in the file.
+    #' @param bytes Size of the file in bytes.
     #' @param updated_at When the file was written.
     #' @param ... Other optional arguments.
     initialize = function(`url`, `expires_at`, `season`, `rows`, `bytes`, `updated_at`, ...) {

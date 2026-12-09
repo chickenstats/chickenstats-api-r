@@ -15,11 +15,11 @@
 #' @field period  integer [optional]
 #' @field period_seconds  integer [optional]
 #' @field player_1_api_id  integer [optional]
-#' @field base_xg  numeric [optional]
-#' @field context_xg  numeric [optional]
-#' @field pred_goal  numeric [optional]
-#' @field player_1  character [optional]
-#' @field game_date  character [optional]
+#' @field base_xg Expected goals from where the shot was taken and what kind of shot it was. Null for anything but a shot, miss or goal, or before the game is scored. numeric [optional]
+#' @field context_xg Expected goals from base_xg's inputs plus what led up to the shot. numeric [optional]
+#' @field pred_goal Expected goals from context_xg's inputs plus who took the shot and who faced it. numeric [optional]
+#' @field player_1 Name of the player in player_1_api_id. character [optional]
+#' @field game_date Date of the game, such as 2023-10-10. character [optional]
 #' @importFrom R6 R6Class
 #' @importFrom jsonlite fromJSON toJSON
 #' @export
@@ -51,11 +51,11 @@ PredGoalRow <- R6::R6Class(
     #' @param period period
     #' @param period_seconds period_seconds
     #' @param player_1_api_id player_1_api_id
-    #' @param base_xg base_xg
-    #' @param context_xg context_xg
-    #' @param pred_goal pred_goal
-    #' @param player_1 player_1
-    #' @param game_date game_date
+    #' @param base_xg Expected goals from where the shot was taken and what kind of shot it was. Null for anything but a shot, miss or goal, or before the game is scored.
+    #' @param context_xg Expected goals from base_xg's inputs plus what led up to the shot.
+    #' @param pred_goal Expected goals from context_xg's inputs plus who took the shot and who faced it.
+    #' @param player_1 Name of the player in player_1_api_id.
+    #' @param game_date Date of the game, such as 2023-10-10.
     #' @param ... Other optional arguments.
     initialize = function(`game_id` = NULL, `event_idx` = NULL, `season` = NULL, `session` = NULL, `event` = NULL, `period` = NULL, `period_seconds` = NULL, `player_1_api_id` = NULL, `base_xg` = NULL, `context_xg` = NULL, `pred_goal` = NULL, `player_1` = NULL, `game_date` = NULL, ...) {
       if (!is.null(`game_id`)) {

@@ -98,6 +98,7 @@ test_that("is_away", {
 
 test_that("player_name", {
   # tests for the property `player_name` (character)
+  # The player&#39;s name, such as FILIP FORSBERG.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`player_name`, "EXPECTED_RESULT")
@@ -105,6 +106,7 @@ test_that("player_name", {
 
 test_that("eh_id", {
   # tests for the property `eh_id` (character)
+  # The player&#39;s Evolving Hockey ID, such as FILIP.FORSBERG.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`eh_id`, "EXPECTED_RESULT")
@@ -112,6 +114,7 @@ test_that("eh_id", {
 
 test_that("game_date", {
   # tests for the property `game_date` (character)
+  # Date of the game, such as 2023-10-10.
 
   # uncomment below to test the property
   #expect_equal(model.instance$`game_date`, "EXPECTED_RESULT")

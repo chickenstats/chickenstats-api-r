@@ -31,6 +31,6 @@ Name | Type | Description | Notes
 **change_on_goalie_api_id** | **character** |  | [optional] 
 **change_off_goalie_api_id** | **character** |  | [optional] 
 **is_home** | **integer** |  | [optional] 
-**game_date** | **character** |  | [optional] 
+**game_date** | **character** | Date of the game, such as 2023-10-10. | [optional] 
 
 

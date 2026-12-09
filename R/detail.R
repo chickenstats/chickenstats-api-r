@@ -1,59 +1,59 @@
 #' @docType class
-#' @title ValidationErrorLocInner
+#' @title Detail
 #'
-#' @description ValidationErrorLocInner Class
+#' @description Detail Class
 #'
 #' @format An \code{R6Class} generator object
 #'
 #' @importFrom R6 R6Class
 #' @importFrom jsonlite fromJSON toJSON
 #' @export
-ValidationErrorLocInner <- R6::R6Class(
-  "ValidationErrorLocInner",
+Detail <- R6::R6Class(
+  "Detail",
   public = list(
     #' @field actual_instance the object stored in this instance.
     actual_instance = NULL,
     #' @field actual_type the type of the object stored in this instance.
     actual_type = NULL,
     #' @field any_of  a list of object types defined in the anyOf schema.
-    any_of = list("character", "integer"),
+    any_of = list("array[map(AnyType)]", "character"),
 
     #' @description
-    #' Initialize a new ValidationErrorLocInner.
+    #' Initialize a new Detail.
     #'
-    #' @param instance an instance of the object defined in the anyOf schemas: "character", "integer"
+    #' @param instance an instance of the object defined in the anyOf schemas: "array[map(AnyType)]", "character"
     initialize = function(instance = NULL) {
       if (is.null(instance)) {
         # do nothing
+      } else if (get(class(instance)[[1]], pos = -1)$classname ==  "array[map(AnyType)]") {
+        self$actual_instance <- instance
+        self$actual_type <- "array[map(AnyType)]"
       } else if (get(class(instance)[[1]], pos = -1)$classname ==  "character") {
         self$actual_instance <- instance
         self$actual_type <- "character"
-      } else if (get(class(instance)[[1]], pos = -1)$classname ==  "integer") {
-        self$actual_instance <- instance
-        self$actual_type <- "integer"
       } else {
-        stop(paste("Failed to initialize ValidationErrorLocInner with anyOf schemas character, integer. Provided class name: ",
+        stop(paste("Failed to initialize Detail with anyOf schemas array[map(AnyType)], character. Provided class name: ",
                    get(class(instance)[[1]], pos = -1)$classname))
       }
     },
 
     #' @description
-    #' Deserialize JSON string into an instance of ValidationErrorLocInner.
+    #' Deserialize JSON string into an instance of Detail.
     #' An alias to the method `fromJSON`.
     #'
     #' @param input The input JSON.
     #'
-    #' @return An instance of ValidationErrorLocInner.
+    #' @return An instance of Detail.
     fromJSONString = function(input) {
       self$fromJSON(input)
     },
 
     #' @description
-    #' Deserialize JSON string into an instance of ValidationErrorLocInner.
+    #' Deserialize JSON string into an instance of Detail.
     #'
     #' @param input The input JSON.
     #'
-    #' @return An instance of ValidationErrorLocInner.
+    #' @return An instance of Detail.
     fromJSON = function(input) {
       error_messages <- list()
 
@@ -73,24 +73,22 @@ ValidationErrorLocInner <- R6::R6Class(
         error_messages <- append(error_messages, `character_result`["message"])
       }
 
-      `integer_result` <- tryCatch({
-          instance <- jsonlite::fromJSON(input, simplifyVector = FALSE)
-          if (typeof(instance) != "integer") {
-            stop(sprintf("Data type doesn't match. Expected: %s. Actual: %s.", "integer", typeof(instance)))
-          }
-          self$actual_instance <- `integer_instance`$fromJSON(input)
-          self$actual_type <- "integer"
+      `array[map(AnyType)]_result` <- tryCatch({
+          `array[map(AnyType)]`$public_methods$validateJSON(input)
+          `array[map(AnyType)]_instance` <- `array[map(AnyType)]`$new()
+          self$actual_instance <- `array[map(AnyType)]_instance`$fromJSON(input)
+          self$actual_type <- "array[map(AnyType)]"
           return(self)
         },
         error = function(err) err
       )
 
-      if (!is.null(`integer_result`["error"])) {
-        error_messages <- append(error_messages, `integer_result`["message"])
+      if (!is.null(`array[map(AnyType)]_result`["error"])) {
+        error_messages <- append(error_messages, `array[map(AnyType)]_result`["message"])
       }
 
       # no match
-      stop(paste("No match found when deserializing the input into ValidationErrorLocInner with anyOf schemas character, integer. Details: >>",
+      stop(paste("No match found when deserializing the input into Detail with anyOf schemas array[map(AnyType)], character. Details: >>",
                  paste(error_messages, collapse = " >> ")))
     },
 
@@ -102,7 +100,7 @@ ValidationErrorLocInner <- R6::R6Class(
     },
 
     #' @description
-    #' Convert ValidationErrorLocInner to a base R type
+    #' Convert Detail to a base R type
     #'
     #' @return A base R type, e.g. a list or numeric/character array.
     toSimpleType = function() {
@@ -114,17 +112,17 @@ ValidationErrorLocInner <- R6::R6Class(
     },
 
     #' @description
-    #' Serialize ValidationErrorLocInner to JSON string.
+    #' Serialize Detail to JSON string.
     #'
     #' @param ... Parameters passed to `jsonlite::toJSON`
-    #' @return JSON string representation of the ValidationErrorLocInner.
+    #' @return JSON string representation of the Detail.
     toJSONString = function(...) {
       json <- jsonlite::toJSON(self$toSimpleType(), auto_unbox = TRUE, ...)
       return(as.character(jsonlite::minify(json)))
     },
 
     #' @description
-    #' Validate the input JSON with respect to ValidationErrorLocInner and
+    #' Validate the input JSON with respect to Detail and
     #' throw exception if invalid.
     #'
     #' @param input The input JSON.
@@ -166,13 +164,13 @@ ValidationErrorLocInner <- R6::R6Class(
   lock_class = TRUE
 )
 ## Uncomment below to unlock the class to allow modifications of the method or field
-#ValidationErrorLocInner$unlock()
+#Detail$unlock()
 #
 ## Below is an example to define the print function
-#ValidationErrorLocInner$set("public", "print", function(...) {
+#Detail$set("public", "print", function(...) {
 #  print(jsonlite::prettify(self$toJSONString()))
 #  invisible(self)
 #})
 ## Uncomment below to lock the class to prevent modifications to the method or field
-#ValidationErrorLocInner$lock()
+#Detail$lock()
 

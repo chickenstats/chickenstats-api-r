@@ -9,7 +9,7 @@ test_that("ApproveDeviceSignIn", {
   # tests for ApproveDeviceSignIn
   # base path: https://api.chickenstats.com
   # Approve a device sign-in
-  # Approve or deny the device showing this code, for the signed-in person.
+  # Approve or deny the device showing this code, for the signed-in person.  Needs a sign-in in the last ten minutes, or a stolen access token could trade itself for a device&#39;s long-lived session.
   # @param device_approval DeviceApproval 
   # @return [Message]
 

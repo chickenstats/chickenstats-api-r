@@ -7,6 +7,9 @@
 #' @title MfaChallenge
 #' @description MfaChallenge Class
 #' @format An \code{R6Class} generator object
+#' @field code  character [optional]
+#' @field detail  \link{Detail} [optional]
+#' @field request_id  character [optional]
 #' @field error  character
 #' @field error_description  character
 #' @field mfa_token  character
@@ -16,6 +19,9 @@
 MfaChallenge <- R6::R6Class(
   "MfaChallenge",
   public = list(
+    `code` = NULL,
+    `detail` = NULL,
+    `request_id` = NULL,
     `error` = NULL,
     `error_description` = NULL,
     `mfa_token` = NULL,
@@ -26,8 +32,11 @@ MfaChallenge <- R6::R6Class(
     #' @param error error
     #' @param error_description error_description
     #' @param mfa_token mfa_token
+    #' @param code code
+    #' @param detail detail
+    #' @param request_id request_id
     #' @param ... Other optional arguments.
-    initialize = function(`error`, `error_description`, `mfa_token`, ...) {
+    initialize = function(`error`, `error_description`, `mfa_token`, `code` = NULL, `detail` = NULL, `request_id` = NULL, ...) {
       if (!missing(`error`)) {
         if (!(`error` %in% c("mfa_required"))) {
           stop(paste("Error! \"", `error`, "\" cannot be assigned to `error`. Must be \"mfa_required\".", sep = ""))
@@ -48,6 +57,22 @@ MfaChallenge <- R6::R6Class(
           stop(paste("Error! Invalid data for `mfa_token`. Must be a string:", `mfa_token`))
         }
         self$`mfa_token` <- `mfa_token`
+      }
+      if (!is.null(`code`)) {
+        if (!(is.character(`code`) && length(`code`) == 1)) {
+          stop(paste("Error! Invalid data for `code`. Must be a string:", `code`))
+        }
+        self$`code` <- `code`
+      }
+      if (!is.null(`detail`)) {
+        stopifnot(R6::is.R6(`detail`))
+        self$`detail` <- `detail`
+      }
+      if (!is.null(`request_id`)) {
+        if (!(is.character(`request_id`) && length(`request_id`) == 1)) {
+          stop(paste("Error! Invalid data for `request_id`. Must be a string:", `request_id`))
+        }
+        self$`request_id` <- `request_id`
       }
     },
 
@@ -82,6 +107,18 @@ MfaChallenge <- R6::R6Class(
     #' @return A base R type, e.g. a list or numeric/character array.
     toSimpleType = function() {
       MfaChallengeObject <- list()
+      if (!is.null(self$`code`)) {
+        MfaChallengeObject[["code"]] <-
+          self$`code`
+      }
+      if (!is.null(self$`detail`)) {
+        MfaChallengeObject[["detail"]] <-
+          self$`detail`$toSimpleType()
+      }
+      if (!is.null(self$`request_id`)) {
+        MfaChallengeObject[["request_id"]] <-
+          self$`request_id`
+      }
       if (!is.null(self$`error`)) {
         MfaChallengeObject[["error"]] <-
           self$`error`
@@ -104,6 +141,17 @@ MfaChallenge <- R6::R6Class(
     #' @return the instance of MfaChallenge
     fromJSON = function(input_json) {
       this_object <- jsonlite::fromJSON(input_json)
+      if (!is.null(this_object$`code`)) {
+        self$`code` <- this_object$`code`
+      }
+      if (!is.null(this_object$`detail`)) {
+        `detail_object` <- Detail$new()
+        `detail_object`$fromJSON(jsonlite::toJSON(this_object$`detail`, auto_unbox = TRUE, digits = NA))
+        self$`detail` <- `detail_object`
+      }
+      if (!is.null(this_object$`request_id`)) {
+        self$`request_id` <- this_object$`request_id`
+      }
       if (!is.null(this_object$`error`)) {
         if (!is.null(this_object$`error`) && !(this_object$`error` %in% c("mfa_required"))) {
           stop(paste("Error! \"", this_object$`error`, "\" cannot be assigned to `error`. Must be \"mfa_required\".", sep = ""))
@@ -137,6 +185,9 @@ MfaChallenge <- R6::R6Class(
     #' @return the instance of MfaChallenge
     fromJSONString = function(input_json) {
       this_object <- jsonlite::fromJSON(input_json)
+      self$`code` <- this_object$`code`
+      self$`detail` <- Detail$new()$fromJSON(jsonlite::toJSON(this_object$`detail`, auto_unbox = TRUE, digits = NA))
+      self$`request_id` <- this_object$`request_id`
       if (!is.null(this_object$`error`) && !(this_object$`error` %in% c("mfa_required"))) {
         stop(paste("Error! \"", this_object$`error`, "\" cannot be assigned to `error`. Must be \"mfa_required\".", sep = ""))
       }

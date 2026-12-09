@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **limit** | **integer** |  | 
 **offset** | **integer** |  | 
 **has_next** | **character** |  | 
+**next_cursor** | **character** |  | [optional] 
 **notice** | **character** |  | [optional] 
 **data** | [**array[TeamPublic]**](TeamPublic.md) |  | 
 

@@ -34,7 +34,7 @@
 #' @field change_on_goalie_api_id  character [optional]
 #' @field change_off_goalie_api_id  character [optional]
 #' @field is_home  integer [optional]
-#' @field game_date  character [optional]
+#' @field game_date Date of the game, such as 2023-10-10. character [optional]
 #' @importFrom R6 R6Class
 #' @importFrom jsonlite fromJSON toJSON
 #' @export
@@ -100,7 +100,7 @@ ChangesPublic <- R6::R6Class(
     #' @param change_on_goalie_api_id change_on_goalie_api_id
     #' @param change_off_goalie_api_id change_off_goalie_api_id
     #' @param is_home is_home
-    #' @param game_date game_date
+    #' @param game_date Date of the game, such as 2023-10-10.
     #' @param ... Other optional arguments.
     initialize = function(`season` = NULL, `session` = NULL, `game_id` = NULL, `event_team` = NULL, `event` = NULL, `event_type` = NULL, `description` = NULL, `period` = NULL, `period_seconds` = NULL, `game_seconds` = NULL, `change_on_count` = NULL, `change_off_count` = NULL, `change_on_api_id` = NULL, `change_off_api_id` = NULL, `change_on_forwards_count` = NULL, `change_off_forwards_count` = NULL, `change_on_forwards_api_id` = NULL, `change_off_forwards_api_id` = NULL, `change_on_defense_count` = NULL, `change_off_defense_count` = NULL, `change_on_defense_api_id` = NULL, `change_off_defense_api_id` = NULL, `change_on_goalie_count` = NULL, `change_off_goalie_count` = NULL, `change_on_goalie_api_id` = NULL, `change_off_goalie_api_id` = NULL, `is_home` = NULL, `game_date` = NULL, ...) {
       if (!is.null(`season`)) {

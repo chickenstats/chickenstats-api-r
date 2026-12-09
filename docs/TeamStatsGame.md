@@ -4,6 +4,8 @@
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**game_id** | **integer** | NHL game ID, such as 2023020001. | [optional] 
+**period** | **integer** | Period, such as 1, 2 or 3; 4 and up are overtime. Null on a whole-game row. | [optional] 
 **toi** | **numeric** |  | [optional] 
 **gf** | **integer** |  | [optional] [default to 0] 
 **ga** | **integer** |  | [optional] [default to 0] 
@@ -84,12 +86,10 @@ Name | Type | Description | Notes
 **pend10** | **integer** |  | [optional] [default to 0] 
 **season** | **integer** |  | [optional] 
 **session** | **character** |  | [optional] 
-**game_id** | **integer** |  | [optional] 
 **team** | **character** |  | [optional] 
 **opp_team** | **character** |  | [optional] 
 **strength_state** | **character** |  | [optional] 
-**period** | **integer** |  | [optional] 
 **score_state** | **character** |  | [optional] 
-**game_date** | **character** |  | [optional] 
+**game_date** | **character** | Date of the game, such as 2023-10-10. | [optional] 
 
 

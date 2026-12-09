@@ -7,27 +7,49 @@
 #' @title OAuthError
 #' @description OAuthError Class
 #' @format An \code{R6Class} generator object
+#' @field code  character [optional]
+#' @field detail  \link{Detail} [optional]
+#' @field request_id  character [optional]
 #' @field error  character [optional]
 #' @field error_description  character [optional]
-#' @field detail  character [optional]
 #' @importFrom R6 R6Class
 #' @importFrom jsonlite fromJSON toJSON
 #' @export
 OAuthError <- R6::R6Class(
   "OAuthError",
   public = list(
+    `code` = NULL,
+    `detail` = NULL,
+    `request_id` = NULL,
     `error` = NULL,
     `error_description` = NULL,
-    `detail` = NULL,
 
     #' @description
     #' Initialize a new OAuthError class.
     #'
+    #' @param code code
+    #' @param detail detail
+    #' @param request_id request_id
     #' @param error error
     #' @param error_description error_description
-    #' @param detail detail
     #' @param ... Other optional arguments.
-    initialize = function(`error` = NULL, `error_description` = NULL, `detail` = NULL, ...) {
+    initialize = function(`code` = NULL, `detail` = NULL, `request_id` = NULL, `error` = NULL, `error_description` = NULL, ...) {
+      if (!is.null(`code`)) {
+        if (!(is.character(`code`) && length(`code`) == 1)) {
+          stop(paste("Error! Invalid data for `code`. Must be a string:", `code`))
+        }
+        self$`code` <- `code`
+      }
+      if (!is.null(`detail`)) {
+        stopifnot(R6::is.R6(`detail`))
+        self$`detail` <- `detail`
+      }
+      if (!is.null(`request_id`)) {
+        if (!(is.character(`request_id`) && length(`request_id`) == 1)) {
+          stop(paste("Error! Invalid data for `request_id`. Must be a string:", `request_id`))
+        }
+        self$`request_id` <- `request_id`
+      }
       if (!is.null(`error`)) {
         if (!(is.character(`error`) && length(`error`) == 1)) {
           stop(paste("Error! Invalid data for `error`. Must be a string:", `error`))
@@ -39,12 +61,6 @@ OAuthError <- R6::R6Class(
           stop(paste("Error! Invalid data for `error_description`. Must be a string:", `error_description`))
         }
         self$`error_description` <- `error_description`
-      }
-      if (!is.null(`detail`)) {
-        if (!(is.character(`detail`) && length(`detail`) == 1)) {
-          stop(paste("Error! Invalid data for `detail`. Must be a string:", `detail`))
-        }
-        self$`detail` <- `detail`
       }
     },
 
@@ -79,6 +95,18 @@ OAuthError <- R6::R6Class(
     #' @return A base R type, e.g. a list or numeric/character array.
     toSimpleType = function() {
       OAuthErrorObject <- list()
+      if (!is.null(self$`code`)) {
+        OAuthErrorObject[["code"]] <-
+          self$`code`
+      }
+      if (!is.null(self$`detail`)) {
+        OAuthErrorObject[["detail"]] <-
+          self$`detail`$toSimpleType()
+      }
+      if (!is.null(self$`request_id`)) {
+        OAuthErrorObject[["request_id"]] <-
+          self$`request_id`
+      }
       if (!is.null(self$`error`)) {
         OAuthErrorObject[["error"]] <-
           self$`error`
@@ -86,10 +114,6 @@ OAuthError <- R6::R6Class(
       if (!is.null(self$`error_description`)) {
         OAuthErrorObject[["error_description"]] <-
           self$`error_description`
-      }
-      if (!is.null(self$`detail`)) {
-        OAuthErrorObject[["detail"]] <-
-          self$`detail`
       }
       return(OAuthErrorObject)
     },
@@ -101,14 +125,22 @@ OAuthError <- R6::R6Class(
     #' @return the instance of OAuthError
     fromJSON = function(input_json) {
       this_object <- jsonlite::fromJSON(input_json)
+      if (!is.null(this_object$`code`)) {
+        self$`code` <- this_object$`code`
+      }
+      if (!is.null(this_object$`detail`)) {
+        `detail_object` <- Detail$new()
+        `detail_object`$fromJSON(jsonlite::toJSON(this_object$`detail`, auto_unbox = TRUE, digits = NA))
+        self$`detail` <- `detail_object`
+      }
+      if (!is.null(this_object$`request_id`)) {
+        self$`request_id` <- this_object$`request_id`
+      }
       if (!is.null(this_object$`error`)) {
         self$`error` <- this_object$`error`
       }
       if (!is.null(this_object$`error_description`)) {
         self$`error_description` <- this_object$`error_description`
-      }
-      if (!is.null(this_object$`detail`)) {
-        self$`detail` <- this_object$`detail`
       }
       self
     },
@@ -131,9 +163,11 @@ OAuthError <- R6::R6Class(
     #' @return the instance of OAuthError
     fromJSONString = function(input_json) {
       this_object <- jsonlite::fromJSON(input_json)
+      self$`code` <- this_object$`code`
+      self$`detail` <- Detail$new()$fromJSON(jsonlite::toJSON(this_object$`detail`, auto_unbox = TRUE, digits = NA))
+      self$`request_id` <- this_object$`request_id`
       self$`error` <- this_object$`error`
       self$`error_description` <- this_object$`error_description`
-      self$`detail` <- this_object$`detail`
       self
     },
 
